@@ -11,5 +11,6 @@
 
 ## Application architecture
 - Keep studio content in typed modules under src/data and reusable presentation under src/components/studio; routes own page metadata so future data integration does not require rewriting presentation.
-- Deliver the user brief in approval-gated stages and keep frontend independent of backend integrations until explicitly requested.
+- Keep frontend preview data in a shared React context without persistence or simulated authentication; introduce backend integration only when explicitly requested, so preview records are never mistaken for protected production data.
+- Use TanStack file routes for each public page and nested /admin pages, with the CRM parent rendering Outlet and shared site chrome in the root provider.
 - Use global semantic design tokens and studio button variants for all studio visual styling to preserve one coherent theme.
