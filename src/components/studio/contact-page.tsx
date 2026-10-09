@@ -257,10 +257,12 @@ export function Field({
   children: ReactNode;
 }) {
   return (
-    <label className="form-field">
-      <span>{label}</span>
-      {children}
+    <div className="form-field">
+      <label>
+        <span>{label}</span>
+        {children}
+      </label>
       {error && <small role="alert">{error}</small>}
-    </label>
+    </div>
   );
 }
