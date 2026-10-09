@@ -1,0 +1,21 @@
+import { createContext, useContext, useState, type ReactNode } from 'react';
+import { initialLeads, initialClients, initialCrmProjects, initialInvoices, type Lead, type Client, type CrmProject, type Invoice } from '@/data/crm';
+import { initialReviews, type StudioReview } from '@/data/studio';
+import type { Dispatch, SetStateAction } from 'react';
+interface CrmState {
+  leads: Lead[]; setLeads: Dispatch<SetStateAction<Lead[]>>;
+  clients: Client[]; setClients: Dispatch<SetStateAction<Client[]>>;
+  projects: CrmProject[]; setProjects: Dispatch<SetStateAction<CrmProject[]>>;
+  invoices: Invoice[]; setInvoices: Dispatch<SetStateAction<Invoice[]>>;
+  reviews: StudioReview[]; setReviews: Dispatch<SetStateAction<StudioReview[]>>;
+}
+const CrmContext = createContext<CrmState | null>(null);
+export function CrmProvider({ children }: { children: ReactNode }) {
+  const [leads, setLeads] = useState(initialLeads);
+  const [clients, setClients] = useState(initialClients);
+  const [projects, setProjects] = useState(initialCrmProjects);
+  const [invoices, setInvoices] = useState(initialInvoices);
+  const [reviews, setReviews] = useState(initialReviews);
+  return <CrmContext.Provider value={{ leads, setLeads, clients, setClients, projects, setProjects, invoices, setInvoices, reviews, setReviews }}>{children}</CrmContext.Provider>;
+}
+export function useCrm() { const value = useContext(CrmContext); if (!value) throw new Error('CRM provider is required'); return value; }
