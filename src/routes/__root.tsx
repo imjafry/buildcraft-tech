@@ -12,6 +12,8 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { CrmProvider } from '@/components/studio/crm-provider';
+import { SiteShell } from '@/components/studio/site-shell';
 
 function NotFoundComponent() {
   return (
@@ -123,7 +125,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <CrmProvider><SiteShell><Outlet /></SiteShell></CrmProvider>
     </QueryClientProvider>
   );
 }

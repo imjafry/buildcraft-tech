@@ -10,11 +10,8 @@ export function OrbitArt() {
         <g className="orbit-ring orbit-fast"><ellipse cx="260" cy="260" rx="218" ry="94" transform="rotate(-40 260 260)" className="art-ring art-ring-lime" /><circle cx="426" cy="120" r="5" className="art-dot" /></g>
         <circle cx="260" cy="260" r="110" className="art-inner" />
         <circle cx="260" cy="260" r="82" className="art-core" />
-        <path d="M222 237L197 260L222 283M298 237L323 260L298 283M274 224L247 295" className="art-code" />
+        <text x="260" y="267" textAnchor="middle" className="art-logo">[LOGO]</text>
       </svg>
-      <span className="orbit-coordinate orbit-coordinate-top">SYSTEM.ONLINE</span>
-      <span className="orbit-coordinate orbit-coordinate-bottom">23.8103° N / 90.4125° E</span>
-      <span className="orbit-badge">✦ BUILT TO SCALE</span>
     </div>
   );
 }
