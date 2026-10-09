@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode, type MouseEvent } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowDown, ArrowUpRight, ArrowRight, Menu, X, Command, Globe, Plus } from 'lucide-react';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
@@ -30,6 +30,12 @@ export function StudioHome() {
     return () => window.removeEventListener('keydown', handler);
   }, []);
   const openPanel = (next: Panel) => { setMenuOpen(false); setPanel(next); };
+  const scrollToServices = (event: MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
+    setMenuOpen(false);
+    setPanel(null);
+    window.setTimeout(() => document.getElementById('services')?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth' }), 50);
+  };
   return (
     <div className="studio-site">
       <a href="#main" className="skip-link">Skip to content</a>
@@ -38,13 +44,13 @@ export function StudioHome() {
         <a href="/" className="wordmark" aria-label="Company home">{studio.name}<sup>®</sup></a>
         <nav className="desktop-nav" aria-label="Main navigation">
           <Button asChild variant="link"><a href={socialLinks[0].href} target="_blank" rel="noopener noreferrer">/ work <ArrowUpRight /></a></Button>
-          <Button asChild variant="link"><a href="#services">/ services</a></Button>
+          <Button asChild variant="link"><a href="#services" onClick={scrollToServices}>/ services</a></Button>
           <Button variant="link" onClick={() => openPanel('process')}>/ process</Button>
           <Button variant="link" onClick={() => openPanel('about')}>/ about</Button>
         </nav>
         <div className="header-actions"><Button variant="studio" onClick={() => openPanel('contact')}>Start a project <ArrowUpRight /></Button><Button className="mobile-menu-toggle" variant="studioIcon" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button></div>
       </header>
-      {menuOpen && <nav className="mobile-nav page-width" aria-label="Mobile navigation"><a href={socialLinks[0].href} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)}>/ work <ArrowUpRight /></a><a href="#services" onClick={() => setMenuOpen(false)}>/ services <ArrowRight /></a><Button variant="link" onClick={() => openPanel('process')}>/ process <ArrowRight /></Button><Button variant="link" onClick={() => openPanel('about')}>/ about <ArrowRight /></Button></nav>}
+      {menuOpen && <nav className="mobile-nav page-width" aria-label="Mobile navigation"><a href={socialLinks[0].href} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)}>/ work <ArrowUpRight /></a><a href="#services" onClick={scrollToServices}>/ services <ArrowRight /></a><Button variant="link" onClick={() => openPanel('process')}>/ process <ArrowRight /></Button><Button variant="link" onClick={() => openPanel('about')}>/ about <ArrowRight /></Button></nav>}
       <main id="main">
         <section className="hero page-width" aria-labelledby="hero-title">
           <div className="hero-topline"><span className="availability"><span className="status-dot" />{studio.availability}</span><span className="hero-edition">INDEPENDENT STUDIO / WORLDWIDE</span></div>
