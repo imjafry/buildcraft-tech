@@ -12,7 +12,7 @@ export const socialLinks = [
   { label: 'Upwork', href: 'https://www.upwork.com/freelancers/jafrydeep' },
   { label: 'GitHub', href: 'https://github.com/jafrydeep2' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/jafrydeep/' },
-];
+] as const;
 
 export const services = [
   { number: '01', title: 'Web applications', description: 'Fast, resilient products built around your business.', tags: 'REACT / NEXT.JS / VUE' },
