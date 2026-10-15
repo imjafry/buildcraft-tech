@@ -7,6 +7,8 @@ export interface InquirySubmitter {
   submit: (inquiry: Inquiry) => Promise<SubmissionResult>;
 }
 
+// Web3Forms access keys are public by design; they only deliver to the owner's email.
+const WEB3FORMS_PUBLIC_ACCESS_KEY = "8322789a-3cef-4a18-a3d6-634b37a42cfd";
 const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 
 export function buildWeb3FormsPayload(inquiry: Inquiry, accessKey: string) {
@@ -28,7 +30,8 @@ export function buildWeb3FormsPayload(inquiry: Inquiry, accessKey: string) {
 
 export const web3FormsSubmitter: InquirySubmitter = {
   async submit(inquiry) {
-    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined;
+    const accessKey =
+      (import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined) ?? WEB3FORMS_PUBLIC_ACCESS_KEY;
     if (!accessKey) return { ok: false, error: "The contact form isn't configured yet. Please email us directly." };
     try {
       const response = await fetch(WEB3FORMS_ENDPOINT, {
