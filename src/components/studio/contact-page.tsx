@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowLeft, Check, Paperclip, Download } from "lucide-react";
+import { ArrowRight, ArrowLeft, Check, Paperclip, Download, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { emptyInquiry, inquirySchema, type Inquiry } from "@/lib/inquiry";
+import { inquiryFingerprint, web3FormsSubmitter } from "@/lib/inquiry-submission";
 import { AnimatedHeading, Reveal } from "./motion";
 import { Socials, ContactBand } from "./site-shell";
 import { useCrm } from "./crm-provider";
@@ -12,11 +13,19 @@ export function ContactPage() {
   const [errors, setErrors] = useState<Partial<Record<keyof Inquiry, string>>>({});
   const [files, setFiles] = useState<File[]>([]);
   const [done, setDone] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+  const sendingRef = useRef(false);
+  const sentFingerprints = useRef(new Set<string>());
   const { setLeads } = useCrm();
   const change = (key: keyof Inquiry, value: string) =>
     setForm((current) => ({ ...current, [key]: value }));
-  const fields = [["name", "email"], ["projectType", "budget", "timeline"], ["message"]] as const;
-  const next = () => {
+  const fields = [
+    ["name", "email", "company"],
+    ["projectType", "budget", "timeline"],
+    ["message"],
+  ] as const;
+  const next = async () => {
     const result = inquirySchema.safeParse(form);
     const allErrors: Record<string, string> = {};
     if (!result.success)
@@ -30,14 +39,34 @@ export function ContactPage() {
       setStep(step + 1);
       return;
     }
-    if (!result.success || form.website) return;
+    if (!result.success || sendingRef.current) return;
+    if (form.website) {
+      setDone(true);
+      return;
+    }
+    const fingerprint = inquiryFingerprint(result.data);
+    if (sentFingerprints.current.has(fingerprint)) {
+      setSubmitError("This inquiry has already been sent.");
+      return;
+    }
+    sendingRef.current = true;
+    setSending(true);
+    setSubmitError("");
+    const outcome = await web3FormsSubmitter.submit(result.data);
+    sendingRef.current = false;
+    setSending(false);
+    if (!outcome.ok) {
+      setSubmitError(outcome.error);
+      return;
+    }
+    sentFingerprints.current.add(fingerprint);
     setLeads((current) => [
       ...current,
       {
         id: crypto.randomUUID(),
         name: form.name,
         email: form.email,
-        company: "",
+        company: form.company,
         source: "Website",
         stage: "New",
         value: 0,
@@ -45,7 +74,7 @@ export function ContactPage() {
         followUp: "",
         notes: `${form.projectType} · ${form.budget} · ${form.timeline}\n${form.message}`,
         tags: [form.projectType],
-        activities: ["Inquiry preview created from Website"],
+        activities: ["Inquiry received from Website"],
         tasks: [],
         attachments: files.map((file) => file.name),
       },
