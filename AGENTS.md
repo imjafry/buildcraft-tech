@@ -14,3 +14,4 @@
 - Keep frontend preview data in a shared React context without persistence or simulated authentication; introduce backend integration only when explicitly requested, so preview records are never mistaken for protected production data.
 - Use TanStack file routes for each public page and nested /admin pages, with the CRM parent rendering Outlet and shared site chrome in the root provider.
 - Use global semantic design tokens and studio button variants for all studio visual styling to preserve one coherent theme.
+- Inquiry delivery goes through the InquirySubmitter interface in src/lib/inquiry-submission.ts (Web3Forms, client-side because its free plan blocks server requests); add a database submitter there later instead of changing the form.

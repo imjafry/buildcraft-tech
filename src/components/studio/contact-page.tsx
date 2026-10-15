@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowLeft, Check, Paperclip, Download } from "lucide-react";
+import { ArrowRight, ArrowLeft, Check, Download, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { emptyInquiry, inquirySchema, type Inquiry } from "@/lib/inquiry";
+import { inquiryFingerprint, web3FormsSubmitter } from "@/lib/inquiry-submission";
 import { AnimatedHeading, Reveal } from "./motion";
 import { Socials, ContactBand } from "./site-shell";
 import { useCrm } from "./crm-provider";
@@ -10,13 +11,21 @@ export function ContactPage() {
   const [step, setStep] = useState(0);
   const [form, setForm] = useState<Inquiry>(emptyInquiry);
   const [errors, setErrors] = useState<Partial<Record<keyof Inquiry, string>>>({});
-  const [files, setFiles] = useState<File[]>([]);
+  const files: File[] = [];
   const [done, setDone] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+  const sendingRef = useRef(false);
+  const sentFingerprints = useRef(new Set<string>());
   const { setLeads } = useCrm();
   const change = (key: keyof Inquiry, value: string) =>
     setForm((current) => ({ ...current, [key]: value }));
-  const fields = [["name", "email"], ["projectType", "budget", "timeline"], ["message"]] as const;
-  const next = () => {
+  const fields = [
+    ["name", "email", "company"],
+    ["projectType", "budget", "timeline"],
+    ["message"],
+  ] as const;
+  const next = async () => {
     const result = inquirySchema.safeParse(form);
     const allErrors: Record<string, string> = {};
     if (!result.success)
@@ -30,14 +39,34 @@ export function ContactPage() {
       setStep(step + 1);
       return;
     }
-    if (!result.success || form.website) return;
+    if (!result.success || sendingRef.current) return;
+    if (form.website) {
+      setDone(true);
+      return;
+    }
+    const fingerprint = inquiryFingerprint(result.data);
+    if (sentFingerprints.current.has(fingerprint)) {
+      setSubmitError("This inquiry has already been sent.");
+      return;
+    }
+    sendingRef.current = true;
+    setSending(true);
+    setSubmitError("");
+    const outcome = await web3FormsSubmitter.submit(result.data);
+    sendingRef.current = false;
+    setSending(false);
+    if (!outcome.ok) {
+      setSubmitError(outcome.error);
+      return;
+    }
+    sentFingerprints.current.add(fingerprint);
     setLeads((current) => [
       ...current,
       {
         id: crypto.randomUUID(),
         name: form.name,
         email: form.email,
-        company: "",
+        company: form.company,
         source: "Website",
         stage: "New",
         value: 0,
@@ -45,7 +74,7 @@ export function ContactPage() {
         followUp: "",
         notes: `${form.projectType} · ${form.budget} · ${form.timeline}\n${form.message}`,
         tags: [form.projectType],
-        activities: ["Inquiry preview created from Website"],
+        activities: ["Inquiry received from Website"],
         tasks: [],
         attachments: files.map((file) => file.name),
       },
@@ -79,18 +108,15 @@ export function ContactPage() {
             </h2>
             <p className="page-summary">Based in Dhaka. Working worldwide.</p>
             <Socials />
-            <p className="preview-note">
-              Frontend preview — inquiries are not sent or saved permanently.
-            </p>
           </div>
           <Reveal className="inquiry-form">
             {done ? (
-              <div className="inquiry-success">
+              <div className="inquiry-success" role="status">
                 <span className="success-check">
                   <Check />
                 </span>
-                <h2>Brief ready.</h2>
-                <p>Your inquiry has been added to the CRM preview. No email has been sent.</p>
+                <h2>Inquiry sent.</h2>
+                <p>Thanks — we've received your project details and will reply by email.</p>
                 <Button variant="studio" onClick={download}>
                   <Download />
                   Download your brief
@@ -144,11 +170,18 @@ export function ContactPage() {
                         onChange={(event) => change("email", event.target.value)}
                       />
                     </Field>
+                    <Field label="Company name (optional)" error={errors.company}>
+                      <input
+                        autoComplete="organization"
+                        value={form.company}
+                        onChange={(event) => change("company", event.target.value)}
+                      />
+                    </Field>
                   </>
                 )}
                 {step === 1 && (
                   <>
-                    <Field label="Project type" error={errors.projectType}>
+                    <Field label="Service required" error={errors.projectType}>
                       <select
                         value={form.projectType}
                         onChange={(event) => change("projectType", event.target.value)}
@@ -165,7 +198,7 @@ export function ContactPage() {
                         ))}
                       </select>
                     </Field>
-                    <Field label="Budget range" error={errors.budget}>
+                    <Field label="Estimated budget" error={errors.budget}>
                       <select
                         value={form.budget}
                         onChange={(event) => change("budget", event.target.value)}
@@ -199,42 +232,43 @@ export function ContactPage() {
                 )}
                 {step === 2 && (
                   <>
-                    <Field label="Tell us about your project" error={errors.message}>
+                    <Field label="Project description" error={errors.message}>
                       <textarea
                         rows={6}
                         value={form.message}
                         onChange={(event) => change("message", event.target.value)}
                       />
                     </Field>
-                    <Field label="Attach a brief (optional)">
-                      <span className="file-input">
-                        <Paperclip size={16} />
-                        <input
-                          type="file"
-                          multiple
-                          onChange={(event) => {
-                            setFiles(Array.from(event.target.files ?? []));
-                          }}
-                        />
-                      </span>
-                    </Field>
-                    {files.map((file) => (
-                      <p key={file.name} className="file-name">
-                        {file.name}
-                      </p>
-                    ))}
                   </>
+                )}
+                {submitError && (
+                  <p className="form-error" role="alert">
+                    {submitError}
+                  </p>
                 )}
                 <div className="form-actions">
                   {step > 0 && (
-                    <Button type="button" variant="studioOutline" onClick={() => setStep(step - 1)}>
+                    <Button
+                      type="button"
+                      variant="studioOutline"
+                      disabled={sending}
+                      onClick={() => setStep(step - 1)}
+                    >
                       <ArrowLeft />
                       Back
                     </Button>
                   )}
-                  <Button type="submit" variant="studio">
-                    {step === 2 ? "Preview inquiry" : "Continue"}
-                    <ArrowRight />
+                  <Button type="submit" variant="studio" disabled={sending} aria-busy={sending}>
+                    {sending ? (
+                      <>
+                        <Loader2 className="animate-spin" /> Sending…
+                      </>
+                    ) : (
+                      <>
+                        {step === 2 ? "Send inquiry" : "Continue"}
+                        <ArrowRight />
+                      </>
+                    )}
                   </Button>
                 </div>
               </form>
