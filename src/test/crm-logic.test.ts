@@ -32,6 +32,7 @@ describe("Project inquiry validation", () => {
   const valid = {
     name: "Test Client",
     email: "client@example.com",
+    company: "",
     projectType: "Web application",
     budget: "$1,000–$5,000",
     timeline: "1–3 months",
@@ -46,5 +47,14 @@ describe("Project inquiry validation", () => {
   });
   it("rejects submissions with the spam honeypot filled", () => {
     expect(inquirySchema.safeParse({ ...valid, website: "spam" }).success).toBe(false);
+  });
+});
+import { buildWeb3FormsPayload } from "@/lib/inquiry-submission";
+describe("Web3Forms payload", () => {
+  it("maps the honeypot to botcheck and includes all fields", () => {
+    const p = buildWeb3FormsPayload({ name: "A B", email: "a@b.co", company: "", projectType: "E-commerce", budget: "$10,000+", timeline: "Flexible", message: "Build a store please", website: "" }, "key");
+    expect(p.botcheck).toBe("");
+    expect(p.service).toBe("E-commerce");
+    expect(p.replyto).toBe("a@b.co");
   });
 });

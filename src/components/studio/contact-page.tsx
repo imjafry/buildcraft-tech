@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowLeft, Check, Paperclip, Download, Loader2 } from "lucide-react";
+import { ArrowRight, ArrowLeft, Check, Download, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { emptyInquiry, inquirySchema, type Inquiry } from "@/lib/inquiry";
 import { inquiryFingerprint, web3FormsSubmitter } from "@/lib/inquiry-submission";
@@ -11,7 +11,7 @@ export function ContactPage() {
   const [step, setStep] = useState(0);
   const [form, setForm] = useState<Inquiry>(emptyInquiry);
   const [errors, setErrors] = useState<Partial<Record<keyof Inquiry, string>>>({});
-  const [files, setFiles] = useState<File[]>([]);
+  const files: File[] = [];
   const [done, setDone] = useState(false);
   const [sending, setSending] = useState(false);
   const [submitError, setSubmitError] = useState("");
@@ -181,7 +181,7 @@ export function ContactPage() {
                 )}
                 {step === 1 && (
                   <>
-                    <Field label="Project type" error={errors.projectType}>
+                    <Field label="Service required" error={errors.projectType}>
                       <select
                         value={form.projectType}
                         onChange={(event) => change("projectType", event.target.value)}
@@ -198,7 +198,7 @@ export function ContactPage() {
                         ))}
                       </select>
                     </Field>
-                    <Field label="Budget range" error={errors.budget}>
+                    <Field label="Estimated budget" error={errors.budget}>
                       <select
                         value={form.budget}
                         onChange={(event) => change("budget", event.target.value)}
@@ -232,7 +232,7 @@ export function ContactPage() {
                 )}
                 {step === 2 && (
                   <>
-                    <Field label="Tell us about your project" error={errors.message}>
+                    <Field label="Project description" error={errors.message}>
                       <textarea
                         rows={6}
                         value={form.message}
