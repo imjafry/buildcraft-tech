@@ -108,18 +108,15 @@ export function ContactPage() {
             </h2>
             <p className="page-summary">Based in Dhaka. Working worldwide.</p>
             <Socials />
-            <p className="preview-note">
-              Frontend preview — inquiries are not sent or saved permanently.
-            </p>
           </div>
           <Reveal className="inquiry-form">
             {done ? (
-              <div className="inquiry-success">
+              <div className="inquiry-success" role="status">
                 <span className="success-check">
                   <Check />
                 </span>
-                <h2>Brief ready.</h2>
-                <p>Your inquiry has been added to the CRM preview. No email has been sent.</p>
+                <h2>Inquiry sent.</h2>
+                <p>Thanks — we've received your project details and will reply by email.</p>
                 <Button variant="studio" onClick={download}>
                   <Download />
                   Download your brief
@@ -171,6 +168,13 @@ export function ContactPage() {
                         autoComplete="email"
                         value={form.email}
                         onChange={(event) => change("email", event.target.value)}
+                      />
+                    </Field>
+                    <Field label="Company name (optional)" error={errors.company}>
+                      <input
+                        autoComplete="organization"
+                        value={form.company}
+                        onChange={(event) => change("company", event.target.value)}
                       />
                     </Field>
                   </>
@@ -235,35 +239,36 @@ export function ContactPage() {
                         onChange={(event) => change("message", event.target.value)}
                       />
                     </Field>
-                    <Field label="Attach a brief (optional)">
-                      <span className="file-input">
-                        <Paperclip size={16} />
-                        <input
-                          type="file"
-                          multiple
-                          onChange={(event) => {
-                            setFiles(Array.from(event.target.files ?? []));
-                          }}
-                        />
-                      </span>
-                    </Field>
-                    {files.map((file) => (
-                      <p key={file.name} className="file-name">
-                        {file.name}
-                      </p>
-                    ))}
                   </>
+                )}
+                {submitError && (
+                  <p className="form-error" role="alert">
+                    {submitError}
+                  </p>
                 )}
                 <div className="form-actions">
                   {step > 0 && (
-                    <Button type="button" variant="studioOutline" onClick={() => setStep(step - 1)}>
+                    <Button
+                      type="button"
+                      variant="studioOutline"
+                      disabled={sending}
+                      onClick={() => setStep(step - 1)}
+                    >
                       <ArrowLeft />
                       Back
                     </Button>
                   )}
-                  <Button type="submit" variant="studio">
-                    {step === 2 ? "Preview inquiry" : "Continue"}
-                    <ArrowRight />
+                  <Button type="submit" variant="studio" disabled={sending} aria-busy={sending}>
+                    {sending ? (
+                      <>
+                        <Loader2 className="animate-spin" /> Sending…
+                      </>
+                    ) : (
+                      <>
+                        {step === 2 ? "Send inquiry" : "Continue"}
+                        <ArrowRight />
+                      </>
+                    )}
                   </Button>
                 </div>
               </form>
