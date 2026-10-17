@@ -72,7 +72,6 @@ export function SiteShell({ children }: { children: ReactNode }) {
           <header className="site-header page-width">
             <Link to="/" className="wordmark">
 <BrandLogo />
-              <sup>®</sup>
             </Link>
             <nav className="desktop-nav" aria-label="Main navigation">
               {navigation.map((item) => (
