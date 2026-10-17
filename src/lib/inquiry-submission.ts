@@ -31,7 +31,7 @@ export function buildWeb3FormsPayload(inquiry: Inquiry, accessKey: string) {
 export const web3FormsSubmitter: InquirySubmitter = {
   async submit(inquiry) {
     const accessKey =
-      (import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined) ?? WEB3FORMS_PUBLIC_ACCESS_KEY;
+      (import.meta.env['VITE_WEB3FORMS_ACCESS_KEY'] as string | undefined) ?? WEB3FORMS_PUBLIC_ACCESS_KEY;
     if (!accessKey) return { ok: false, error: "The contact form isn't configured yet. Please email us directly." };
     try {
       const response = await fetch(WEB3FORMS_ENDPOINT, {
