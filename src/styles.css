@@ -471,3 +471,21 @@ input[type=checkbox] { accent-color:var(--primary); width:15px; height:15px; fle
   font-size: 0.875rem;
   margin-top: 0.75rem;
 }
+
+.brand-logo { display: inline-flex; align-items: center; line-height: 0; }
+.brand-logo img { height: auto; }
+.brand-logo-full { width: clamp(140px, 14vw, 180px); }
+.brand-logo-icon { display: none; width: 30px; }
+.brand-logo-icon.always { display: block; }
+@media (max-width: 480px) {
+  .brand-logo-full { display: none; }
+  .brand-logo-icon { display: block; }
+}
+.art-logo-mark { filter: drop-shadow(0 0 18px color-mix(in oklab, var(--primary) 45%, transparent)); }
+.wordmark .brand-logo .brand-logo-icon:not(.always) { display: none; }
+.wordmark .brand-logo .brand-logo-full { display: block; }
+.wordmark:has(.brand-logo)::after { content: none; }
+@media (max-width: 480px) {
+  .wordmark .brand-logo .brand-logo-full { display: none; }
+  .wordmark .brand-logo .brand-logo-icon:not(.always) { display: block; }
+}

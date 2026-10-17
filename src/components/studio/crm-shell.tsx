@@ -1,3 +1,4 @@
+import { BrandLogo } from "./brand-logo";
 import { useState } from "react";
 import { Link, Outlet } from "@tanstack/react-router";
 import { Menu, X, ArrowUpRight } from "lucide-react";
@@ -19,7 +20,7 @@ export function CrmShell() {
     <div className="crm-layout">
       <div className="crm-mobile-bar">
         <Link to="/" className="wordmark">
-          {studio.name}
+<BrandLogo />
           <sup>®</sup>
         </Link>
         <Button
@@ -32,7 +33,7 @@ export function CrmShell() {
       </div>
       <aside className={`crm-sidebar ${open ? "is-open" : ""}`}>
         <Link to="/" className="wordmark">
-          {studio.name}
+<BrandLogo />
           <sup>®</sup>
         </Link>
         <nav aria-label="CRM navigation">
