@@ -1,3 +1,4 @@
+import { BrandLogo } from "./brand-logo";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -70,7 +71,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
           {pathname === "/" && <Ticker />}
           <header className="site-header page-width">
             <Link to="/" className="wordmark">
-              {studio.name}
+<BrandLogo />
               <sup>®</sup>
             </Link>
             <nav className="desktop-nav" aria-label="Main navigation">

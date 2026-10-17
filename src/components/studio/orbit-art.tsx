@@ -1,3 +1,4 @@
+import { brandIconUrl } from "./brand-logo";
 export function OrbitArt() {
   return (
     <div className="orbit-art" aria-hidden="true">
@@ -32,9 +33,7 @@ export function OrbitArt() {
         </g>
         <circle cx="260" cy="260" r="110" className="art-inner" />
         <circle cx="260" cy="260" r="82" className="art-core" />
-        <text x="260" y="267" textAnchor="middle" className="art-logo">
-          [LOGO]
-        </text>
+        <image href={brandIconUrl} x="212" y="205" width="96" height="110" className="art-logo-mark" />
       </svg>
     </div>
   );

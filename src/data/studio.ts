@@ -1,5 +1,5 @@
 export const studio = {
-  name: "[COMPANY]",
+  name: "buildcraft.tech",
   owner: "Jafry Mondol Deep",
   email: "[YOUR EMAIL]",
   description:
