@@ -1,5 +1,5 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { ProjectPage } from "@/components/studio/public-pages";
+import { ProjectCaseStudy } from "@/components/studio/project-case-study";
 import { portfolioProjects } from "@/data/studio";
 import { pageHead } from "@/lib/page-head";
 export const Route = createFileRoute("/work/$slug")({
@@ -19,5 +19,5 @@ function ProjectRoute() {
   const { slug } = Route.useParams();
   const project = portfolioProjects.find((p) => p.slug === slug);
   if (!project) return null;
-  return <ProjectPage project={project} />;
+  return <ProjectCaseStudy project={project} />;
 }

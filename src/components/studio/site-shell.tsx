@@ -193,13 +193,9 @@ export function ContactBand() {
         <h2>Let's build.</h2>
         <Button variant="studioInverse" asChild>
           <Link to="/contact">
-            {studio.email} <ArrowUpRight />
+            Start a project <ArrowUpRight />
           </Link>
         </Button>
-        <div className="find-me">
-          <span>FIND ME ON</span>
-          <Socials />
-        </div>
         <div className="footer-bottom">
           <span>© 2026 {studio.name}</span>
           <Socials />

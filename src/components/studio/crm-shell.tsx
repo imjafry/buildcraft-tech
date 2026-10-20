@@ -21,7 +21,6 @@ export function CrmShell() {
       <div className="crm-mobile-bar">
         <Link to="/" className="wordmark">
 <BrandLogo />
-          <sup>®</sup>
         </Link>
         <Button
           variant="studioIcon"
@@ -34,7 +33,6 @@ export function CrmShell() {
       <aside className={`crm-sidebar ${open ? "is-open" : ""}`}>
         <Link to="/" className="wordmark">
 <BrandLogo />
-          <sup>®</sup>
         </Link>
         <nav aria-label="CRM navigation">
           {links.map((link) => (

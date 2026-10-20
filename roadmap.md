@@ -6,4 +6,6 @@
 - [ ] Stage 3: Cloud, authentication, data and email integration. Deferred by user.
 - [x] Build matching frontend CRM dashboard, pipeline, leads and detail panel with working sample-data interactions.
 - [x] Build frontend clients, projects, invoices, reviews and settings pages.
-- [x] Verify navigation, inquiry-to-client conversion, pipeline updates, animations and responsive layouts at 320–1920px. Seven tests pass. No real authentication, persistence or email delivery until Cloud integration.
+- [x] Verify navigation, inquiry-to-client conversion, pipeline updates, animations and responsive layouts at 320–1920px. Seven tests pass. No real authentication, persistence or email delivery until Cloud integration.- [ ] Footer: remove repeated links from "Let's build" band; email button -> /contact
+- [ ] Project details page: structure/motion inspired by ahmedshamswali.com project page
+- [ ] Supabase code written (not connected) for user to migrate
