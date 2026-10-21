@@ -1,5 +1,7 @@
 # Studio website
 
+- [ ] Refine project-details ending and upgrade the shared process section with interactive motion; verify desktop/mobile and reduced motion.
+
 - [x] Stage 1: design system, shared layout, ticker, navigation, animated hero, stats, tech band, services; verified 320–1920px and navigation/contact panels. Statistics remain bracketed until real values are supplied.
 - [x] Match the supplied home and project-detail screenshots, including all sections and earlier motion requirements.
 - [x] Build work index, about, services, process and contact pages with shared navigation.

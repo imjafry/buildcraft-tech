@@ -183,12 +183,20 @@ export function ProjectCaseStudy({ project }: { project: StudioProject }) {
         </div>
       </main>
 
-      <Link to="/work/$slug" params={{ slug: next.slug }} className="next-project">
-        <div className="page-width">
-          <span>Next project</span>
-          <strong>{next.title} <ArrowUpRight /></strong>
-        </div>
-      </Link>
+      <section className="case-next-section" aria-label="Next project">
+        <Reveal className="page-width">
+          <Button variant="link" asChild className="case-next-link">
+            <Link to="/work/$slug" params={{ slug: next.slug }}>
+              <span className="case-next-copy">
+                <span className="section-label">/ NEXT PROJECT — 0{(index + 1) % portfolioProjects.length + 1}</span>
+                <strong>{next.title}</strong>
+                <span className="case-next-meta">{next.category}<span aria-hidden="true">/</span>{next.tech.slice(0, 2).join(" · ")}</span>
+              </span>
+              <span className="case-next-arrow"><ArrowUpRight /></span>
+            </Link>
+          </Button>
+        </Reveal>
+      </section>
       <ContactBand />
 
       <Button
