@@ -15,3 +15,4 @@
 - Use TanStack file routes for each public page and nested /admin pages, with the CRM parent rendering Outlet and shared site chrome in the root provider.
 - Use global semantic design tokens and studio button variants for all studio visual styling to preserve one coherent theme.
 - Inquiry delivery goes through the InquirySubmitter interface in src/lib/inquiry-submission.ts (Web3Forms, client-side because its free plan blocks server requests); add a database submitter there later instead of changing the form.
+- Keep the shared interactive process presentation in a dedicated studio component with workflow content in a typed data module; all public placements share the same motion and accessibility behavior.

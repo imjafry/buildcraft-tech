@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import { services, portfolioProjects, processSteps, type StudioProject } from "@/data/studio";
+import { services, portfolioProjects, type StudioProject } from "@/data/studio";
+export { ProcessSection } from "./process-section";
 import { Reveal } from "./motion";
 import { useCrm } from "./crm-provider";
 export function PlaceholderImage({ label, className = "" }: { label: string; className?: string }) {
@@ -67,24 +68,6 @@ export function SelectedWork() {
           )}
         </div>
       </div>
-    </section>
-  );
-}
-export function ProcessSection() {
-  return (
-    <section className="process-section page-width section-space" id="process">
-      <Reveal>
-        <p className="section-label">/ 04 — PROCESS</p>
-        <div className="process-grid">
-          {processSteps.map((step, index) => (
-            <div key={step.title}>
-              <p>STEP 0{index + 1}</p>
-              <h3>{step.title}</h3>
-              <span>{step.description}</span>
-            </div>
-          ))}
-        </div>
-      </Reveal>
     </section>
   );
 }
