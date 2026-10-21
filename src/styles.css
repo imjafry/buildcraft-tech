@@ -546,3 +546,4 @@ input[type=checkbox] { accent-color:var(--primary); width:15px; height:15px; fle
   .case-block p, .case-block li { font-size: 14px; }
   .case-top { right: 14px; bottom: 70px; }
 }
+.case-tech-group .tech-tag { padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px; font-size: 12px; }
