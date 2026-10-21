@@ -73,7 +73,8 @@ export async function convertLeadToClient(lead: Lead): Promise<Client> {
 
 // ---------- Admin auth ----------
 export async function signInAdmin(email: string, password: string) {
-  check(await requireSupabase().auth.signInWithPassword({ email, password }));
+  const { error } = await requireSupabase().auth.signInWithPassword({ email, password });
+  if (error) throw new Error(error.message);
 }
 export async function signOutAdmin() {
   await requireSupabase().auth.signOut();
