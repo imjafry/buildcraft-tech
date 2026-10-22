@@ -39,6 +39,7 @@ export function ProcessSection() {
           );
         })}
       </div>
+      {active !== 0 && (
       <div id="workflow-detail" className="workflow-detail">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div key={active} className="workflow-detail-inner" initial={reduced ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={reduced ? { opacity: 1 } : { opacity: 0, y: -8 }} transition={{ duration: reduced ? 0 : 0.25 }}>
@@ -60,6 +61,7 @@ export function ProcessSection() {
           </motion.div>
         </AnimatePresence>
       </div>
+      )}
     </section>
   );
 }
