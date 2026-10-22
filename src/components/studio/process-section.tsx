@@ -29,7 +29,7 @@ export function ProcessSection() {
           const StageIcon = stageIcons[index] ?? Layers3;
           return (
             <motion.div key={stage.title} initial={reduced ? false : { opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.1, duration: 0.45 }}>
-              <Button variant="ghost" className={`workflow-stage ${active === index ? "is-active" : ""}`} aria-pressed={active === index} aria-controls="workflow-detail" onClick={() => setActive(index)}>
+              <Button variant="ghost" className={`workflow-stage ${active === index ? "is-active" : ""}`} aria-pressed={active === index} aria-controls={index === 0 ? undefined : "workflow-detail"} onClick={() => setActive(index)}>
                 {active === index && <motion.span className="workflow-active-line" {...(reduced ? {} : { layoutId: "workflow-stage-line" })} transition={{ type: "spring", stiffness: 250, damping: 30 }} />}
                 <span className="workflow-stage-top"><span>STEP 0{index + 1}</span><StageIcon /></span>
                 <span className="workflow-stage-title">{stage.title}<ArrowRight /></span>
@@ -39,6 +39,7 @@ export function ProcessSection() {
           );
         })}
       </div>
+      {active !== 0 && (
       <div id="workflow-detail" className="workflow-detail">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div key={active} className="workflow-detail-inner" initial={reduced ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={reduced ? { opacity: 1 } : { opacity: 0, y: -8 }} transition={{ duration: reduced ? 0 : 0.25 }}>
@@ -60,6 +61,7 @@ export function ProcessSection() {
           </motion.div>
         </AnimatePresence>
       </div>
+      )}
     </section>
   );
 }
