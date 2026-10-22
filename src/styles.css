@@ -563,20 +563,7 @@ input[type=checkbox] { accent-color:var(--primary); width:15px; height:15px; fle
 /* Shared process: selectable stages, scroll progress, and a sequenced diagram. */
 .process-workflow .section-heading { align-items: flex-end; gap: 24px; }
 .workflow-caption { font-size: 10px; color: var(--muted-foreground); line-height: 1.8; }
-.workflow-scroll-track { height: 2px; background: var(--border); overflow: hidden; margin-top: 36px; }
-.workflow-scroll-track > div { height: 100%; background: var(--primary); transform-origin: left; }
-.workflow-stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
-.workflow-stages > div { min-width: 0; }
-.workflow-stage { position: relative; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; width: 100%; height: 200px; padding: 24px 0; white-space: normal; border-radius: 0; text-align: left; gap: 18px; color: var(--muted-foreground); }
-.workflow-stage:hover, .workflow-stage.is-active { background: transparent; color: var(--foreground); }
-.workflow-active-line { position: absolute; inset: 0 0 auto; height: 3px; background: var(--primary); }
-.workflow-stage-top { display: flex; align-items: center; justify-content: space-between; font-size: 10px; color: var(--muted-foreground); }
-.workflow-stage.is-active .workflow-stage-top { color: var(--primary); }
-.workflow-stage-title { display: flex; align-items: center; justify-content: space-between; font-family: var(--font-heading); font-size: 23px; color: var(--foreground); }
-.workflow-stage-title svg { opacity: 0; transform: translateX(-8px); transition: opacity .25s, transform .25s; }
-.workflow-stage.is-active .workflow-stage-title svg, .workflow-stage:hover .workflow-stage-title svg { opacity: 1; transform: none; color: var(--primary); }
-.workflow-stage-summary { font-size: 11px; line-height: 1.8; font-weight: 400; }
-.workflow-detail { border-block: 1px solid var(--border); }
+.workflow-detail { border-block: 1px solid var(--border); margin-top: 44px; }
 .workflow-detail-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; padding-block: 40px; }
 .workflow-visual { background-color: var(--card); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 28px 28px; padding: 24px; min-height: 320px; overflow: hidden; border: 1px solid var(--border); border-radius: 16px; }
 .workflow-visual-heading { display: flex; align-items: center; justify-content: space-between; color: var(--muted-foreground); font-size: 10px; }
@@ -599,13 +586,12 @@ input[type=checkbox] { accent-color:var(--primary); width:15px; height:15px; fle
 .workflow-outputs li { display: flex; align-items: center; gap: 10px; font-size: 11px; }
 .workflow-outputs svg { color: var(--primary); }
 .workflow-next { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--border); padding-top: 16px; font-size: 10px; color: var(--muted-foreground); }
+.workflow-nav { display: flex; align-items: center; gap: 10px; }
 @media (max-width: 1000px) {
   .workflow-detail-inner { gap: 32px; }
   .workflow-diagram { grid-template-columns: 72px minmax(0, 1fr); gap: 24px; }
   .workflow-symbol { width: 72px; height: 72px; }
   .workflow-symbol::after { width: 24px; }
-  .workflow-stages { gap: 16px; }
-  .workflow-stage-title { font-size: 19px; }
 }
 @media (max-width: 700px) {
   .case-next-section { padding: 40px 0 52px; }
@@ -617,16 +603,12 @@ input[type=checkbox] { accent-color:var(--primary); width:15px; height:15px; fle
   .case-next-meta { font-size: 10px; gap: 8px; }
   .process-workflow .section-heading { display: block; }
   .workflow-caption { display: block; margin-top: 18px; }
-  .workflow-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
-  .workflow-stage { height: 180px; gap: 14px; padding: 20px 0; border-bottom: 1px solid var(--border); }
-  .workflow-stage-title { font-size: 18px; }
-  .workflow-stage-summary { font-size: 10px; }
   .workflow-detail-inner { grid-template-columns: 1fr; padding-block: 28px; gap: 28px; }
   .workflow-visual { min-height: 290px; padding: 20px; }
   .workflow-copy h3 { font-size: 28px; }
   .workflow-description { min-height: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .case-next-arrow, .workflow-stage-title svg { transition: none; }
+  .case-next-arrow { transition: none; }
   .case-next-link:hover .case-next-arrow { transform: none; }
 }
