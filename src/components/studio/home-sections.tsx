@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import { services, portfolioProjects, type StudioProject } from "@/data/studio";
+import { portfolioProjects, type StudioProject } from "@/data/studio";
 export { ProcessSection } from "./process-section";
+export { ServiceSection } from "./service-section";
 import { Reveal } from "./motion";
 import { useCrm } from "./crm-provider";
 export function PlaceholderImage({ label, className = "" }: { label: string; className?: string }) {
@@ -10,30 +11,6 @@ export function PlaceholderImage({ label, className = "" }: { label: string; cla
       <span>{label}</span>
       <div className="scanline" />
     </div>
-  );
-}
-export function ServiceSection() {
-  return (
-    <section className="services-section page-width" id="services">
-      <Reveal className="section-heading">
-        <div>
-          <p className="section-label">/ 01 — SERVICES</p>
-          <h2>What we build</h2>
-        </div>
-      </Reveal>
-      <div className="service-list">
-        {services.map((service) => (
-          <Reveal key={service.number}>
-            <Link to="/contact" className="service-row">
-              <span className="service-number">{service.number}</span>
-              <h3>{service.title}</h3>
-              <p>{service.description}</p>
-              <ArrowUpRight className="service-hover-arrow" />
-            </Link>
-          </Reveal>
-        ))}
-      </div>
-    </section>
   );
 }
 export function ProjectCard({ project, index }: { project: StudioProject; index: number }) {
