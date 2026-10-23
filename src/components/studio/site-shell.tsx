@@ -32,7 +32,9 @@ export function SiteShell({ children }: { children: ReactNode }) {
   const [command, setCommand] = useState(false);
   const [search, setSearch] = useState("");
   const reduced = useReducedMotion();
+  const [hydrated, setHydrated] = useState(false);
   const cursor = useRef<HTMLDivElement>(null);
+  useEffect(() => setHydrated(true), []);
   useEffect(() => {
     setMenu(false);
     setCommand(false);
@@ -125,7 +127,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
       )}
       <motion.div
         key={pathname}
-        initial={reduced ? false : { opacity: 0 }}
+        initial={hydrated && reduced ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.35 }}
       >
@@ -169,7 +171,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
         <Command size={15} />
         <span>K</span>
       </Button>
-      {!reduced && <div className="cursor-follower" ref={cursor} aria-hidden="true" />}
+      {!(hydrated && reduced) && <div className="cursor-follower" ref={cursor} aria-hidden="true" />}
     </div>
   );
 }
