@@ -10,7 +10,7 @@ import { ServiceProductVisual } from "./service-product-visual";
 function ServiceItem({ service, index, active, onActivate }: { service: (typeof services)[number]; index: number; active: boolean; onActivate: (index: number) => void }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
-  const inView = useInView(ref, { margin: "-30% 0px -40% 0px" });
+  const inView = useInView(ref, { margin: "-45% 0px -45% 0px" });
   useEffect(() => { if (inView) onActivate(index); }, [inView, index, onActivate]);
   return (
     <motion.div ref={ref} className={`service-chapter ${active ? "is-active" : ""}`}
