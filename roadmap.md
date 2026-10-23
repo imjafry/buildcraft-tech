@@ -1,6 +1,5 @@
 # Studio website
-
-- [x] Premium services section: refined typography, product schematics and scroll-linked reveals; verified desktop, phone, reduced motion, contact navigation and clean runtime.
+- [x] Replace rejected service rows with a scroll-led product showcase; verified desktop, phone, reduced motion and contact links.
 
 - [x] Refine project-details ending and upgrade the shared process section with interactive motion; verified stage changes, next-project/contact links, desktop/mobile and reduced motion.
 
