@@ -1,59 +1,51 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { motion, useReducedMotion, useScroll } from "framer-motion";
-import { ArrowUpRight, Code2, LayoutDashboard, ShoppingBag, Braces } from "lucide-react";
+import { motion, useInView, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { services } from "@/data/studio";
 import { Reveal } from "./motion";
+import { ServiceProductVisual } from "./service-product-visual";
 
-const icons = [Code2, LayoutDashboard, ShoppingBag, Braces];
-
-function ServiceVisual({ index }: { index: number }) {
-  const Icon = icons[index] ?? Code2;
-  return (
-    <div className={`service-blueprint service-blueprint-${index}`} aria-hidden="true">
-      <div className="service-blueprint-bar"><span /><span /><span /><i /></div>
-      <div className="service-blueprint-body">
-        <div className="service-blueprint-icon"><Icon strokeWidth={1.3} /></div>
-        <div className="service-blueprint-lines"><i /><i /><i /></div>
-        <div className="service-blueprint-modules"><span /><span /><span /></div>
-      </div>
-      <span className="service-blueprint-coordinate">BC / 0{index + 1}</span>
-    </div>
-  );
-}
-
-function ServiceItem({ service, index }: { service: (typeof services)[number]; index: number }) {
+function ServiceItem({ service, index, active, onActivate }: { service: (typeof services)[number]; index: number; active: boolean; onActivate: (index: number) => void }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 85%", "end 45%"] });
+  const inView = useInView(ref, { margin: "-30% 0px -40% 0px" });
+  useEffect(() => { if (inView) onActivate(index); }, [inView, index, onActivate]);
   return (
-    <motion.div ref={ref} className="premium-service-item"
+    <motion.div ref={ref} className={`service-chapter ${active ? "is-active" : ""}`}
       initial={reduced ? false : { opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}>
-      <motion.div className="service-reading-line" style={{ scaleX: reduced ? 1 : scrollYProgress }} aria-hidden="true" />
-      <Link to="/contact" className="premium-service-link" aria-label={`Discuss ${service.title.toLowerCase()}`}>
-        <span className="premium-service-number">{service.number}<span>/</span></span>
-        <div className="premium-service-copy">
+        <div className="service-chapter-number"><span>/{service.number}</span><span>{["PRODUCT ENGINEERING", "BUSINESS INTELLIGENCE", "DIGITAL COMMERCE", "CONNECTED SYSTEMS"][index]}</span></div>
+        <div className="service-chapter-copy">
           <h3>{service.title}</h3>
           <p>{service.description}</p>
-          <div className="premium-service-stack">{service.tags.split(" / ").map(tag => <span key={tag}>{tag}</span>)}</div>
+          <div className="service-chapter-stack">{service.tags.split(" / ").map(tag => <span key={tag}>{tag}</span>)}</div>
+          <Button variant="link" asChild className="service-chapter-cta"><Link to="/contact" onFocus={() => onActivate(index)}>Discuss your project <ArrowUpRight size={16}/></Link></Button>
         </div>
-        <ServiceVisual index={index} />
-        <span className="premium-service-arrow"><ArrowUpRight strokeWidth={1.5} /></span>
-      </Link>
+        <div className="service-mobile-visual"><ServiceProductVisual index={index}/></div>
     </motion.div>
   );
 }
 
 export function ServiceSection() {
+  const [active, setActive] = useState(0);
+  const ref = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start center", "end center"] });
+  const progress = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
+  const y = useTransform(progress, [0, 1], [18, -18]);
   return (
-    <section className="services-section premium-services page-width" id="services" aria-labelledby="services-title">
+    <section className="services-section service-showcase page-width" id="services" aria-labelledby="services-title">
       <Reveal className="section-heading">
         <div><p className="section-label">/ 01 — SERVICES</p><h2 id="services-title">What we <span>build</span></h2></div>
-        <span className="services-edition">ENGINEERING / DESIGN / DELIVERY</span>
+        <p className="service-heading-note">From the first interaction<br />to the last line of code.</p>
       </Reveal>
-      <div className="premium-service-list">{services.map((service, index) => <ServiceItem key={service.number} service={service} index={index} />)}</div>
+      <div className="service-showcase-layout" ref={ref}>
+        <div className="service-showcase-sticky"><motion.div style={{ y: reduced ? 0 : y }}><ServiceProductVisual index={active}/></motion.div><div className="service-showcase-progress"><motion.div style={{ scaleX: reduced ? 1 : progress }}/></div></div>
+        <div className="service-chapters">{services.map((service, index) => <ServiceItem key={service.number} service={service} index={index} active={active === index} onActivate={setActive}/>)}</div>
+      </div>
     </section>
   );
 }
