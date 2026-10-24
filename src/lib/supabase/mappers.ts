@@ -18,7 +18,7 @@ export interface LeadRow {
   attachments: string[];
 }
 export interface ClientRow { id: string; name: string; company: string; email: string; source: string; lead_id?: string | null }
-export interface ProjectRow { id: string; client_id: string; title: string; status: CrmProject["status"] }
+export interface ProjectRow { id: string; client_id: string; title: string; status: CrmProject["status"]; details?: CrmProject["details"] | null }
 export interface InvoiceRow { id: string; project_id: string; amount: number; status: Invoice["status"]; due: string | null }
 export interface ReviewRow { id: string; name: string; role: string; company: string; quote: string; rating: number; source: string; published: boolean }
 
@@ -57,8 +57,8 @@ export const leadToRow = (l: Lead): Omit<LeadRow, "id"> => ({
 export const clientFromRow = (r: ClientRow): Client => ({ id: r.id, name: r.name, company: r.company, email: r.email, source: r.source });
 export const clientToRow = (c: Client) => ({ name: c.name, company: c.company, email: c.email, source: c.source });
 
-export const projectFromRow = (r: ProjectRow): CrmProject => ({ id: r.id, title: r.title, clientId: r.client_id, status: r.status });
-export const projectToRow = (p: CrmProject) => ({ title: p.title, client_id: p.clientId, status: p.status });
+export const projectFromRow = (r: ProjectRow): CrmProject => ({ id: r.id, title: r.title, clientId: r.client_id, status: r.status, ...(r.details ? { details: r.details } : {}) });
+export const projectToRow = (p: CrmProject) => ({ title: p.title, client_id: p.clientId, status: p.status, details: p.details ?? null });
 
 export const invoiceFromRow = (r: InvoiceRow): Invoice => ({ id: r.id, projectId: r.project_id, amount: Number(r.amount), status: r.status, due: r.due ?? "" });
 export const invoiceToRow = (i: Invoice) => ({ project_id: i.projectId, amount: i.amount, status: i.status, due: i.due || null });
