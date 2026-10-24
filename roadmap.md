@@ -1,5 +1,5 @@
 # Studio website
-- [ ] Pin service visuals through every scroll step and restrict contact links to titles/discussion buttons; verify both scroll directions and mobile.
+- [x] Pin service visuals through every scroll step and restrict contact links to titles/discussion buttons; verified all four steps in both directions, contact navigation, mobile, and reduced motion.
 - [x] Replace rejected service rows with a scroll-led product showcase; verified desktop, phone, reduced motion and contact links.
 
 - [x] Refine project-details ending and upgrade the shared process section with interactive motion; verified stage changes, next-project/contact links, desktop/mobile and reduced motion.
