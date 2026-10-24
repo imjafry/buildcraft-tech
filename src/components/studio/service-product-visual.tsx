@@ -29,7 +29,7 @@ export function ServiceProductVisual({ index }: { index: number }) {
     <div className="product-scene-cross cross-top">+</div><div className="product-scene-cross cross-bottom">+</div>
     <div className="product-window">
       <div className="product-window-bar"><div><i /><i /><i /></div><span>buildcraft / {['application', 'analytics', 'commerce', 'infrastructure'][index]}</span><span>↗</span></div>
-      <div className="product-window-content"><AnimatePresence mode="wait" initial={false}><motion.div key={index} initial={reduced ? false : { opacity: 0, y: 16, filter: "blur(4px)" }} animate={{opacity:1,y:0,filter:"blur(0px)"}} exit={reduced ? {} : {opacity:0,y:-12}} transition={{duration:.35}}><ProductInterface index={index}/></motion.div></AnimatePresence></div>
+      <div className="product-window-content"><AnimatePresence initial={false}><motion.div key={index} initial={reduced ? false : { opacity: 0, y: 10 }} animate={{opacity:1,y:0}} exit={{opacity:0}} transition={{duration: reduced ? 0 : .22}}><ProductInterface index={index}/></motion.div></AnimatePresence></div>
     </div>
     <div className="product-scene-caption"><span>DESIGN → ENGINEERING → DELIVERY</span><span>0{index + 1} / 04</span></div>
   </div>;
