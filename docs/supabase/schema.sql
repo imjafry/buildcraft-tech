@@ -68,6 +68,7 @@ create table public.projects (
   client_id uuid not null references public.clients(id) on delete cascade,
   title text not null,
   status public.project_status not null default 'Planning',
+  details jsonb,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );

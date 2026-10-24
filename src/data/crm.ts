@@ -26,11 +26,36 @@ export interface Client {
   email: string;
   source: string;
 }
+export interface ProjectDetails {
+  category: string;
+  year: string;
+  role: string;
+  summary: string;
+  tech: string[];
+  overview: string;
+  contributions: string[];
+  technical: string;
+  futurePlans: string;
+  liveUrl: string;
+}
+export const emptyProjectDetails: ProjectDetails = {
+  category: "Web applications",
+  year: "",
+  role: "",
+  summary: "",
+  tech: [],
+  overview: "",
+  contributions: [],
+  technical: "",
+  futurePlans: "",
+  liveUrl: "",
+};
 export interface CrmProject {
   id: string;
   title: string;
   clientId: string;
   status: "Planning" | "Active" | "Completed";
+  details?: ProjectDetails;
 }
 export interface Invoice {
   id: string;

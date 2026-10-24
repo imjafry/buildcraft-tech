@@ -6,6 +6,7 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/compone
 import { useCrm } from "./crm-provider";
 import { CrmHeading } from "./crm-dashboard";
 import { Field } from "./contact-page";
+import { ProjectEditor } from "./crm-project-editor";
 import type { CrmProject, Invoice } from "@/data/crm";
 import type { StudioReview } from "@/data/studio";
 type RecordPage = "clients" | "projects" | "invoices";
@@ -115,7 +116,8 @@ export function RecordsPage({ kind }: { kind: RecordPage }) {
         </div>
         {!records.length && <p className="empty-state">No {kind} yet.</p>}
       </div>
-      <Dialog open={dialog} onOpenChange={setDialog}>
+      {kind === "projects" && <ProjectEditor open={dialog} onOpenChange={setDialog} projectId={selected} />}
+      <Dialog open={dialog && kind !== "projects"} onOpenChange={setDialog}>
         <DialogContent className="studio-dialog">
           <DialogTitle>{record?.name ?? `Add ${kind.slice(0, -1)}`}</DialogTitle>
           <DialogDescription>
