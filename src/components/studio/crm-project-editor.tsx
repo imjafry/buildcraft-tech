@@ -1,153 +1,192 @@
-import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Check, Trash2 } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { ArrowLeft, ArrowUpRight, Check, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { emptyProjectDetails, type CrmProject } from "@/data/crm";
 import { services } from "@/data/studio";
-import { Field } from "./contact-page";
+import { PlaceholderImage } from "./home-sections";
 import { useCrm } from "./crm-provider";
 
 const sections = [
-  { id: "pe-overview", label: "Overview" },
-  { id: "pe-tech", label: "Technologies" },
-  { id: "pe-role", label: "Role & contributions" },
-  { id: "pe-technical", label: "Technical details" },
-  { id: "pe-future", label: "Future plans" },
+  { id: "overview", label: "Overview" },
+  { id: "technologies", label: "Technologies" },
+  { id: "role", label: "Role & contributions" },
+  { id: "technical", label: "Technical details" },
+  { id: "future", label: "Future plans" },
 ] as const;
 
 const statuses: CrmProject["status"][] = ["Planning", "Active", "Completed"];
-const lines = (value: FormDataEntryValue | null, sep: RegExp) =>
+const split = (value: FormDataEntryValue | null, sep: RegExp) =>
   String(value ?? "").split(sep).map((s) => s.trim()).filter(Boolean);
 
-function Section({ id, index, title, children }: { id: string; index: number; title: string; children: React.ReactNode }) {
+function useActiveSection() {
+  const [active, setActive] = useState<string>(sections[0].id);
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.find((e) => e.isIntersecting);
+        if (visible) setActive(visible.target.id);
+      },
+      { rootMargin: "-35% 0px -55% 0px" },
+    );
+    sections.forEach((s) => {
+      const el = document.getElementById(s.id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, []);
+  return active;
+}
+
+function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="project-editor-section" id={id}>
-      <header><h3>{title}</h3><span>/ 0{index + 1}</span></header>
+    <label className="case-block case-edit-block">
+      <h3>{title}</h3>
       {children}
-    </section>
+    </label>
   );
 }
 
-export function ProjectEditor({ open, onOpenChange, projectId }: { open: boolean; onOpenChange: (open: boolean) => void; projectId: string | null }) {
+export function ProjectEditorPage({ projectId }: { projectId: string | null }) {
   const { clients, projects, setProjects, invoices } = useCrm();
-  const project = projects.find((p) => p.id === projectId);
+  const navigate = useNavigate();
+  const active = useActiveSection();
+  const project = projectId ? projects.find((p) => p.id === projectId) : undefined;
   const d = project?.details ?? emptyProjectDetails;
   const related = invoices.filter((i) => i.projectId === projectId);
+  const back = () => navigate({ to: "/admin/projects" });
+
+  if (projectId && !project)
+    return (
+      <div className="crm-card empty-state">
+        <p>Project not found.</p>
+        <Button variant="studioOutline" asChild><Link to="/admin/projects">Back to projects</Link></Button>
+      </div>
+    );
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="studio-dialog project-editor">
-        <form
-          key={projectId ?? "new"}
-          className="project-editor-grid"
-          onSubmit={(event) => {
-            event.preventDefault();
-            const f = new FormData(event.currentTarget);
-            const next: CrmProject = {
-              id: project?.id ?? crypto.randomUUID(),
-              title: String(f.get("title")),
-              clientId: String(f.get("clientId")),
-              status: String(f.get("status")) as CrmProject["status"],
-              details: {
-                category: String(f.get("category")),
-                year: String(f.get("year")),
-                role: String(f.get("role")),
-                summary: String(f.get("summary")),
-                tech: lines(f.get("tech"), /,/),
-                overview: String(f.get("overview")),
-                contributions: lines(f.get("contributions"), /\n/),
-                technical: String(f.get("technical")),
-                futurePlans: String(f.get("futurePlans")),
-                liveUrl: String(f.get("liveUrl")),
-              },
-            };
-            setProjects((current) =>
-              project ? current.map((p) => (p.id === project.id ? next : p)) : [...current, next],
-            );
-            onOpenChange(false);
-          }}
-        >
-          <nav className="project-editor-nav" aria-label="Project sections">
-            <p>CASE STUDY</p>
-            {sections.map((s, i) => (
-              <a key={s.id} href={`#${s.id}`}><span>0{i + 1}</span>{s.label}</a>
-            ))}
-          </nav>
-          <div className="project-editor-body">
-            <div className="project-editor-head">
-              <DialogTitle>{project ? "Edit project" : "New project"}</DialogTitle>
-              <DialogDescription>Structured like the public project details page.</DialogDescription>
-            </div>
+    <form
+      key={projectId ?? "new"}
+      className="case-page case-edit"
+      onSubmit={(event) => {
+        event.preventDefault();
+        const f = new FormData(event.currentTarget);
+        const next: CrmProject = {
+          id: project?.id ?? crypto.randomUUID(),
+          title: String(f.get("title")),
+          clientId: String(f.get("clientId")),
+          status: String(f.get("status")) as CrmProject["status"],
+          details: {
+            category: String(f.get("category")),
+            year: String(f.get("year")),
+            role: String(f.get("role")),
+            summary: String(f.get("summary")),
+            tech: split(f.get("tech"), /,/),
+            overview: String(f.get("overview")),
+            contributions: split(f.get("contributions"), /\n/),
+            technical: String(f.get("technical")),
+            futurePlans: String(f.get("futurePlans")),
+            liveUrl: String(f.get("liveUrl")),
+          },
+        };
+        setProjects((current) =>
+          project ? current.map((p) => (p.id === project.id ? next : p)) : [...current, next],
+        );
+        back();
+      }}
+    >
+      <div className="case-edit-bar">
+        <Link to="/admin/projects" className="case-back"><ArrowLeft size={16} /> All projects</Link>
+        <div>
+          {project && (
+            <Button type="button" variant="studioOutline" onClick={() => { setProjects((c) => c.filter((p) => p.id !== project.id)); back(); }}>
+              <Trash2 /> Delete
+            </Button>
+          )}
+          <Button variant="studio" type="submit"><Check /> {project ? "Save changes" : "Create project"}</Button>
+        </div>
+      </div>
 
-            <Section id="pe-overview" index={0} title="Overview">
-              <Field label="Project name"><input name="title" defaultValue={project?.title} required /></Field>
-              <div className="form-columns">
-                <Field label="Client">
-                  <select name="clientId" defaultValue={project?.clientId ?? ""} required>
-                    <option value="">Choose client</option>
-                    {clients.map((c) => <option value={c.id} key={c.id}>{c.name}</option>)}
-                  </select>
-                </Field>
-                <Field label="Status">
-                  <select name="status" defaultValue={project?.status ?? "Planning"}>
-                    {statuses.map((s) => <option key={s}>{s}</option>)}
-                  </select>
-                </Field>
+      <header className="case-hero">
+        <div className="case-hero-media"><PlaceholderImage label="[Project cover · 1:1]" /></div>
+        <div className="case-hero-copy">
+          <p className="section-label">
+            /{" "}
+            <select name="category" aria-label="Category" defaultValue={d.category} className="case-edit-inline">
+              {services.map((s) => <option key={s.title}>{s.title}</option>)}
+            </select>
+          </p>
+          <h1><input name="title" aria-label="Project name" placeholder="[Project name]" defaultValue={project?.title} required className="case-edit-title" /></h1>
+          <p className="case-client">
+            <select name="clientId" aria-label="Client" defaultValue={project?.clientId ?? ""} required className="case-edit-inline">
+              <option value="">Choose client</option>
+              {clients.map((c) => <option value={c.id} key={c.id}>{c.name}</option>)}
+            </select>
+          </p>
+          <textarea name="summary" aria-label="One-line summary" rows={2} placeholder="[One-sentence summary of what you built and the result.]" defaultValue={d.summary} className="case-summary case-edit-field" />
+          <dl className="case-meta">
+            <div><dt>Year</dt><dd><input name="year" aria-label="Year" placeholder="2026" defaultValue={d.year} className="case-edit-field" /></dd></div>
+            <div><dt>Status</dt><dd>
+              <select name="status" aria-label="Status" defaultValue={project?.status ?? "Planning"} className="case-edit-field">
+                {statuses.map((s) => <option key={s}>{s}</option>)}
+              </select>
+            </dd></div>
+            <div><dt>Live URL</dt><dd><input name="liveUrl" type="url" aria-label="Live URL" placeholder="https://" defaultValue={d.liveUrl} className="case-edit-field" /></dd></div>
+          </dl>
+        </div>
+      </header>
+
+      <div className="case-body">
+        <nav className="case-nav" aria-label="Project sections">
+          {sections.map((s, i) => (
+            <a key={s.id} href={`#${s.id}`} className={active === s.id ? "is-active" : ""} aria-current={active === s.id ? "true" : undefined}>
+              <span>0{i + 1}</span> {s.label}
+            </a>
+          ))}
+        </nav>
+        <div className="case-content">
+          <section id="overview" className="case-section">
+            <h2>Overview</h2>
+            <Block title="Description">
+              <textarea name="overview" rows={5} placeholder="[Describe the product, who it was built for and how its parts connect.]" defaultValue={d.overview} className="case-edit-field" />
+            </Block>
+          </section>
+          <section id="technologies" className="case-section">
+            <h2>Technologies</h2>
+            <Block title="Stack (comma separated)">
+              <input name="tech" placeholder="React, Next.js, TypeScript" defaultValue={d.tech.join(", ")} className="case-edit-field" />
+            </Block>
+            {d.tech.length > 0 && <div className="case-tech-group"><div>{d.tech.map((t) => <span key={t} className="tech-tag">{t}</span>)}</div></div>}
+          </section>
+          <section id="role" className="case-section">
+            <h2>Role &amp; contributions</h2>
+            <Block title="Role">
+              <input name="role" placeholder="[Full-stack build]" defaultValue={d.role} className="case-edit-field" />
+            </Block>
+            <Block title="Contributions (one per line)">
+              <textarea name="contributions" rows={4} placeholder="[Architecture, frontend, integrations…]" defaultValue={d.contributions.join("\n")} className="case-edit-field" />
+            </Block>
+          </section>
+          <section id="technical" className="case-section">
+            <h2>Technical details</h2>
+            <Block title="Architecture, integrations and performance">
+              <textarea name="technical" rows={5} placeholder="[Decision — why it was chosen and the benefit]" defaultValue={d.technical} className="case-edit-field" />
+            </Block>
+            {project && (
+              <div className="case-edit-related">
+                {related.length ? related.map((i) => <span className="tag" key={i.id}>{i.id} · {i.status}</span>) : <span>No invoices yet.</span>}
+                <Button variant="link" asChild><Link to="/admin/invoices">Manage invoices <ArrowUpRight size={13} /></Link></Button>
               </div>
-              <div className="form-columns three">
-                <Field label="Category">
-                  <select name="category" defaultValue={d.category}>
-                    {services.map((s) => <option key={s.title}>{s.title}</option>)}
-                  </select>
-                </Field>
-                <Field label="Year"><input name="year" defaultValue={d.year} placeholder="2026" /></Field>
-                <Field label="Live URL"><input name="liveUrl" type="url" defaultValue={d.liveUrl} placeholder="https://" /></Field>
-              </div>
-              <Field label="One-line summary"><input name="summary" defaultValue={d.summary} /></Field>
-              <Field label="Overview"><textarea name="overview" rows={4} defaultValue={d.overview} /></Field>
-            </Section>
-
-            <Section id="pe-tech" index={1} title="Technologies">
-              <Field label="Stack (comma separated)">
-                <input name="tech" defaultValue={d.tech.join(", ")} placeholder="React, Next.js, TypeScript" />
-              </Field>
-              {d.tech.length > 0 && (
-                <div className="project-tech-chips">{d.tech.map((t) => <span className="tag" key={t}>{t}</span>)}</div>
-              )}
-            </Section>
-
-            <Section id="pe-role" index={2} title="Role & contributions">
-              <Field label="Role"><input name="role" defaultValue={d.role} placeholder="Full-stack build" /></Field>
-              <Field label="Contributions (one per line)">
-                <textarea name="contributions" rows={4} defaultValue={d.contributions.join("\n")} />
-              </Field>
-            </Section>
-
-            <Section id="pe-technical" index={3} title="Technical details">
-              <Field label="Architecture, integrations and performance"><textarea name="technical" rows={4} defaultValue={d.technical} /></Field>
-              {project && (
-                <div className="project-editor-related">
-                  {related.length ? related.map((i) => <span className="tag" key={i.id}>{i.id} · {i.status}</span>) : <span>No invoices yet.</span>}
-                  <Button variant="link" asChild><Link to="/admin/invoices">Manage invoices <ArrowUpRight size={13} /></Link></Button>
-                </div>
-              )}
-            </Section>
-
-            <Section id="pe-future" index={4} title="Future plans">
-              <Field label="Next phases"><textarea name="futurePlans" rows={3} defaultValue={d.futurePlans} /></Field>
-            </Section>
-
-            <div className="project-editor-actions">
-              {project ? (
-                <Button type="button" variant="studioOutline" onClick={() => { setProjects((c) => c.filter((p) => p.id !== project.id)); onOpenChange(false); }}>
-                  <Trash2 /> Delete
-                </Button>
-              ) : <span />}
-              <Button variant="studio" type="submit"><Check /> {project ? "Save changes" : "Create project"}</Button>
-            </div>
-          </div>
-        </form>
-      </DialogContent>
-    </Dialog>
+            )}
+          </section>
+          <section id="future" className="case-section">
+            <h2>Future plans</h2>
+            <Block title="Roadmap">
+              <textarea name="futurePlans" rows={3} placeholder="[What comes next for this product.]" defaultValue={d.futurePlans} className="case-edit-field" />
+            </Block>
+          </section>
+        </div>
+      </div>
+    </form>
   );
 }
