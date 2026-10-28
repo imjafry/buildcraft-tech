@@ -104,6 +104,8 @@ export function RecordsPage({ kind }: { kind: RecordPage }) {
                           variant="studioIcon"
                           aria-label={`Open ${item.name}`}
                           onClick={() => {
+                            if (kind === "projects")
+                              return void navigate({ to: "/admin/projects/$projectId", params: { projectId: item.id } });
                             setSelected(item.id);
                             setDialog(true);
                           }}
