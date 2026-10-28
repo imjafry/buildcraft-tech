@@ -16,3 +16,4 @@
 - [x] Supabase code written (not connected) for user to migrate
 
 - [x] Process section: remove the four-step overview strip and progress bar; stages advance with previous/next controls; verified desktop and mobile.
+- [ ] Rich text editor on CRM project add/edit page text sections
