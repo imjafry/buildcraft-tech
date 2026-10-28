@@ -669,3 +669,7 @@ input[type=checkbox] { accent-color:var(--primary); width:15px; height:15px; fle
 .case-edit-inline option, .case-edit-field option { background: var(--card); color: var(--foreground); }
 .case-edit-block { display: block; }
 .case-edit-related { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 11px; color: var(--muted-foreground); }
+.case-edit input.case-edit-title, .case-edit .case-edit-field, .case-edit .case-edit-inline { border: 1px dashed transparent; background: transparent; min-height: 0; box-shadow: none; }
+.case-edit input.case-edit-title { font-family: 'Unbounded',sans-serif; font-size: clamp(28px, 4vw, 48px); font-weight: 700; line-height: 1.2; color: var(--foreground); }
+.case-edit .case-edit-field:hover, .case-edit .case-edit-title:hover, .case-edit .case-edit-inline:hover { border-color: var(--border); }
+.case-edit .case-edit-field:focus, .case-edit .case-edit-title:focus, .case-edit .case-edit-inline:focus { border-color: var(--primary); background: var(--card); }
