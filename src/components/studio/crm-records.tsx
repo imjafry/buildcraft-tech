@@ -1,17 +1,17 @@
 import { useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { Plus, ArrowUpRight, Check, Eye, EyeOff, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { useCrm } from "./crm-provider";
 import { CrmHeading } from "./crm-dashboard";
 import { Field } from "./contact-page";
-import { ProjectEditor } from "./crm-project-editor";
 import type { CrmProject, Invoice } from "@/data/crm";
 import type { StudioReview } from "@/data/studio";
 type RecordPage = "clients" | "projects" | "invoices";
 export function RecordsPage({ kind }: { kind: RecordPage }) {
   const { clients, setClients, projects, setProjects, invoices, setInvoices } = useCrm();
+  const navigate = useNavigate();
   const [search, setSearch] = useState("");
   const [dialog, setDialog] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
@@ -44,6 +44,7 @@ export function RecordsPage({ kind }: { kind: RecordPage }) {
       <CrmHeading
         title={title}
         onAdd={() => {
+          if (kind === "projects") return void navigate({ to: "/admin/projects/new" });
           setSelected(null);
           setDialog(true);
         }}
@@ -82,6 +83,8 @@ export function RecordsPage({ kind }: { kind: RecordPage }) {
                       <Button
                         variant="link"
                         onClick={() => {
+                          if (kind === "projects")
+                            return void navigate({ to: "/admin/projects/$projectId", params: { projectId: item.id } });
                           setSelected(item.id);
                           setDialog(true);
                         }}
@@ -101,6 +104,8 @@ export function RecordsPage({ kind }: { kind: RecordPage }) {
                           variant="studioIcon"
                           aria-label={`Open ${item.name}`}
                           onClick={() => {
+                            if (kind === "projects")
+                              return void navigate({ to: "/admin/projects/$projectId", params: { projectId: item.id } });
                             setSelected(item.id);
                             setDialog(true);
                           }}
@@ -116,7 +121,6 @@ export function RecordsPage({ kind }: { kind: RecordPage }) {
         </div>
         {!records.length && <p className="empty-state">No {kind} yet.</p>}
       </div>
-      {kind === "projects" && <ProjectEditor open={dialog} onOpenChange={setDialog} projectId={selected} />}
       <Dialog open={dialog && kind !== "projects"} onOpenChange={setDialog}>
         <DialogContent className="studio-dialog">
           <DialogTitle>{record?.name ?? `Add ${kind.slice(0, -1)}`}</DialogTitle>
