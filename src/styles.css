@@ -669,7 +669,20 @@ input[type=checkbox] { accent-color:var(--primary); width:15px; height:15px; fle
 .case-edit-inline option, .case-edit-field option { background: var(--card); color: var(--foreground); }
 .case-edit-block { display: block; }
 .case-edit-related { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 11px; color: var(--muted-foreground); }
-.case-edit input.case-edit-title, .case-edit .case-edit-field, .case-edit .case-edit-inline { border: 1px dashed transparent; background: transparent; min-height: 0; box-shadow: none; }
-.case-edit input.case-edit-title { font-family: 'Unbounded',sans-serif; font-size: clamp(28px, 4vw, 48px); font-weight: 700; line-height: 1.2; color: var(--foreground); }
+.case-edit .case-edit-title.case-edit-title, .case-edit .case-edit-field.case-edit-field, .case-edit .case-edit-inline.case-edit-inline { border: 1px dashed transparent; background: transparent; min-height: 0; box-shadow: none; }
+.case-edit .case-hero .case-edit-title.case-edit-title { padding: 4px 8px; font-family: 'Unbounded',sans-serif; font-size: clamp(28px, 4vw, 48px); font-weight: 700; line-height: 1.2; color: var(--foreground); }
 .case-edit .case-edit-field:hover, .case-edit .case-edit-title:hover, .case-edit .case-edit-inline:hover { border-color: var(--border); }
 .case-edit .case-edit-field:focus, .case-edit .case-edit-title:focus, .case-edit .case-edit-inline:focus { border-color: var(--primary); background: var(--card); }
+
+.rich-editor { border: 1px solid var(--border); border-radius: 14px; background: var(--card); overflow: hidden; transition: border-color .2s; }
+.rich-editor:focus-within { border-color: var(--primary); }
+.rich-editor-toolbar { display: flex; flex-wrap: wrap; gap: 4px; padding: 6px; border-bottom: 1px solid var(--border); }
+.rich-editor-toolbar button { min-width: 34px; min-height: 34px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; color: var(--muted-foreground); transition: color .2s, background .2s; }
+.rich-editor-toolbar button:hover, .rich-editor-toolbar button:focus-visible { color: var(--primary); background: var(--background); outline: none; }
+.rich-editor-toolbar i { width: 1px; background: var(--border); margin: 6px 4px; }
+.rich-editor-content { min-height: 120px; padding: 14px 16px; font-size: 13px; line-height: 1.8; color: var(--foreground); outline: none; }
+.rich-editor-content:empty::before { content: attr(data-placeholder); color: var(--muted-foreground); }
+.rich-editor-content ul, .rich-editor-content ol { padding-left: 20px; margin: 6px 0; } .rich-editor-content ul { list-style: disc; } .rich-editor-content ol { list-style: decimal; }
+.rich-editor-content h4 { font-weight: 600; font-size: 15px; margin: 8px 0 4px; }
+.rich-editor-content a { color: var(--primary); text-decoration: underline; }
+.rich-editor-content strong, .rich-editor-content b { color: var(--foreground); font-weight: 700; }
