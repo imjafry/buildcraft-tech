@@ -7,6 +7,9 @@ import { portfolioProjects, type StudioProject } from "@/data/studio";
 import { Reveal } from "./motion";
 import { ContactBand } from "./site-shell";
 import { PlaceholderImage } from "./home-sections";
+import { useCrm } from "./crm-provider";
+import { ProjectMediaGallery } from "./project-media-gallery";
+import { sanitizeRichText } from "@/lib/rich-text";
 
 const sections = [
   { id: "overview", label: "Overview" },
@@ -47,6 +50,8 @@ function Block({ title, children }: { title: string; children: React.ReactNode }
 
 export function ProjectCaseStudy({ project }: { project: StudioProject }) {
   const active = useActiveSection();
+  const { projects } = useCrm();
+  const media = projects.find((p) => p.details?.portfolioSlug === project.slug)?.details;
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
   const index = portfolioProjects.findIndex((p) => p.slug === project.slug);
@@ -74,7 +79,7 @@ export function ProjectCaseStudy({ project }: { project: StudioProject }) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           >
-            <PlaceholderImage label="[Project cover · 1:1]" />
+            {media?.cover ? <img className="case-cover-img" src={media.cover} alt={`${project.title} cover`} /> : <PlaceholderImage label="[Project cover · 1:1]" />}
           </motion.div>
           <motion.div
             className="case-hero-copy"
@@ -107,7 +112,7 @@ export function ProjectCaseStudy({ project }: { project: StudioProject }) {
             <section id="overview" className="case-section">
               <h2>Overview</h2>
               <Block title="Description">
-                <p>[Describe the product, who it was built for and how its parts connect.]</p>
+                {media?.overview ? <div className="case-rich" dangerouslySetInnerHTML={{ __html: sanitizeRichText(media.overview) }} /> : <p>[Describe the product, who it was built for and how its parts connect.]</p>}
               </Block>
               <Block title="Key features">
                 <ul>
@@ -123,10 +128,12 @@ export function ProjectCaseStudy({ project }: { project: StudioProject }) {
                   ))}
                 </ul>
               </Block>
-              <Reveal className="case-gallery">
-                <PlaceholderImage label="[Screen 01]" />
-                <PlaceholderImage label="[Screen 02]" />
-              </Reveal>
+              {media?.gallery.length ? <ProjectMediaGallery items={media.gallery} /> : (
+                <Reveal className="case-gallery">
+                  <PlaceholderImage label="[Screen 01]" />
+                  <PlaceholderImage label="[Screen 02]" />
+                </Reveal>
+              )}
             </section>
 
             <section id="technologies" className="case-section">
