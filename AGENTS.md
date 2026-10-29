@@ -17,3 +17,4 @@
 - Inquiry delivery goes through the InquirySubmitter interface in src/lib/inquiry-submission.ts (Web3Forms, client-side because its free plan blocks server requests); add a database submitter there later instead of changing the form.
 - Keep the shared interactive process presentation in a dedicated studio component with workflow content in a typed data module; all public placements share the same motion and accessibility behavior.
 - Keep services in a shared section with a dedicated product-interface visual; desktop uses equal viewport-height chapters and one sticky visual synchronized by chapter centers to avoid skipped scroll states, while mobile renders each study inline without scroll trapping or backend coupling.
+- CRM project create/edit are full pages (/admin/projects/new, /admin/projects/$projectId) mirroring the public case-study layout; long text uses the shared RichTextEditor with sanitizeRichText so stored HTML stays safe.
