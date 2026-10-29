@@ -3,7 +3,8 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Counter, Reveal } from "./motion";
-import { dashboardRevenue, dashboardTasks } from "@/data/crm";
+import { dashboardRevenue } from "@/data/crm";
+import { Link } from "@tanstack/react-router";
 import { useCrm } from "./crm-provider";
 import { LeadDialog } from "./lead-dialog";
 export function CrmHeading({
@@ -75,9 +76,8 @@ export function Kpis({ pipeline = false }: { pipeline?: boolean }) {
 }
 export function DashboardPage() {
   const [add, setAdd] = useState(false);
-  const [tasks, setTasks] = useState<string[]>([]);
   const reduced = useReducedMotion();
-  const { leads } = useCrm();
+  const { leads, tasks, setTasks } = useCrm();
   return (
     <>
       <CrmHeading title="Dashboard" onAdd={() => setAdd(true)} label="New lead" />
@@ -145,20 +145,22 @@ export function DashboardPage() {
         </Reveal>
         <Reveal className="crm-card tasks-card">
           <h2>Tasks today</h2>
-          {dashboardTasks.map((task) => (
-            <label key={task}>
+          {tasks.filter((t) => t.status !== "Done").slice(0, 5).map((task) => (
+            <label key={task.id}>
               <input
                 type="checkbox"
-                checked={tasks.includes(task)}
-                onChange={(event) =>
+                checked={false}
+                onChange={() =>
                   setTasks((current) =>
-                    event.target.checked ? [...current, task] : current.filter((t) => t !== task),
+                    current.map((t) => (t.id === task.id ? { ...t, status: "Done" } : t)),
                   )
                 }
               />
-              <span>{task}</span>
+              <span>{task.title}</span>
             </label>
           ))}
+          {!tasks.some((t) => t.status !== "Done") && <p>All caught up.</p>}
+          <Link to="/admin/tasks" className="card-link">View all tasks →</Link>
         </Reveal>
       </div>
       <LeadDialog open={add} onOpenChange={setAdd} />

@@ -4,6 +4,8 @@ import {
   initialClients,
   initialCrmProjects,
   initialInvoices,
+  initialTasks,
+  type CrmTask,
   type Lead,
   type Client,
   type CrmProject,
@@ -20,6 +22,8 @@ interface CrmState {
   setProjects: Dispatch<SetStateAction<CrmProject[]>>;
   invoices: Invoice[];
   setInvoices: Dispatch<SetStateAction<Invoice[]>>;
+  tasks: CrmTask[];
+  setTasks: Dispatch<SetStateAction<CrmTask[]>>;
   reviews: StudioReview[];
   setReviews: Dispatch<SetStateAction<StudioReview[]>>;
 }
@@ -29,6 +33,7 @@ export function CrmProvider({ children }: { children: ReactNode }) {
   const [clients, setClients] = useState(initialClients);
   const [projects, setProjects] = useState(initialCrmProjects);
   const [invoices, setInvoices] = useState(initialInvoices);
+  const [tasks, setTasks] = useState(initialTasks);
   const [reviews, setReviews] = useState(initialReviews);
   return (
     <CrmContext.Provider
@@ -41,6 +46,8 @@ export function CrmProvider({ children }: { children: ReactNode }) {
         setProjects,
         invoices,
         setInvoices,
+        tasks,
+        setTasks,
         reviews,
         setReviews,
       }}

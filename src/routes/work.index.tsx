@@ -4,9 +4,10 @@ import { pageHead } from "@/lib/page-head";
 export const Route = createFileRoute("/work/")({
   head: () =>
     pageHead(
-      "Selected work",
-      "Explore full-stack web applications, dashboards and e-commerce projects.",
+      "Portfolio — web apps, SaaS & dashboards",
+      "Case studies of full-stack web applications, SaaS platforms, admin dashboards and e-commerce builds delivered by buildcraft.tech.",
       false,
+      { path: "/work", breadcrumb: "Work" },
     ),
   component: WorkPage,
 });

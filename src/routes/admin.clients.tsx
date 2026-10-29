@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { RecordsPage } from "@/components/studio/crm-records";
+import { ClientsPage } from "@/components/studio/crm-workspace";
 import { pageHead } from "@/lib/page-head";
 export const Route = createFileRoute("/admin/clients")({
   head: () =>
@@ -8,5 +8,5 @@ export const Route = createFileRoute("/admin/clients")({
       "Manage studio clients and related records in the frontend preview.",
       true,
     ),
-  component: () => <RecordsPage kind="clients" />,
+  component: ClientsPage,
 });

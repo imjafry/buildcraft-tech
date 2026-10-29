@@ -17,3 +17,8 @@
 
 - [x] Process section: remove the four-step overview strip and progress bar; stages advance with previous/next controls; verified desktop and mobile.
 - [x] Rich text editor on CRM project add/edit page text sections
+- [x] Remove slashes from nav and CRM sidebar; add sidebar icons
+- [x] Advanced CRM: clients (cards/table, drawer, export), projects board (drag/drop), invoices (line items, status tabs, export), tasks board
+- [x] Supabase migrations in supabase/migrations
+- [x] Cookie consent popup with Consent Mode + privacy page
+- [x] SEO: canonical, JSON-LD, sitemap.xml, robots, SEO/ads README

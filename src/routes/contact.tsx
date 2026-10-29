@@ -4,9 +4,10 @@ import { pageHead } from "@/lib/page-head";
 export const Route = createFileRoute("/contact")({
   head: () =>
     pageHead(
-      "Start a project",
-      "Prepare a project inquiry for the studio with your goals, budget and timeline.",
+      "Hire a full-stack developer",
+      "Start your web app, SaaS, dashboard or e-commerce project with buildcraft.tech. Share goals, budget and timeline and get a reply within one business day.",
       false,
+      { path: "/contact", breadcrumb: "Contact" },
     ),
   component: ContactPage,
 });

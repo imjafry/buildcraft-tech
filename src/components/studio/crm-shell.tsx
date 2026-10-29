@@ -1,18 +1,19 @@
 import { BrandLogo } from "./brand-logo";
 import { useState } from "react";
 import { Link, Outlet } from "@tanstack/react-router";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X, ArrowUpRight, LayoutDashboard, KanbanSquare, Users, Building2, FolderKanban, Receipt, Star, Settings, CheckSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { studio } from "@/data/studio";
 const links = [
-  { to: "/admin", label: "dashboard" },
-  { to: "/admin/pipeline", label: "pipeline" },
-  { to: "/admin/leads", label: "leads" },
-  { to: "/admin/clients", label: "clients" },
-  { to: "/admin/projects", label: "projects" },
-  { to: "/admin/invoices", label: "invoices" },
-  { to: "/admin/reviews", label: "reviews" },
-  { to: "/admin/settings", label: "settings" },
+  { to: "/admin", label: "Dashboard", icon: LayoutDashboard },
+  { to: "/admin/pipeline", label: "Pipeline", icon: KanbanSquare },
+  { to: "/admin/leads", label: "Leads", icon: Users },
+  { to: "/admin/clients", label: "Clients", icon: Building2 },
+  { to: "/admin/projects", label: "Projects", icon: FolderKanban },
+  { to: "/admin/invoices", label: "Invoices", icon: Receipt },
+  { to: "/admin/tasks", label: "Tasks", icon: CheckSquare },
+  { to: "/admin/reviews", label: "Reviews", icon: Star },
+  { to: "/admin/settings", label: "Settings", icon: Settings },
 ] as const;
 export function CrmShell() {
   const [open, setOpen] = useState(false);
@@ -43,7 +44,8 @@ export function CrmShell() {
                 activeProps={{ className: "crm-nav-active" }}
                 onClick={() => setOpen(false)}
               >
-                /{link.label}
+                <link.icon size={16} />
+                {link.label}
               </Link>
             </Button>
           ))}
