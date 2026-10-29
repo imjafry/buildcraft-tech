@@ -79,7 +79,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
               {navigation.map((item) => (
                 <Button variant="link" asChild key={item.to}>
                   <Link to={item.to} activeProps={{ className: "nav-active" }}>
-                    / {item.label}
+                    {item.label}
                   </Link>
                 </Button>
               ))}
@@ -112,12 +112,12 @@ export function SiteShell({ children }: { children: ReactNode }) {
               >
                 {navigation.map((item) => (
                   <Link to={item.to} key={item.to}>
-                    / {item.label}
+                    {item.label}
                     <ArrowUpRight />
                   </Link>
                 ))}
                 <Link to="/contact">
-                  / contact
+                  contact
                   <ArrowUpRight />
                 </Link>
               </motion.nav>
@@ -201,7 +201,7 @@ export function ContactBand() {
         <div className="footer-bottom">
           <span>© 2026 {studio.name}</span>
           <Socials />
-          <Link to="/admin">/ CRM preview</Link>
+          <Link to="/admin">CRM preview</Link>
         </div>
       </div>
     </footer>
