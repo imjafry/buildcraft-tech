@@ -4,9 +4,10 @@ import { pageHead } from "@/lib/page-head";
 export const Route = createFileRoute("/about")({
   head: () =>
     pageHead(
-      "About the studio",
-      "Meet Jafry Mondol Deep, a full-stack developer based in Dhaka, working worldwide.",
+      "About buildcraft.tech — full-stack studio",
+      "Meet Jafry Mondol Deep, founder of buildcraft.tech — a full-stack web development studio in Dhaka building React, Next.js and Node products for clients worldwide.",
       false,
+      { path: "/about", breadcrumb: "About" },
     ),
   component: AboutPage,
 });
