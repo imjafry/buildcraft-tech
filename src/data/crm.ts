@@ -26,7 +26,17 @@ export interface Client {
   email: string;
   source: string;
 }
+export interface ProjectMedia {
+  id: string;
+  url: string;
+  kind: "image" | "video";
+  name: string;
+  caption: string;
+}
 export interface ProjectDetails {
+  portfolioSlug: string;
+  cover: string;
+  gallery: ProjectMedia[];
   category: string;
   year: string;
   role: string;
@@ -39,6 +49,9 @@ export interface ProjectDetails {
   liveUrl: string;
 }
 export const emptyProjectDetails: ProjectDetails = {
+  portfolioSlug: "",
+  cover: "",
+  gallery: [],
   category: "Web applications",
   year: "",
   role: "",
