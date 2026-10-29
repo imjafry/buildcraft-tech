@@ -6,6 +6,7 @@ import { emptyProjectDetails, type CrmProject } from "@/data/crm";
 import { services } from "@/data/studio";
 import { PlaceholderImage } from "./home-sections";
 import { useCrm } from "./crm-provider";
+import { RichTextEditor } from "./rich-text-editor";
 
 const sections = [
   { id: "overview", label: "Overview" },
@@ -40,10 +41,10 @@ function useActiveSection() {
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <label className="case-block case-edit-block">
+    <div className="case-block case-edit-block">
       <h3>{title}</h3>
       {children}
-    </label>
+    </div>
   );
 }
 
@@ -148,7 +149,7 @@ export function ProjectEditorPage({ projectId }: { projectId: string | null }) {
           <section id="overview" className="case-section">
             <h2>Overview</h2>
             <Block title="Description">
-              <textarea name="overview" rows={5} placeholder="[Describe the product, who it was built for and how its parts connect.]" defaultValue={d.overview} className="case-edit-field" />
+              <RichTextEditor name="overview" label="Description" placeholder="[Describe the product, who it was built for and how its parts connect.]" defaultValue={d.overview} />
             </Block>
           </section>
           <section id="technologies" className="case-section">
@@ -170,7 +171,7 @@ export function ProjectEditorPage({ projectId }: { projectId: string | null }) {
           <section id="technical" className="case-section">
             <h2>Technical details</h2>
             <Block title="Architecture, integrations and performance">
-              <textarea name="technical" rows={5} placeholder="[Decision — why it was chosen and the benefit]" defaultValue={d.technical} className="case-edit-field" />
+              <RichTextEditor name="technical" label="Technical details" placeholder="[Decision — why it was chosen and the benefit]" defaultValue={d.technical} />
             </Block>
             {project && (
               <div className="case-edit-related">
@@ -182,7 +183,7 @@ export function ProjectEditorPage({ projectId }: { projectId: string | null }) {
           <section id="future" className="case-section">
             <h2>Future plans</h2>
             <Block title="Roadmap">
-              <textarea name="futurePlans" rows={3} placeholder="[What comes next for this product.]" defaultValue={d.futurePlans} className="case-edit-field" />
+              <RichTextEditor name="futurePlans" label="Roadmap" placeholder="[What comes next for this product.]" defaultValue={d.futurePlans} />
             </Block>
           </section>
         </div>
