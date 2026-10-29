@@ -3,13 +3,14 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight, Check, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { emptyProjectDetails, type CrmProject } from "@/data/crm";
-import { services } from "@/data/studio";
-import { PlaceholderImage } from "./home-sections";
+import { portfolioProjects, services } from "@/data/studio";
+import { CoverUploader, GalleryEditor } from "./project-media-editor";
 import { useCrm } from "./crm-provider";
 import { RichTextEditor } from "./rich-text-editor";
 
 const sections = [
   { id: "overview", label: "Overview" },
+  { id: "media", label: "Gallery" },
   { id: "technologies", label: "Technologies" },
   { id: "role", label: "Role & contributions" },
   { id: "technical", label: "Technical details" },
@@ -55,6 +56,9 @@ export function ProjectEditorPage({ projectId }: { projectId: string | null }) {
   const project = projectId ? projects.find((p) => p.id === projectId) : undefined;
   const d = project?.details ?? emptyProjectDetails;
   const related = invoices.filter((i) => i.projectId === projectId);
+  const [cover, setCover] = useState(d.cover);
+  const [gallery, setGallery] = useState(d.gallery);
+  useEffect(() => { setCover(d.cover); setGallery(d.gallery); }, [projectId]); // eslint-disable-line react-hooks/exhaustive-deps
   const back = () => navigate({ to: "/admin/projects" });
 
   if (projectId && !project)
@@ -78,6 +82,9 @@ export function ProjectEditorPage({ projectId }: { projectId: string | null }) {
           clientId: String(f.get("clientId")),
           status: String(f.get("status")) as CrmProject["status"],
           details: {
+            portfolioSlug: String(f.get("portfolioSlug")),
+            cover,
+            gallery,
             category: String(f.get("category")),
             year: String(f.get("year")),
             role: String(f.get("role")),
@@ -109,7 +116,7 @@ export function ProjectEditorPage({ projectId }: { projectId: string | null }) {
       </div>
 
       <header className="case-hero">
-        <div className="case-hero-media"><PlaceholderImage label="[Project cover · 1:1]" /></div>
+        <div className="case-hero-media"><CoverUploader value={cover} onChange={setCover} /></div>
         <div className="case-hero-copy">
           <p className="section-label">
             /{" "}
@@ -132,6 +139,12 @@ export function ProjectEditorPage({ projectId }: { projectId: string | null }) {
                 {statuses.map((s) => <option key={s}>{s}</option>)}
               </select>
             </dd></div>
+            <div><dt>Public page</dt><dd>
+              <select name="portfolioSlug" aria-label="Show on public page" defaultValue={d.portfolioSlug} className="case-edit-field">
+                <option value="">Not linked</option>
+                {portfolioProjects.map((p) => <option key={p.slug} value={p.slug}>/work/{p.slug}</option>)}
+              </select>
+            </dd></div>
             <div><dt>Live URL</dt><dd><input name="liveUrl" type="url" aria-label="Live URL" placeholder="https://" defaultValue={d.liveUrl} className="case-edit-field" /></dd></div>
           </dl>
         </div>
@@ -151,6 +164,11 @@ export function ProjectEditorPage({ projectId }: { projectId: string | null }) {
             <Block title="Description">
               <RichTextEditor name="overview" label="Description" placeholder="[Describe the product, who it was built for and how its parts connect.]" defaultValue={d.overview} />
             </Block>
+          </section>
+          <section id="media" className="case-section">
+            <h2>Gallery</h2>
+            <p className="case-edit-hint">Images and videos appear on the public project page in this order.</p>
+            <GalleryEditor items={gallery} onChange={setGallery} />
           </section>
           <section id="technologies" className="case-section">
             <h2>Technologies</h2>
