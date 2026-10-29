@@ -201,6 +201,7 @@ export function ContactBand() {
         <div className="footer-bottom">
           <span>© 2026 {studio.name}</span>
           <Socials />
+          <Link to="/privacy">Privacy</Link>
           <Link to="/admin">CRM preview</Link>
         </div>
       </div>

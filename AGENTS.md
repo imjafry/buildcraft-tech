@@ -19,3 +19,7 @@
 - Keep services in a shared section with a dedicated product-interface visual; desktop uses equal viewport-height chapters and one sticky visual synchronized by chapter centers to avoid skipped scroll states, while mobile renders each study inline without scroll trapping or backend coupling.
 - CRM project create/edit are full pages (/admin/projects/new, /admin/projects/$projectId) mirroring the public case-study layout; long text uses the shared RichTextEditor with sanitizeRichText so stored HTML stays safe.
 - Project media (cover, gallery images/videos) lives in ProjectDetails and validates through src/lib/project-media.ts; preview uses object URLs, replace fileToMedia with a storage upload when the backend is connected. Public /work/$slug shows media from the CRM project linked via details.portfolioSlug.
+- CRM clients/projects/invoices/tasks live in src/components/studio/crm-workspace.tsx (stat strip, toolbar, side drawer editors) reading the shared CRM context; replace context setters with repositories when the database is connected.
+- Supabase migrations live in supabase/migrations (timestamped, run in order); docs/supabase/schema.sql mirrors the initial migration for reference.
+- SEO: public routes call pageHead with a path so canonical, og:url and JSON-LD come from src/lib/seo.ts; add new public paths to publicPaths so /sitemap.xml includes them. Admin pages stay noindex.
+- Analytics/ads scripts load only through src/lib/consent.ts after consent (Google Consent Mode v2 defaults to denied in __root).
