@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CrmProvider } from "@/components/studio/crm-provider";
 import { SiteShell } from "@/components/studio/site-shell";
+import { ConsentBanner } from "@/components/studio/consent-banner";
 
 function NotFoundComponent() {
   return (
@@ -80,13 +81,23 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Jafry Mondol Deep — Engineering Studio" },
-      { name: "description", content: "Full-stack engineering for startups and brands worldwide." },
+      { title: "buildcraft.tech — Full-stack web development studio" },
+      { name: "description", content: "Custom web apps, SaaS, dashboards, e-commerce and APIs for startups and brands worldwide." },
       { name: "author", content: "Jafry Mondol Deep" },
-      { property: "og:title", content: "Jafry Mondol Deep — Engineering Studio" },
-      { property: "og:description", content: "Digital products engineered to scale." },
+      { name: "theme-color", content: "#141414" },
+      { property: "og:site_name", content: "buildcraft.tech" },
+      { property: "og:locale", content: "en_US" },
       { property: "og:type", content: "website" },
+      ...(import.meta.env["VITE_GOOGLE_SITE_VERIFICATION"]
+        ? [{ name: "google-site-verification", content: String(import.meta.env["VITE_GOOGLE_SITE_VERIFICATION"]) }]
+        : []),
       { name: "twitter:card", content: "summary_large_image" },
+    ],
+    scripts: [
+      {
+        children:
+          "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});",
+      },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -133,6 +144,7 @@ function RootComponent() {
         <SiteShell>
           <Outlet />
         </SiteShell>
+        <ConsentBanner />
       </CrmProvider>
     </QueryClientProvider>
   );

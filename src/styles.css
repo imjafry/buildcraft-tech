@@ -805,3 +805,8 @@ input[type=checkbox] { accent-color:var(--primary); width:15px; height:15px; fle
 .consent-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
 .consent-actions .studio-button { min-height:42px; font-size:11px; }
 @media (prefers-reduced-motion: reduce) { .client-card, .project-progress span { transition:none; } }
+.consent-banner a, .legal-page a { color:var(--primary); text-decoration:underline; text-underline-offset:3px; }
+.legal-page { padding-block:80px 100px; max-width:820px; }
+.legal-page section { margin-top:48px; display:flex; flex-direction:column; gap:14px; align-items:flex-start; }
+.legal-page h2 { font-size:22px; font-weight:800; }
+.legal-page section p { color:var(--muted-foreground); font-size:13px; line-height:1.9; }
