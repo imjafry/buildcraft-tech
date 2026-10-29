@@ -25,6 +25,12 @@ export interface Client {
   company: string;
   email: string;
   source: string;
+  phone?: string;
+  country?: string;
+  status?: "Active" | "Prospect" | "Inactive";
+  notes?: string;
+  tags?: string[];
+  createdAt?: string;
 }
 export interface ProjectMedia {
   id: string;
@@ -76,7 +82,32 @@ export interface Invoice {
   amount: number;
   status: "Draft" | "Sent" | "Paid" | "Overdue";
   due: string;
+  issued?: string;
+  currency?: string;
+  notes?: string;
+  lineItems?: InvoiceLine[];
 }
+export interface InvoiceLine {
+  id: string;
+  description: string;
+  quantity: number;
+  rate: number;
+}
+export const taskPriorities = ["Low", "Medium", "High"] as const;
+export const taskStatuses = ["To do", "In progress", "Done"] as const;
+export interface CrmTask {
+  id: string;
+  title: string;
+  due: string;
+  priority: (typeof taskPriorities)[number];
+  status: (typeof taskStatuses)[number];
+  related: string;
+}
+export const initialTasks: CrmTask[] = [
+  { id: "task-1", title: "Send proposal to [Lead name]", due: "", priority: "High", status: "To do", related: "Lead" },
+  { id: "task-2", title: "Call [Client] about scope", due: "", priority: "Medium", status: "In progress", related: "Client" },
+  { id: "task-3", title: "Invoice [Project] milestone", due: "", priority: "Low", status: "To do", related: "Invoice" },
+];
 export const initialLeads: Lead[] = leadSources.flatMap((source, index) => [
   {
     id: `lead-${index + 1}`,
@@ -114,6 +145,10 @@ export const initialClients: Client[] = [
     company: "[Company]",
     email: "[email@domain.com]",
     source: "Upwork",
+    status: "Active",
+    country: "[Country]",
+    tags: [],
+    createdAt: "2026-01-01",
   },
 ];
 export const initialCrmProjects: CrmProject[] = [
