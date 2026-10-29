@@ -201,7 +201,7 @@ export function ClientsPage() {
       phone: String(data.get("phone")),
       country: String(data.get("country")),
       source: String(data.get("source")),
-      status: data.get("status") as Client["status"],
+      status: (String(data.get("status")) as NonNullable<Client["status"]>) || "Active",
       notes: String(data.get("notes")),
       tags: String(data.get("tags"))
         .split(",")
