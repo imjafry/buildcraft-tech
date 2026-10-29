@@ -23,6 +23,7 @@ import { Route as AdminPipelineRouteImport } from './routes/admin.pipeline'
 import { Route as AdminProjectsRouteImport } from './routes/admin.projects'
 import { Route as AdminReviewsRouteImport } from './routes/admin.reviews'
 import { Route as AdminSettingsRouteImport } from './routes/admin.settings'
+import { Route as AdminTasksRouteImport } from './routes/admin.tasks'
 import { Route as WorkIndexRouteImport } from './routes/work.index'
 import { Route as WorkSlugRouteImport } from './routes/work.$slug'
 import { Route as AdminProjectsProjectIdRouteImport } from './routes/admin.projects_.$projectId'
@@ -98,6 +99,11 @@ const AdminSettingsRoute = AdminSettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminTasksRoute = AdminTasksRouteImport.update({
+  id: '/tasks',
+  path: '/tasks',
+  getParentRoute: () => AdminRoute,
+} as any)
 const WorkIndexRoute = WorkIndexRouteImport.update({
   id: '/work/',
   path: '/work/',
@@ -133,6 +139,7 @@ export interface FileRoutesByFullPath {
   '/admin/projects': typeof AdminProjectsRoute
   '/admin/reviews': typeof AdminReviewsRoute
   '/admin/settings': typeof AdminSettingsRoute
+  '/admin/tasks': typeof AdminTasksRoute
   '/work/$slug': typeof WorkSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/work/': typeof WorkIndexRoute
@@ -152,6 +159,7 @@ export interface FileRoutesByTo {
   '/admin/projects': typeof AdminProjectsRoute
   '/admin/reviews': typeof AdminReviewsRoute
   '/admin/settings': typeof AdminSettingsRoute
+  '/admin/tasks': typeof AdminTasksRoute
   '/work/$slug': typeof WorkSlugRoute
   '/admin': typeof AdminIndexRoute
   '/work': typeof WorkIndexRoute
@@ -173,6 +181,7 @@ export interface FileRoutesById {
   '/admin/projects': typeof AdminProjectsRoute
   '/admin/reviews': typeof AdminReviewsRoute
   '/admin/settings': typeof AdminSettingsRoute
+  '/admin/tasks': typeof AdminTasksRoute
   '/work/$slug': typeof WorkSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/work/': typeof WorkIndexRoute
@@ -195,6 +204,7 @@ export interface FileRouteTypes {
     | '/admin/projects'
     | '/admin/reviews'
     | '/admin/settings'
+    | '/admin/tasks'
     | '/work/$slug'
     | '/admin/'
     | '/work/'
@@ -214,6 +224,7 @@ export interface FileRouteTypes {
     | '/admin/projects'
     | '/admin/reviews'
     | '/admin/settings'
+    | '/admin/tasks'
     | '/work/$slug'
     | '/admin'
     | '/work'
@@ -234,6 +245,7 @@ export interface FileRouteTypes {
     | '/admin/projects'
     | '/admin/reviews'
     | '/admin/settings'
+    | '/admin/tasks'
     | '/work/$slug'
     | '/admin/'
     | '/work/'
@@ -352,6 +364,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminSettingsRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/tasks': {
+      id: '/admin/tasks'
+      path: '/tasks'
+      fullPath: '/admin/tasks'
+      preLoaderRoute: typeof AdminTasksRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/work/': {
       id: '/work/'
       path: '/work'
@@ -391,6 +410,7 @@ interface AdminRouteChildren {
   AdminProjectsRoute: typeof AdminProjectsRoute
   AdminReviewsRoute: typeof AdminReviewsRoute
   AdminSettingsRoute: typeof AdminSettingsRoute
+  AdminTasksRoute: typeof AdminTasksRoute
   AdminIndexRoute: typeof AdminIndexRoute
   AdminProjectsProjectIdRoute: typeof AdminProjectsProjectIdRoute
   AdminProjectsNewRoute: typeof AdminProjectsNewRoute
@@ -404,6 +424,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminProjectsRoute: AdminProjectsRoute,
   AdminReviewsRoute: AdminReviewsRoute,
   AdminSettingsRoute: AdminSettingsRoute,
+  AdminTasksRoute: AdminTasksRoute,
   AdminIndexRoute: AdminIndexRoute,
   AdminProjectsProjectIdRoute: AdminProjectsProjectIdRoute,
   AdminProjectsNewRoute: AdminProjectsNewRoute,
