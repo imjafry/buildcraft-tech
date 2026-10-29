@@ -1,23 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { StudioHome } from "@/components/studio/studio-home";
+import { pageHead } from "@/lib/page-head";
+import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Jafry Mondol Deep — Full-stack Engineering Studio" },
-      {
-        name: "description",
-        content:
-          "Full-stack engineering for startups and brands. Jafry Mondol Deep builds scalable web applications, dashboards, e-commerce and APIs from Dhaka, worldwide.",
-      },
-      { property: "og:title", content: "Jafry Mondol Deep — Digital Products That Scale" },
-      {
-        property: "og:description",
-        content: "Independent full-stack engineering for startups and brands worldwide.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    pageHead(
+      "Full-stack web development studio",
+      "buildcraft.tech builds custom web applications, SaaS platforms, admin dashboards, e-commerce stores and APIs with React, Next.js and Node.js for startups and brands worldwide.",
+      false,
+      { path: "/", jsonLd: [organizationJsonLd, websiteJsonLd] },
+    ),
   component: StudioHome,
 });
