@@ -64,22 +64,8 @@ export function ReviewsSection() {
         </div>
       </Reveal>
       <div className="review-grid">
-        {published.map((review) => (
-          <Reveal className="review-card" key={review.id}>
-            <span className="stars" aria-label={`${review.rating} stars`}>
-              {"★".repeat(review.rating)}
-            </span>
-            <blockquote>“{review.quote}”</blockquote>
-            <div className="review-author">
-              <span className="review-avatar" aria-hidden="true" />
-              <div>
-                <strong>{review.name}</strong>
-                <p>
-                  {review.role}, {review.company} · {review.source}
-                </p>
-              </div>
-            </div>
-          </Reveal>
+        {published.map((review, index) => (
+          <ReviewCard key={review.id} review={review} index={index} />
         ))}
       </div>
       {!published.length && <p className="empty-state">No featured reviews.</p>}
