@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import type { MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { Button } from "@/components/ui/button";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { portfolioProjects, type StudioProject } from "@/data/studio";
 export { ProcessSection } from "./process-section";
 export { ServiceSection } from "./service-section";
@@ -53,8 +54,34 @@ export function SelectedWork() {
 export function ReviewsSection() {
   const { reviews } = useCrm();
   const published = reviews.filter((review) => review.published && review.featured);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [paused, setPaused] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const reduced = useReducedMotion();
+  const step = (direction: number) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const card = track.querySelector<HTMLElement>(".review-card");
+    const width = card ? card.offsetWidth + 16 : track.clientWidth;
+    const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    const atStart = track.scrollLeft <= 4;
+    if (direction > 0 && atEnd) track.scrollTo({ left: 0, behavior: "smooth" });
+    else if (direction < 0 && atStart) track.scrollTo({ left: track.scrollWidth, behavior: "smooth" });
+    else track.scrollBy({ left: direction * width, behavior: "smooth" });
+  };
+  useEffect(() => {
+    if (paused || reduced || published.length < 2) return;
+    const timer = window.setInterval(() => step(1), 4500);
+    return () => window.clearInterval(timer);
+  }, [paused, reduced, published.length]);
+  const onScroll = () => {
+    const track = trackRef.current;
+    if (!track) return;
+    const max = track.scrollWidth - track.clientWidth;
+    setProgress(max > 0 ? track.scrollLeft / max : 1);
+  };
   return (
-    <section className="reviews-section page-width section-space">
+    <section className="reviews-section page-width section-space" aria-roledescription="carousel" aria-label="Client reviews">
       <Reveal className="section-heading">
         <div>
           <p className="section-label">/ 03 — REVIEWS</p>
@@ -65,10 +92,26 @@ export function ReviewsSection() {
           <span>from [00] verified reviews</span>
         </div>
       </Reveal>
-      <div className="review-grid">
-        {published.map((review, index) => (
-          <ReviewCard key={review.id} review={review} index={index} />
-        ))}
+      <div
+        className="review-carousel"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        onFocus={() => setPaused(true)}
+        onBlur={() => setPaused(false)}
+      >
+        <div className="review-grid review-track" ref={trackRef} onScroll={onScroll}>
+          {published.map((review, index) => (
+            <ReviewCard key={review.id} review={review} index={index} />
+          ))}
+        </div>
+        <div className="review-controls">
+          <div className="review-progress" aria-hidden="true">
+            <motion.span animate={{ scaleX: Math.max(progress, 0.08) }} transition={{ duration: 0.4 }} />
+          </div>
+          <span className="review-status">{paused ? "PAUSED" : "AUTO"}</span>
+          <Button variant="studioIcon" aria-label="Previous reviews" onClick={() => step(-1)}><ArrowLeft /></Button>
+          <Button variant="studioIcon" aria-label="Next reviews" onClick={() => step(1)}><ArrowRight /></Button>
+        </div>
       </div>
       {!published.length && <p className="empty-state">No featured reviews.</p>}
     </section>
