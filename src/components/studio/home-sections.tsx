@@ -1,4 +1,6 @@
 import { Link } from "@tanstack/react-router";
+import type { MouseEvent } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { portfolioProjects, type StudioProject } from "@/data/studio";
 export { ProcessSection } from "./process-section";
