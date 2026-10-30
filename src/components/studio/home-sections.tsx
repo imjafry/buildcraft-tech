@@ -72,3 +72,59 @@ export function ReviewsSection() {
     </section>
   );
 }
+type ReviewItem = ReturnType<typeof useCrm>["reviews"][number];
+function ReviewCard({ review, index }: { review: ReviewItem; index: number }) {
+  const reduced = useReducedMotion();
+  const onMove = (event: MouseEvent<HTMLElement>) => {
+    const bounds = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.style.setProperty("--spot-x", `${event.clientX - bounds.left}px`);
+    event.currentTarget.style.setProperty("--spot-y", `${event.clientY - bounds.top}px`);
+  };
+  return (
+    <motion.article
+      className="review-card"
+      onMouseMove={onMove}
+      initial={reduced ? false : { opacity: 0, y: 32, rotateX: 8 }}
+      whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+      viewport={{ once: true, amount: 0.3 }}
+      transition={{ duration: 0.7, delay: index * 0.12, ease: [0.22, 1, 0.36, 1] }}
+    >
+      <span className="review-quote-mark" aria-hidden="true">“</span>
+      <div className="review-card-top">
+        <span className="stars" aria-label={`${review.rating} stars`}>
+          {Array.from({ length: review.rating }, (_, star) => (
+            <motion.span
+              key={star}
+              aria-hidden="true"
+              initial={reduced ? false : { opacity: 0, scale: 0.3 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.12 + 0.3 + star * 0.07, type: "spring", stiffness: 300, damping: 14 }}
+            >
+              ★
+            </motion.span>
+          ))}
+        </span>
+        <span className="review-index">0{index + 1}</span>
+      </div>
+      <blockquote>“{review.quote}”</blockquote>
+      <div className="review-author">
+        <span className="review-avatar" aria-hidden="true" />
+        <div>
+          <strong>{review.name}</strong>
+          <p>
+            {review.role}, {review.company} · {review.source}
+          </p>
+        </div>
+      </div>
+      <motion.span
+        className="review-line"
+        aria-hidden="true"
+        initial={reduced ? false : { scaleX: 0 }}
+        whileInView={{ scaleX: 1 }}
+        viewport={{ once: true }}
+        transition={{ delay: index * 0.12 + 0.4, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+      />
+    </motion.article>
+  );
+}
