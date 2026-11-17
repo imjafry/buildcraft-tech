@@ -145,7 +145,7 @@ export function ProjectEditorPage({ projectId }: { projectId: string | null }) {
                 {portfolioProjects.map((p) => <option key={p.slug} value={p.slug}>/work/{p.slug}</option>)}
               </select>
             </dd></div>
-            <div><dt>Live URL</dt><dd><input name="liveUrl" type="url" aria-label="Live URL" placeholder="https://" defaultValue={d.liveUrl} className="case-edit-field" /></dd></div>
+            <div><dt>Live URL</dt><dd><input name="liveUrl" type="text" inputMode="url" aria-label="Live URL" placeholder="https://example.com" defaultValue={d.liveUrl} className="case-edit-field" /></dd></div>
           </dl>
         </div>
       </header>

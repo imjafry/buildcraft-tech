@@ -8,6 +8,7 @@ export { ProcessSection } from "./process-section";
 export { ServiceSection } from "./service-section";
 import { Reveal } from "./motion";
 import { useCrm } from "./crm-provider";
+import { liveUrlLabel, liveUrlOrNull } from "@/lib/project-links";
 export function PlaceholderImage({ label, className = "" }: { label: string; className?: string }) {
   return (
     <div className={`placeholder-image ${className}`} role="img" aria-label={label}>
@@ -17,8 +18,18 @@ export function PlaceholderImage({ label, className = "" }: { label: string; cla
   );
 }
 export function ProjectCard({ project, index }: { project: StudioProject; index: number }) {
+  const { projects } = useCrm();
+  const liveUrl = liveUrlOrNull(
+    projects.find((item) => item.details?.portfolioSlug === project.slug)?.details?.liveUrl,
+  );
   return (
-    <Link to="/work/$slug" params={{ slug: project.slug }} className="project-card">
+    <div className="project-card">
+      <Link
+        to="/work/$slug"
+        params={{ slug: project.slug }}
+        className="project-card-link"
+        aria-label={`${project.title} — case study`}
+      />
       <PlaceholderImage label={`[PROJECT ${index + 1} · SCREENSHOT]`} />
       <div className="project-card-copy">
         <h3>
@@ -27,7 +38,18 @@ export function ProjectCard({ project, index }: { project: StudioProject; index:
         </h3>
         <p>[Result metric] · {project.tech[0]}</p>
       </div>
-    </Link>
+      {liveUrl && (
+        <a
+          className="project-card-live"
+          href={liveUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Open ${liveUrlLabel(liveUrl)} in a new tab`}
+        >
+          Live site <ArrowUpRight />
+        </a>
+      )}
+    </div>
   );
 }
 export function SelectedWork() {

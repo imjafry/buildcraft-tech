@@ -10,6 +10,7 @@ import { PlaceholderImage } from "./home-sections";
 import { useCrm } from "./crm-provider";
 import { ProjectMediaGallery } from "./project-media-gallery";
 import { sanitizeRichText } from "@/lib/rich-text";
+import { liveUrlLabel, liveUrlOrNull } from "@/lib/project-links";
 
 const sections = [
   { id: "overview", label: "Overview" },
@@ -52,6 +53,7 @@ export function ProjectCaseStudy({ project }: { project: StudioProject }) {
   const active = useActiveSection();
   const { projects } = useCrm();
   const media = projects.find((p) => p.details?.portfolioSlug === project.slug)?.details;
+  const liveUrl = liveUrlOrNull(media?.liveUrl);
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
   const index = portfolioProjects.findIndex((p) => p.slug === project.slug);
@@ -91,6 +93,15 @@ export function ProjectCaseStudy({ project }: { project: StudioProject }) {
             <h1>{project.title}</h1>
             <p className="case-client">{project.client}</p>
             <p className="case-summary">{project.summary}</p>
+            {liveUrl && (
+              <Button variant="studio" asChild className="case-live">
+                <a href={liveUrl} target="_blank" rel="noopener noreferrer">
+                  View live site
+                  <span className="case-live-host">{liveUrlLabel(liveUrl)}</span>
+                  <ArrowUpRight />
+                </a>
+              </Button>
+            )}
             <dl className="case-meta">
               <div><dt>Year</dt><dd>{project.year}</dd></div>
               <div><dt>Role</dt><dd>{project.role}</dd></div>
