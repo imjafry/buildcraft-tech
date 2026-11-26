@@ -8,8 +8,8 @@ export const Route = createFileRoute("/about")({
   loader: () => siteData(),
   head: ({ loaderData }) =>
     pageHead(
-      "About — Jafry Mondol Deep, founder",
-      "BuildCraft is a founder-led engineering studio in Dhaka, Bangladesh. Meet Jafry Mondol Deep, the full-stack engineer who plans, designs and builds every project.",
+      "About — Jafry Mondol Deep, senior full-stack engineer",
+      "Jafry Mondol Deep builds web and mobile products with React, Next.js, React Native and AI. Seven years of engineering, Top Rated on Upwork, founder of BuildCraft.",
       false,
       {
         path: "/about",

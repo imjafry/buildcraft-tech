@@ -61,6 +61,18 @@ export interface AboutContent {
   toolkit: string[];
   workingTitle: string;
   working: string[];
+  /** Short positioning line under the name. */
+  tagline: string;
+  /** Figures with a source; shown as counters. Keep them current. */
+  stats: { value: string; label: string }[];
+  statsNote: string;
+  offers: { title: string; body: string }[];
+  timeline: { period: string; title: string; org: string; body: string }[];
+  /** Verbatim client words with where they came from. */
+  quotes: { quote: string; source: string }[];
+  aiNote: string;
+  /** "Group: item, item, item" per entry. */
+  stack: { group: string; items: string }[];
 }
 
 export interface ChallengeContent {

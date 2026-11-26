@@ -147,10 +147,69 @@ const docs: {
     key: "about",
     label: "About page",
     page: "/about",
-    description: "Founder introduction, story, principles and toolkit.",
+    description:
+      "Founder introduction, figures, offers, career, client words, stack and how a project runs.",
     fields: [
       { key: "headline", label: "Headline", type: "text", required: true },
+      { key: "tagline", label: "Line under your name", type: "text", span: "full" },
       { key: "intro", label: "Introduction", type: "textarea", required: true },
+      {
+        key: "stats",
+        label: "Figures",
+        type: "repeater",
+        itemLabel: "Figure",
+        hint: "Only figures you can point to, such as your Upwork profile. Numbers count up on the page.",
+        subfields: [
+          { key: "value", label: "Value", required: true },
+          { key: "label", label: "Label", required: true },
+        ],
+      },
+      { key: "statsNote", label: "Source note under the figures", type: "text", span: "full" },
+      {
+        key: "offers",
+        label: "What clients bring me",
+        type: "repeater",
+        itemLabel: "Offer",
+        subfields: [
+          { key: "title", label: "Title", required: true },
+          { key: "body", label: "Text", type: "textarea", required: true },
+        ],
+      },
+      {
+        key: "timeline",
+        label: "Career timeline",
+        type: "repeater",
+        itemLabel: "Entry",
+        hint: "Most recent first.",
+        subfields: [
+          { key: "period", label: "Period", required: true },
+          { key: "title", label: "Role", required: true },
+          { key: "org", label: "Company or school", required: true },
+          { key: "body", label: "What you did", type: "textarea" },
+        ],
+      },
+      {
+        key: "quotes",
+        label: "Client words",
+        type: "repeater",
+        itemLabel: "Quote",
+        hint: "Copy feedback word for word and say where it came from.",
+        subfields: [
+          { key: "quote", label: "Quote", type: "textarea", required: true },
+          { key: "source", label: "Source", required: true },
+        ],
+      },
+      { key: "aiNote", label: "How I use AI", type: "textarea" },
+      {
+        key: "stack",
+        label: "Stack",
+        type: "repeater",
+        itemLabel: "Group",
+        subfields: [
+          { key: "group", label: "Group", required: true },
+          { key: "items", label: "Tools, separated by commas", required: true },
+        ],
+      },
       {
         key: "portraitUrl",
         label: "Founder photo",
@@ -167,7 +226,7 @@ const docs: {
       },
       {
         key: "principles",
-        label: "Principles",
+        label: "How a project runs",
         type: "repeater",
         itemLabel: "Principle",
         subfields: [

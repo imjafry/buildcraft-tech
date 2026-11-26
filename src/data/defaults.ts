@@ -93,48 +93,142 @@ export const defaultHome: HomeContent = {
 };
 
 export const defaultAbout: AboutContent = {
-  headline: "Engineering with purpose.",
+  headline: "One senior engineer, from first call to launch.",
+  tagline: "Senior full-stack engineer · React, Next.js, React Native and AI features",
   intro:
-    "I’m Jafry Mondol Deep, a full-stack developer based in Dhaka, Bangladesh, working with startups and brands worldwide.",
-  portraitUrl: "",
+    "I’m Jafry Mondol Deep. I build complete web and mobile products: React and Next.js web apps, React Native apps for iOS and Android, and the AI features inside them. Founders and product teams bring me in when they need one person to own the build.",
+  portraitUrl: "/founder/founder.png",
   portraitAlt: "Portrait of Jafry Mondol Deep",
   story: [
-    "We engineer digital products that scale. From interfaces to infrastructure, the focus is clear: build thoughtful products on reliable foundations.",
-    "BuildCraft is an independent studio. There are no account managers in between — you work directly with the engineer who plans, designs and builds your product.",
+    "My interest in the web started in 2010 with hand-written XHTML and CSS pages. Since then I’ve spent more than seven years as a professional software engineer: front-end lead on trading dashboards, cross-platform mobile apps, e-commerce builds and, more recently, consumer healthcare.",
+    "BuildCraft is the studio I run alongside that work. There are no account managers in between: you talk to the engineer who plans, designs and builds your product, and you get working builds to click through rather than status reports.",
   ],
   principles: [
     {
-      title: "Clarity first",
-      body: "Goals, users and scope are agreed in writing before development starts.",
+      title: "Agree the scope",
+      body: "A short call or a written brief to agree on scope and priorities.",
+    },
+    { title: "Write the milestones", body: "Written milestones before any code is written." },
+    {
+      title: "Ship working builds",
+      body: "Builds you can click through at every milestone, not just status updates.",
     },
     {
-      title: "Craft in the details",
-      body: "Interfaces, APIs and data models get the same care, because users feel all of them.",
-    },
-    {
-      title: "Reliable delivery",
-      body: "Weekly demos, tested releases and honest progress updates.",
+      title: "Hand over cleanly",
+      body: "The repository, setup notes and deployment, ready for your team.",
     },
   ],
   toolkit: [
-    "JavaScript",
-    "TypeScript",
     "React",
     "Next.js",
-    "Vue",
-    "Tailwind",
+    "TypeScript",
+    "React Native",
+    "Expo",
     "Node.js",
-    "Express",
-    "MySQL",
-    "PHP",
-    "Spring Boot",
-    "OpenCart",
+    "Supabase",
+    "Firebase",
+    "PostgreSQL",
+    "Stripe",
+    "Tailwind CSS",
   ],
   workingTitle: "Working together",
   working: [
-    "Based in Dhaka, working with clients worldwide.",
-    "Projects start with a discovery conversation and a written brief.",
-    "Communication by email, video calls and a shared progress board.",
+    "Based in Dhaka, Bangladesh, working with clients worldwide.",
+    "More than 30 hours a week available, usually replying within four hours.",
+    "English (fluent), Bengali (native) and Hindi (conversational).",
+  ],
+  stats: [
+    { value: "7+", label: "years as a professional software engineer" },
+    { value: "52", label: "contracts completed and in progress on Upwork" },
+    { value: "2,500+", label: "hours logged with Upwork clients" },
+    { value: "100%", label: "Job Success score, Top Rated" },
+  ],
+  statsNote: "Upwork figures as of November 2026.",
+  offers: [
+    {
+      title: "Prototype to product",
+      body: "A Lovable, Bolt, Replit or Cursor prototype that works as a demo but not with real users, data and payments. I review the code, fix auth and database security (Supabase RLS, Firebase rules), clean up the structure, connect Stripe and deploy it properly.",
+    },
+    {
+      title: "SaaS MVPs and web apps",
+      body: "Next.js, TypeScript, Supabase or Firebase and Stripe, with the dashboards and admin panels behind them. From a detailed spec, a Figma file or a rough idea.",
+    },
+    {
+      title: "Mobile apps that ship",
+      body: "React Native and Expo, camera and device features, and App Store and Google Play submission, including taking an existing React web app to native iOS and Android.",
+    },
+    {
+      title: "AI inside your product",
+      body: "Features built on the Claude, OpenAI and Gemini APIs: AI search, retrieval over your own documents, assistants and automated workflows, with sensible costs, guardrails and fallbacks.",
+    },
+    {
+      title: "Data-heavy dashboards",
+      body: "Two years of real-time trading and analytics dashboards: live data, charts, large tables and the performance work that keeps them fast.",
+    },
+  ],
+  timeline: [
+    {
+      period: "Now",
+      title: "Founder & engineer",
+      org: "BuildCraft",
+      body: "Websites, web apps and mobile products for clients in Switzerland, the UK and beyond, alongside Top Rated freelance work on Upwork.",
+    },
+    {
+      period: "2025 – now",
+      title: "Senior React Native consultant",
+      org: "Chromacare Labs",
+      body: "Consumer healthcare app for at-home diagnostic testing: guided test flows, camera-based test scanning on iOS and Android, result history and secure sharing with providers.",
+    },
+    {
+      period: "2023 – 2025",
+      title: "Senior software engineer",
+      org: "Quest BDC Limited",
+      body: "Led front-end work: internal trading and market-analysis dashboards with live data and large tables, a financial news site with an admin panel, and a cross-platform React Native app.",
+    },
+    {
+      period: "2023",
+      title: "Front-end engineer",
+      org: "Safety GPS Tracker",
+      body: "New user-facing features for a vehicle-tracking dashboard, reusable components and performance work.",
+    },
+    {
+      period: "2022",
+      title: "React developer",
+      org: "Herton Digital GmbH",
+      body: "React development on a fixed-term contract.",
+    },
+    {
+      period: "2020 – 2023",
+      title: "Senior software engineer, front end",
+      org: "Medina Tech",
+      body: "Pixel-accurate React and Vue interfaces from Figma and Adobe XD, OpenCart e-commerce builds and cross-platform React Native apps.",
+    },
+    {
+      period: "2016 – 2020",
+      title: "BSc, Computer Science & Engineering",
+      org: "Southeast University",
+      body: "Graduated with a GPA of 3.80 out of 4.00. President of the university Computer Club in 2019.",
+    },
+  ],
+  quotes: [
+    {
+      quote:
+        "Jafry was very good and communicative, he got my app up onto the App Store and was very self autonomous.",
+      source: "Upwork client · Fitness coaching app, React to native iOS and Android",
+    },
+    {
+      quote: "Jafry is absolutely brilliant … a dream to work with.",
+      source: "Upwork client · React website updates",
+    },
+  ],
+  aiNote:
+    "I use Claude, Cursor and similar tools every day. They let me prototype quickly and get productive on an unfamiliar codebase fast. I still make the architecture decisions, review every change and own the result. AI makes me faster; it doesn’t replace engineering judgment.",
+  stack: [
+    { group: "Web", items: "React, Next.js, TypeScript, Tailwind CSS, Vue" },
+    { group: "Mobile", items: "React Native, Expo, Capacitor, iOS, Android" },
+    { group: "Backend", items: "Node.js, Supabase, Firebase, PostgreSQL, REST APIs" },
+    { group: "Payments & sign-in", items: "Stripe, Apple sign-in, Google sign-in" },
+    { group: "AI", items: "Claude API, OpenAI API, Gemini API, RAG, agents and workflows" },
   ],
 };
 
