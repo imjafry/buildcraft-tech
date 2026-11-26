@@ -1,15 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { StudioHome } from "@/components/studio/studio-home";
+import { HomePage } from "@/components/site/home";
 import { pageHead } from "@/lib/page-head";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
+import { loadSiteData } from "@/lib/content/load";
 
 export const Route = createFileRoute("/")({
-  head: () =>
+  loader: () => loadSiteData(),
+  head: ({ loaderData }) =>
     pageHead(
-      "Full-stack web development studio",
-      "buildcraft.tech builds custom web applications, SaaS platforms, admin dashboards, e-commerce stores and APIs with React, Next.js and Node.js for startups and brands worldwide.",
+      "Digital product engineering studio",
+      "BuildCraft is an independent engineering studio building web applications, SaaS platforms, admin dashboards, e-commerce stores and APIs with React, Next.js and Node.js for startups and brands worldwide.",
       false,
-      { path: "/", jsonLd: [organizationJsonLd, websiteJsonLd] },
+      { path: "/", jsonLd: [organizationJsonLd, websiteJsonLd], seo: loaderData?.seo["/"] },
     ),
-  component: StudioHome,
+  component: HomePage,
 });

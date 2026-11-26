@@ -720,7 +720,7 @@ end $$;
 -- Challenge activity is append-only.
 create policy "Admins read challenge activity" on public.challenge_activity for select to authenticated using (public.is_admin());
 create policy "Admins add challenge notes" on public.challenge_activity for insert to authenticated
-  with check (public.is_admin() and kind = 'note' and actor_id = auth.uid());
+  with check (public.is_admin() and kind in ('note', 'email') and actor_id = auth.uid());
 grant select, insert on public.challenge_activity to authenticated;
 
 -- Public read access: published website content only.
