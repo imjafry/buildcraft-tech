@@ -19,7 +19,7 @@ import type {
 export const defaultSite: SiteSettings = {
   name: "BuildCraft",
   domain: "buildcraft.tech",
-  founder: "Jafry Mondol Deep",
+  founder: " Jafry ",
   founderRole: "Founder & full-stack engineer",
   email: "",
   location: "Dhaka, Bangladesh",
@@ -97,7 +97,7 @@ export const defaultAbout: AboutContent = {
   tagline: "Senior full-stack engineer · React, Next.js, React Native and AI features",
   intro:
     "I’m Jafry Mondol Deep. I build complete web and mobile products: React and Next.js web apps, React Native apps for iOS and Android, and the AI features inside them. Founders and product teams bring me in when they need one person to own the build.",
-  portraitUrl: "/founder/founder.png",
+  portraitUrl: "/founder/founder-2.jpg",
   portraitAlt: "Portrait of Jafry Mondol Deep",
   story: [
     "My interest in the web started in 2010 with hand-written XHTML and CSS pages. Since then I’ve spent more than seven years as a professional software engineer: front-end lead on trading dashboards, cross-platform mobile apps, e-commerce builds and, more recently, consumer healthcare.",
