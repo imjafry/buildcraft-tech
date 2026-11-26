@@ -1,7 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { TasksPage } from "@/components/studio/crm-workspace";
-import { pageHead } from "@/lib/page-head";
+import { z } from "zod";
+import { ResourcePage } from "@/components/admin/resource";
+import { tasksConfig } from "@/components/admin/resources";
+
 export const Route = createFileRoute("/admin/tasks")({
-  head: () => pageHead("Tasks", "Plan and track studio tasks by status and priority.", true),
-  component: TasksPage,
+  validateSearch: z.object({ edit: z.string().uuid().optional().catch(undefined) }),
+  component: function Page() {
+    const { edit } = Route.useSearch();
+    return <ResourcePage key="/admin/tasks" config={tasksConfig} initialEditId={edit} />;
+  },
 });

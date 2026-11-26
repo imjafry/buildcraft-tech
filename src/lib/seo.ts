@@ -1,31 +1,66 @@
-import { socialLinks, studio } from "@/data/studio";
+import { defaultSite } from "@/data/defaults";
+import type { SiteSettings } from "@/lib/content/types";
 
 export const SITE_URL = "https://buildcraft.tech";
-export const absoluteUrl = (path = "/") => `${SITE_URL}${path === "/" ? "" : path}`;
+export const DEFAULT_OG_IMAGE = "/og/buildcraft-og.png";
+export const absoluteUrl = (path = "/") =>
+  /^https?:\/\//.test(path) ? path : `${SITE_URL}${path === "/" ? "" : path}`;
 
-export const organizationJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "@id": `${SITE_URL}/#organization`,
-  name: studio.name,
-  url: SITE_URL,
-  logo: `${SITE_URL}/apple-touch-icon.png`,
-  image: `${SITE_URL}/apple-touch-icon.png`,
-  description: studio.description,
-  founder: { "@type": "Person", name: studio.owner, sameAs: socialLinks.map((l) => l.href) },
-  address: { "@type": "PostalAddress", addressLocality: "Dhaka", addressCountry: "BD" },
-  areaServed: "Worldwide",
-  knowsAbout: ["Web application development", "SaaS development", "React", "Next.js", "Node.js", "E-commerce development", "API development", "Admin dashboards"],
-  sameAs: socialLinks.map((l) => l.href),
-};
+export function personJsonLd(site: SiteSettings = defaultSite) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": `${SITE_URL}/#founder`,
+    name: site.founder,
+    jobTitle: site.founderRole,
+    url: `${SITE_URL}/about`,
+    worksFor: { "@id": `${SITE_URL}/#organization` },
+    homeLocation: { "@type": "Place", name: site.location },
+    sameAs: site.socials.map((l) => l.href),
+  };
+}
+
+export function organizationJsonLdFor(site: SiteSettings = defaultSite) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "@id": `${SITE_URL}/#organization`,
+    name: site.name,
+    url: SITE_URL,
+    logo: `${SITE_URL}/brand/buildcraft-icon.png`,
+    image: absoluteUrl(DEFAULT_OG_IMAGE),
+    description: site.description,
+    founder: { "@id": `${SITE_URL}/#founder` },
+    ...(site.email ? { email: site.email } : {}),
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: site.location.split(",")[0]?.trim(),
+      addressCountry: "BD",
+    },
+    areaServed: "Worldwide",
+    knowsAbout: [
+      "Web application development",
+      "SaaS development",
+      "Admin dashboards",
+      "E-commerce development",
+      "API development",
+      "React",
+      "Next.js",
+      "Node.js",
+    ],
+    sameAs: site.socials.map((l) => l.href),
+  };
+}
+export const organizationJsonLd = organizationJsonLdFor();
 
 export const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   "@id": `${SITE_URL}/#website`,
   url: SITE_URL,
-  name: studio.name,
+  name: "BuildCraft",
   publisher: { "@id": `${SITE_URL}/#organization` },
+  inLanguage: "en",
 };
 
 export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
@@ -41,5 +76,14 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
   };
 }
 
-/** Public routes listed in the sitemap. Keep in sync with public route files. */
-export const publicPaths = ["/", "/work", "/services", "/process", "/about", "/contact", "/privacy"];
+/** Public routes listed in the sitemap (project pages are added from the database). */
+export const publicPaths = [
+  "/",
+  "/work",
+  "/services",
+  "/process",
+  "/about",
+  "/24-hour-challenge",
+  "/contact",
+  "/privacy",
+];

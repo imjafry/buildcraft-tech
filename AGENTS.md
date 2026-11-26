@@ -10,16 +10,14 @@
 <!-- LOVABLE:END -->
 
 ## Application architecture
-- Keep studio content in typed modules under src/data and reusable presentation under src/components/studio; routes own page metadata so future data integration does not require rewriting presentation.
-- Keep frontend preview data in a shared React context without persistence or simulated authentication; introduce backend integration only when explicitly requested, so preview records are never mistaken for protected production data.
-- Use TanStack file routes for each public page and nested /admin pages, with the CRM parent rendering Outlet and shared site chrome in the root provider.
-- Use global semantic design tokens and studio button variants for all studio visual styling to preserve one coherent theme.
-- Inquiry delivery goes through the InquirySubmitter interface in src/lib/inquiry-submission.ts (Web3Forms, client-side because its free plan blocks server requests); add a database submitter there later instead of changing the form.
-- Keep the shared interactive process presentation in a dedicated studio component with workflow content in a typed data module; all public placements share the same motion and accessibility behavior.
-- Keep services in a shared section with a dedicated product-interface visual; desktop uses equal viewport-height chapters and one sticky visual synchronized by chapter centers to avoid skipped scroll states, while mobile renders each study inline without scroll trapping or backend coupling.
-- CRM project create/edit are full pages (/admin/projects/new, /admin/projects/$projectId) mirroring the public case-study layout; long text uses the shared RichTextEditor with sanitizeRichText so stored HTML stays safe.
-- Project media (cover, gallery images/videos) lives in ProjectDetails and validates through src/lib/project-media.ts; preview uses object URLs, replace fileToMedia with a storage upload when the backend is connected. Public /work/$slug shows media from the CRM project linked via details.portfolioSlug.
-- CRM clients/projects/invoices/tasks live in src/components/studio/crm-workspace.tsx (stat strip, toolbar, side drawer editors) reading the shared CRM context; replace context setters with repositories when the database is connected.
-- Supabase migrations live in supabase/migrations (timestamped, run in order); docs/supabase/schema.sql mirrors the initial migration for reference.
-- SEO: public routes call pageHead with a path so canonical, og:url and JSON-LD come from src/lib/seo.ts; add new public paths to publicPaths so /sitemap.xml includes them. Admin pages stay noindex.
-- Analytics/ads scripts load only through src/lib/consent.ts after consent (Google Consent Mode v2 defaults to denied in __root).
+- Public content comes from Supabase through `src/lib/content` (server functions in `site-data.ts`, queries in `load.ts`). Every document has a typed default in `src/data/defaults.ts`; pages must render from those defaults when Supabase is missing. Never invent clients, metrics, reviews or awards in defaults.
+- Supabase-js must stay out of the public bundle: public routes call `siteData()` / `getProjectFn`; only admin code, the challenge upload step and the draft preview import `@/lib/supabase/client` (dynamically where outside admin).
+- Public UI lives in `src/components/site`, admin UI in `src/components/admin`. Styles are plain CSS files in `src/styles` (tokens → base → site → home → pages → challenge → admin).
+- Motion: entrance via CSS (`MaskedLines`), scroll reveals via `Reveal` (React state + IntersectionObserver, SSR-visible), interactive motion with framer-motion. Always respect reduced motion. No cursor-following or hover-revealed images on project lists.
+- Case-study section order is fixed: Overview (description, key features, problem solved, results, gallery) → Technologies → Role & contributions → Testimonials → Technical details → Future plans → next project. Empty sections are hidden.
+- `/admin` routes are `ssr: false`; the guard is in `src/routes/admin.tsx`. All data access uses the signed-in browser client so RLS decides. Admin server functions in `src/lib/admin.functions.ts` re-verify the token and role.
+- Generic CRUD pages are configured in `src/components/admin/resources.tsx` and rendered by `ResourcePage`. Add fields there rather than writing new pages.
+- Migrations are additive and timestamped in `supabase/migrations`. Verify changes with `scripts/local-stack` (reset-db, rls-test.sql) and `scripts/e2e/run.py`; regenerate `src/lib/supabase/database.types.ts` with `scripts/local-stack/gen-types.py` or the Supabase CLI.
+- SEO: routes call `pageHead()` with a path; overrides come from `seo_metadata`. Add new public paths to `publicPaths` in `src/lib/seo.ts`. Admin pages stay noindex.
+- Analytics/ads scripts load only through `src/lib/consent.ts` after consent (Google Consent Mode v2 defaults to denied in `__root`).
+- Do not create or edit `.env.local`; `.env` is managed by Lovable Cloud.

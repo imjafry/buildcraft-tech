@@ -1,13 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ProcessPage } from "@/components/studio/public-pages";
+import { ProcessPage } from "@/components/site/pages";
 import { pageHead } from "@/lib/page-head";
+import { siteData } from "@/lib/content/site-data";
+
 export const Route = createFileRoute("/process")({
-  head: () =>
+  loader: () => siteData(),
+  head: ({ loaderData }) =>
     pageHead(
-      "Our development process",
-      "How buildcraft.tech discovers, designs, builds and launches web applications — a clear, collaborative software development process from idea to launch.",
+      "Process — from first idea to launch",
+      "How BuildCraft discovers, designs, builds and launches digital products: the stages, milestones and deliverables of working together.",
       false,
-      { path: "/process", breadcrumb: "Process" },
+      { path: "/process", breadcrumb: "Process", seo: loaderData?.seo["/process"] },
     ),
   component: ProcessPage,
 });

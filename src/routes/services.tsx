@@ -1,13 +1,31 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ServicesPage } from "@/components/studio/public-pages";
+import { ServicesPage } from "@/components/site/pages";
 import { pageHead } from "@/lib/page-head";
+import { siteData } from "@/lib/content/site-data";
+import { SITE_URL, absoluteUrl } from "@/lib/seo";
+
 export const Route = createFileRoute("/services")({
-  head: () =>
+  loader: () => siteData(),
+  head: ({ loaderData }) =>
     pageHead(
-      "Web app, SaaS & API development services",
-      "Custom web application, SaaS, admin dashboard, e-commerce and REST API development with React, Next.js, Node.js and PostgreSQL by buildcraft.tech.",
+      "Services — web apps, dashboards, e-commerce & APIs",
+      "Web application, SaaS, admin dashboard, e-commerce and API development with React, Next.js, Node.js and SQL databases, from an independent engineering studio.",
       false,
-      { path: "/services", breadcrumb: "Services" },
+      {
+        path: "/services",
+        breadcrumb: "Services",
+        seo: loaderData?.seo["/services"],
+        jsonLd: (loaderData?.services ?? []).map((s) => ({
+          "@context": "https://schema.org",
+          "@type": "Service",
+          name: s.title,
+          serviceType: s.kicker,
+          description: s.description || s.summary,
+          url: absoluteUrl(`/services#${s.slug}`),
+          provider: { "@id": `${SITE_URL}/#organization` },
+          areaServed: "Worldwide",
+        })),
+      },
     ),
   component: ServicesPage,
 });

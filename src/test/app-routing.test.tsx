@@ -4,14 +4,26 @@ import { describe, expect, it } from "vitest";
 
 import { routeTree } from "@/routeTree.gen";
 
-// Match routes without running loaders or rendering: loaders may need a server or
-// network the test run lacks, and jsdom never loads the stylesheets React waits on.
+// Match routes without running loaders or rendering.
 describe("App routing", () => {
-  it("matches a page for / instead of falling back to not found", () => {
-    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
-
-    const matches = router.matchRoutes("/");
-
-    expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
+  const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+  const leaf = (path: string) => router.matchRoutes(path).at(-1)?.routeId;
+  it.each([
+    ["/", "/"],
+    ["/work", "/work/"],
+    ["/work/some-project", "/work/$slug"],
+    ["/services", "/services"],
+    ["/process", "/process"],
+    ["/about", "/about"],
+    ["/contact", "/contact"],
+    ["/privacy", "/privacy"],
+    ["/24-hour-challenge", "/24-hour-challenge"],
+    ["/admin", "/admin/"],
+    ["/admin/login", "/admin_/login"],
+    ["/admin/challenge/123", "/admin/challenge/$id"],
+    ["/admin/portfolio/categories", "/admin/portfolio/categories"],
+  ])("%s resolves to %s", (path, id) => {
+    expect(leaf(path)).toBe(id);
+    expect(leaf(path)).not.toBe(rootRouteId);
   });
 });

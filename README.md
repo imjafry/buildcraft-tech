@@ -1,28 +1,17 @@
-# Cozy Site Scaffolding
+# BuildCraft — buildcraft.tech
 
-i attached prompt and html
-make this fully responsive and check prompt properly
-i will integrate supabase later, just make the pages first
+Website, CMS and CRM for BuildCraft, the independent digital engineering studio of Jafry Mondol Deep.
 
-This project was built with [Lovable](https://lovable.dev).
+- **Public site:** home, work (case studies with live preview), services, process, about, contact, the 24-hour redesign challenge, privacy.
+- **Admin (`/admin`):** authenticated CMS + CRM on Supabase — content, portfolio, services, process, FAQs, testimonials, media, SEO and redirects; leads, pipeline, clients, client projects, tasks, invoices and payments; the 24-hour challenge workflow with a server-timed countdown; activity log.
 
-**Live app**: https://cozy-site-scaffolding.lovable.app
+Built with TanStack Start (React 19, SSR), Tailwind 4, framer-motion and Supabase. Connected to [Lovable](https://lovable.dev/projects/eb97894f-3100-4291-b85c-3216aee05691).
 
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/eb97894f-3100-4291-b85c-3216aee05691).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Quick start
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install
+bun run dev
 ```
+
+Setup, environment variables, migrations, the security model, local verification stack and deployment are documented in **[docs/SETUP.md](docs/SETUP.md)**. The pre-redesign audit is in [docs/AUDIT.md](docs/AUDIT.md).

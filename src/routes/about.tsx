@@ -1,13 +1,23 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { AboutPage } from "@/components/studio/public-pages";
+import { AboutPage } from "@/components/site/pages";
 import { pageHead } from "@/lib/page-head";
+import { siteData } from "@/lib/content/site-data";
+import { personJsonLd } from "@/lib/seo";
+
 export const Route = createFileRoute("/about")({
-  head: () =>
+  loader: () => siteData(),
+  head: ({ loaderData }) =>
     pageHead(
-      "About buildcraft.tech — full-stack studio",
-      "Meet Jafry Mondol Deep, founder of buildcraft.tech — a full-stack web development studio in Dhaka building React, Next.js and Node products for clients worldwide.",
+      "About — Jafry Mondol Deep, senior full-stack engineer",
+      "Jafry Mondol Deep builds web and mobile products with React, Next.js, React Native and AI. Seven years of engineering, Top Rated on Upwork, founder of BuildCraft.",
       false,
-      { path: "/about", breadcrumb: "About" },
+      {
+        path: "/about",
+        breadcrumb: "About",
+        seo: loaderData?.seo["/about"],
+        image: loaderData?.about.portraitUrl || undefined,
+        jsonLd: [personJsonLd(loaderData?.site)],
+      },
     ),
   component: AboutPage,
 });

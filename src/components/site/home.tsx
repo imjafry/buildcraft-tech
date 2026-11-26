@@ -1,0 +1,388 @@
+import { useEffect, useRef, useState } from "react";
+import { Link } from "@tanstack/react-router";
+import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { useSite } from "./site-context";
+import { MaskedLines, Reveal } from "./motion";
+import { HeroDrawing } from "./hero-drawing";
+import { ServiceVisual } from "./service-visual";
+import { ProjectIndex } from "./project-index";
+import { ReviewsCarousel } from "./reviews";
+import { BrandCube } from "./brand";
+
+function Hero() {
+  const { home, site, services } = useSite();
+  return (
+    <section className="hero" aria-labelledby="hero-title">
+      <div className="wrap hero-grid">
+        <div className="hero-copy">
+          <p
+            className="availability hero-availability"
+            data-open={site.availabilityOpen || undefined}
+          >
+            <span aria-hidden="true" />
+            {site.availability} · {site.location.split(",")[0]} · Worldwide
+          </p>
+          <MaskedLines lines={home.heroLines} className="display hero-title" />
+          <div className="hero-support">
+            <p className="hero-intro">{home.heroIntro}</p>
+            <p className="hero-audience">{home.heroAudience}</p>
+            <div className="hero-actions">
+              <Link to="/contact" className="btn btn-primary">
+                {home.primaryCta} <ArrowUpRight className="arrow" aria-hidden="true" />
+              </Link>
+              <Link to="/work" className="btn btn-ghost">
+                {home.secondaryCta}
+              </Link>
+            </div>
+          </div>
+        </div>
+        <HeroDrawing />
+      </div>
+      <nav className="wrap hero-index" aria-label="Services">
+        {services.map((s) => (
+          <Link key={s.slug} to="/services" hash={s.slug}>
+            <span>{s.title}</span>
+            <small>{s.technologies.slice(0, 3).join(" / ")}</small>
+          </Link>
+        ))}
+      </nav>
+    </section>
+  );
+}
+
+function Stats() {
+  const { home } = useSite();
+  if (!home.stats.length) return null;
+  return (
+    <section className="wrap stats" aria-label="Studio in numbers">
+      <dl>
+        {home.stats.map((s) => (
+          <Reveal key={s.label} className="stat">
+            <dt>{s.label}</dt>
+            <dd>{s.value}</dd>
+          </Reveal>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
+/** Services as chapters with one sticky product visual that follows the active chapter. */
+export function ServiceChapters({
+  headingId = "capabilities-title",
+  showHead = true,
+}: {
+  headingId?: string;
+  showHead?: boolean;
+}) {
+  const { services, home } = useSite();
+  const [active, setActive] = useState(0);
+  const layout = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: layout, offset: ["start 60%", "end 60%"] });
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
+
+  useEffect(() => {
+    const el = layout.current;
+    if (!el) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const anchor = window.innerHeight * 0.5;
+      let best = 0;
+      let distance = Infinity;
+      el.querySelectorAll<HTMLElement>(".chapter").forEach((chapter, i) => {
+        const r = chapter.getBoundingClientRect();
+        const d = Math.abs(r.top + r.height / 2 - anchor);
+        if (d < distance) {
+          distance = d;
+          best = i;
+        }
+      });
+      setActive(best);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [services.length]);
+
+  const current = services[active] ?? services[0];
+  if (!current) return null;
+  return (
+    <section className="section capabilities" aria-labelledby={headingId}>
+      <div className="wrap">
+        {showHead && (
+          <Reveal className="section-head">
+            <h2 id={headingId} className="h-section">
+              {home.capabilitiesTitle}
+            </h2>
+            <p>{home.capabilitiesIntro}</p>
+          </Reveal>
+        )}
+        <div className="chapters-layout" ref={layout}>
+          <div className="chapters-sticky">
+            <ServiceVisual service={current} index={active} total={services.length} />
+            <div className="chapters-progress" aria-hidden="true">
+              <motion.span style={{ scaleY: progress }} />
+            </div>
+          </div>
+          <ol className="chapters">
+            {services.map((s, i) => (
+              <li
+                key={s.slug}
+                id={showHead ? undefined : s.slug}
+                className="chapter"
+                data-active={i === active || undefined}
+              >
+                <p className="chapter-kicker">{s.kicker}</p>
+                <h3 className="chapter-title">
+                  <Link to="/services" hash={s.slug}>
+                    {s.title}
+                  </Link>
+                </h3>
+                <p className="chapter-summary">{s.description || s.summary}</p>
+                <ul className="chips" aria-label={`${s.title} technologies`}>
+                  {s.technologies.map((t) => (
+                    <li key={t} className="chip">
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+                <div className="chapter-mobile-visual">
+                  <ServiceVisual service={s} index={i} total={services.length} />
+                </div>
+                <Link to="/contact" search={{ service: s.title }} className="text-link chapter-cta">
+                  Discuss a {s.title.toLowerCase()} project
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function SelectedWork() {
+  const { projects, home } = useSite();
+  if (!projects.length) return null;
+  const list = [...projects].sort((a, b) => Number(b.featured) - Number(a.featured)).slice(0, 4);
+  return (
+    <section className="section selected-work" aria-labelledby="work-title">
+      <div className="wrap">
+        <Reveal className="section-head">
+          <h2 id="work-title" className="h-section">
+            {home.workTitle}
+          </h2>
+          <p>{home.workIntro}</p>
+        </Reveal>
+        <ProjectIndex projects={list} />
+        <Link to="/work" className="btn btn-ghost section-more">
+          All work <ArrowRight aria-hidden="true" />
+        </Link>
+      </div>
+    </section>
+  );
+}
+
+function Approach() {
+  const { home } = useSite();
+  return (
+    <section className="section approach" aria-labelledby="approach-title">
+      <div className="wrap approach-grid">
+        <div className="approach-head">
+          <h2 id="approach-title" className="h-section">
+            {home.approachTitle}
+          </h2>
+        </div>
+        <ul className="approach-list">
+          {home.approachPoints.map((p, i) => (
+            <Reveal as="li" key={p.title} delay={i * 0.05}>
+              <h3>{p.title}</h3>
+              <p>{p.body}</p>
+            </Reveal>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+function ProcessTrack() {
+  const { process } = useSite();
+  const ref = useRef<HTMLOListElement>(null);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 85%", "end 55%"] });
+  const fill = useSpring(scrollYProgress, { stiffness: 100, damping: 28 });
+  return (
+    <section className="section process-track" aria-labelledby="process-title">
+      <div className="wrap">
+        <Reveal className="section-head">
+          <h2 id="process-title" className="h-section">
+            From first idea to launch.
+          </h2>
+          <p>
+            Four stages, one shared plan.{" "}
+            <Link to="/process" className="text-link">
+              See how each stage works
+            </Link>
+          </p>
+        </Reveal>
+        <ol className="track" ref={ref}>
+          <motion.span
+            className="track-fill"
+            style={{ scaleX: reduced ? 1 : fill }}
+            aria-hidden="true"
+          />
+          {process.map((stage, i) => (
+            <li key={stage.id}>
+              <span className="track-step mono">{String(i + 1).padStart(2, "0")}</span>
+              <h3>{stage.title}</h3>
+              <p>{stage.summary}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+function Stack() {
+  const { home } = useSite();
+  return (
+    <section className="section stack" aria-labelledby="stack-title">
+      <div className="wrap">
+        <Reveal className="section-head">
+          <h2 id="stack-title" className="h-section">
+            {home.stackTitle}
+          </h2>
+          <p>Chosen per project, from the interface to the database.</p>
+        </Reveal>
+        <dl className="stack-layers">
+          {home.stack.map((layer, i) => (
+            <Reveal key={layer.layer} className="stack-layer" delay={i * 0.06}>
+              <dt>{layer.layer}</dt>
+              <dd>
+                <ul>
+                  {layer.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </dd>
+            </Reveal>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
+
+function Reviews() {
+  const { reviews, home } = useSite();
+  const featured = reviews.filter((r) => r.featured);
+  const list = featured.length ? featured : reviews;
+  if (!list.length) return null;
+  return (
+    <section className="section reviews" aria-labelledby="reviews-title">
+      <div className="wrap">
+        <Reveal className="section-head">
+          <h2 id="reviews-title" className="h-section">
+            {home.reviewsTitle}
+          </h2>
+        </Reveal>
+        <ReviewsCarousel reviews={list} />
+      </div>
+    </section>
+  );
+}
+
+function Studio() {
+  const { home, about, site } = useSite();
+  return (
+    <section className="section studio" aria-labelledby="studio-title">
+      <div className="wrap studio-grid">
+        <Reveal className="studio-portrait">
+          {about.portraitUrl ? (
+            <img
+              src={about.portraitUrl}
+              alt={about.portraitAlt}
+              loading="lazy"
+              width={900}
+              height={1100}
+            />
+          ) : (
+            <div className="studio-mark" aria-hidden="true">
+              <BrandCube size={96} />
+            </div>
+          )}
+        </Reveal>
+        <div className="studio-copy">
+          <h2 id="studio-title" className="h-block">
+            {home.studioTitle}
+          </h2>
+          <p className="body-copy">{home.studioBody}</p>
+          <p className="studio-sign">
+            <strong>{site.founder}</strong>
+            <span>{site.founderRole}</span>
+          </p>
+          <Link to="/about" className="text-link">
+            More about the studio
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ChallengeTeaser() {
+  const { home, challenge } = useSite();
+  return (
+    <section className="section challenge-teaser" aria-labelledby="challenge-teaser-title">
+      <div className="wrap">
+        <Reveal className="teaser-card">
+          <div className="teaser-clock" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" className="tc-track" />
+              <circle cx="60" cy="60" r="52" className="tc-arc" pathLength={100} />
+            </svg>
+            <span>24h</span>
+          </div>
+          <div>
+            <h2 id="challenge-teaser-title" className="h-block">
+              {home.challengeTeaserTitle}
+            </h2>
+            <p className="body-copy">{home.challengeTeaserBody}</p>
+          </div>
+          <Link to="/24-hour-challenge" className="btn btn-primary">
+            {challenge.cta} <ArrowUpRight className="arrow" aria-hidden="true" />
+          </Link>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+export function HomePage() {
+  return (
+    <>
+      <Hero />
+      <Stats />
+      <ServiceChapters />
+      <SelectedWork />
+      <Approach />
+      <ProcessTrack />
+      <Reviews />
+      <Stack />
+      <Studio />
+      <ChallengeTeaser />
+    </>
+  );
+}

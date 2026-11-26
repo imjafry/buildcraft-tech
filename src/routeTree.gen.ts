@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as R24HourChallengeRouteImport } from './routes/24-hour-challenge'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -18,22 +19,39 @@ import { Route as ProcessRouteImport } from './routes/process'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminActivityRouteImport } from './routes/admin.activity'
 import { Route as AdminClientsRouteImport } from './routes/admin.clients'
+import { Route as AdminContentRouteImport } from './routes/admin.content'
+import { Route as AdminFaqsRouteImport } from './routes/admin.faqs'
 import { Route as AdminInvoicesRouteImport } from './routes/admin.invoices'
 import { Route as AdminLeadsRouteImport } from './routes/admin.leads'
+import { Route as AdminMediaRouteImport } from './routes/admin.media'
 import { Route as AdminPipelineRouteImport } from './routes/admin.pipeline'
+import { Route as AdminProcessRouteImport } from './routes/admin.process'
 import { Route as AdminProjectsRouteImport } from './routes/admin.projects'
 import { Route as AdminReviewsRouteImport } from './routes/admin.reviews'
+import { Route as AdminSeoRouteImport } from './routes/admin.seo'
+import { Route as AdminServicesRouteImport } from './routes/admin.services'
 import { Route as AdminSettingsRouteImport } from './routes/admin.settings'
 import { Route as AdminTasksRouteImport } from './routes/admin.tasks'
+import { Route as AdminLoginRouteImport } from './routes/admin_.login'
+import { Route as AdminResetPasswordRouteImport } from './routes/admin_.reset-password'
 import { Route as WorkIndexRouteImport } from './routes/work.index'
 import { Route as WorkSlugRouteImport } from './routes/work.$slug'
-import { Route as AdminProjectsProjectIdRouteImport } from './routes/admin.projects_.$projectId'
-import { Route as AdminProjectsNewRouteImport } from './routes/admin.projects_.new'
+import { Route as AdminChallengeIndexRouteImport } from './routes/admin.challenge.index'
+import { Route as AdminChallengeIdRouteImport } from './routes/admin.challenge.$id'
+import { Route as AdminPortfolioIndexRouteImport } from './routes/admin.portfolio.index'
+import { Route as AdminPortfolioIdRouteImport } from './routes/admin.portfolio.$id'
+import { Route as AdminPortfolioCategoriesRouteImport } from './routes/admin.portfolio.categories'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const R24HourChallengeRoute = R24HourChallengeRouteImport.update({
+  id: '/24-hour-challenge',
+  path: '/24-hour-challenge',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -76,9 +94,24 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminActivityRoute = AdminActivityRouteImport.update({
+  id: '/activity',
+  path: '/activity',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminClientsRoute = AdminClientsRouteImport.update({
   id: '/clients',
   path: '/clients',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminContentRoute = AdminContentRouteImport.update({
+  id: '/content',
+  path: '/content',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminFaqsRoute = AdminFaqsRouteImport.update({
+  id: '/faqs',
+  path: '/faqs',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminInvoicesRoute = AdminInvoicesRouteImport.update({
@@ -91,9 +124,19 @@ const AdminLeadsRoute = AdminLeadsRouteImport.update({
   path: '/leads',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminMediaRoute = AdminMediaRouteImport.update({
+  id: '/media',
+  path: '/media',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminPipelineRoute = AdminPipelineRouteImport.update({
   id: '/pipeline',
   path: '/pipeline',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminProcessRoute = AdminProcessRouteImport.update({
+  id: '/process',
+  path: '/process',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminProjectsRoute = AdminProjectsRouteImport.update({
@@ -106,6 +149,16 @@ const AdminReviewsRoute = AdminReviewsRouteImport.update({
   path: '/reviews',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminSeoRoute = AdminSeoRouteImport.update({
+  id: '/seo',
+  path: '/seo',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminServicesRoute = AdminServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminSettingsRoute = AdminSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
@@ -115,6 +168,16 @@ const AdminTasksRoute = AdminTasksRouteImport.update({
   id: '/tasks',
   path: '/tasks',
   getParentRoute: () => AdminRoute,
+} as any)
+const AdminLoginRoute = AdminLoginRouteImport.update({
+  id: '/admin_/login',
+  path: '/admin/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminResetPasswordRoute = AdminResetPasswordRouteImport.update({
+  id: '/admin_/reset-password',
+  path: '/admin/reset-password',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const WorkIndexRoute = WorkIndexRouteImport.update({
   id: '/work/',
@@ -126,19 +189,36 @@ const WorkSlugRoute = WorkSlugRouteImport.update({
   path: '/work/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminProjectsProjectIdRoute = AdminProjectsProjectIdRouteImport.update({
-  id: '/projects_/$projectId',
-  path: '/projects/$projectId',
+const AdminChallengeIndexRoute = AdminChallengeIndexRouteImport.update({
+  id: '/challenge/',
+  path: '/challenge/',
   getParentRoute: () => AdminRoute,
 } as any)
-const AdminProjectsNewRoute = AdminProjectsNewRouteImport.update({
-  id: '/projects_/new',
-  path: '/projects/new',
+const AdminChallengeIdRoute = AdminChallengeIdRouteImport.update({
+  id: '/challenge/$id',
+  path: '/challenge/$id',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminPortfolioIndexRoute = AdminPortfolioIndexRouteImport.update({
+  id: '/portfolio/',
+  path: '/portfolio/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPortfolioIdRoute = AdminPortfolioIdRouteImport.update({
+  id: '/portfolio/$id',
+  path: '/portfolio/$id',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPortfolioCategoriesRoute =
+  AdminPortfolioCategoriesRouteImport.update({
+    id: '/portfolio/categories',
+    path: '/portfolio/categories',
+    getParentRoute: () => AdminRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/24-hour-challenge': typeof R24HourChallengeRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRouteWithChildren
   '/contact': typeof ContactRoute
@@ -146,45 +226,71 @@ export interface FileRoutesByFullPath {
   '/process': typeof ProcessRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/admin/activity': typeof AdminActivityRoute
   '/admin/clients': typeof AdminClientsRoute
+  '/admin/content': typeof AdminContentRoute
+  '/admin/faqs': typeof AdminFaqsRoute
   '/admin/invoices': typeof AdminInvoicesRoute
   '/admin/leads': typeof AdminLeadsRoute
+  '/admin/media': typeof AdminMediaRoute
   '/admin/pipeline': typeof AdminPipelineRoute
+  '/admin/process': typeof AdminProcessRoute
   '/admin/projects': typeof AdminProjectsRoute
   '/admin/reviews': typeof AdminReviewsRoute
+  '/admin/seo': typeof AdminSeoRoute
+  '/admin/services': typeof AdminServicesRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/tasks': typeof AdminTasksRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/admin/reset-password': typeof AdminResetPasswordRoute
   '/work/$slug': typeof WorkSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/work/': typeof WorkIndexRoute
-  '/admin/projects/$projectId': typeof AdminProjectsProjectIdRoute
-  '/admin/projects/new': typeof AdminProjectsNewRoute
+  '/admin/challenge/$id': typeof AdminChallengeIdRoute
+  '/admin/portfolio/$id': typeof AdminPortfolioIdRoute
+  '/admin/portfolio/categories': typeof AdminPortfolioCategoriesRoute
+  '/admin/challenge/': typeof AdminChallengeIndexRoute
+  '/admin/portfolio/': typeof AdminPortfolioIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/24-hour-challenge': typeof R24HourChallengeRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/privacy': typeof PrivacyRoute
   '/process': typeof ProcessRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/admin/activity': typeof AdminActivityRoute
   '/admin/clients': typeof AdminClientsRoute
+  '/admin/content': typeof AdminContentRoute
+  '/admin/faqs': typeof AdminFaqsRoute
   '/admin/invoices': typeof AdminInvoicesRoute
   '/admin/leads': typeof AdminLeadsRoute
+  '/admin/media': typeof AdminMediaRoute
   '/admin/pipeline': typeof AdminPipelineRoute
+  '/admin/process': typeof AdminProcessRoute
   '/admin/projects': typeof AdminProjectsRoute
   '/admin/reviews': typeof AdminReviewsRoute
+  '/admin/seo': typeof AdminSeoRoute
+  '/admin/services': typeof AdminServicesRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/tasks': typeof AdminTasksRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/admin/reset-password': typeof AdminResetPasswordRoute
   '/work/$slug': typeof WorkSlugRoute
   '/admin': typeof AdminIndexRoute
   '/work': typeof WorkIndexRoute
-  '/admin/projects/$projectId': typeof AdminProjectsProjectIdRoute
-  '/admin/projects/new': typeof AdminProjectsNewRoute
+  '/admin/challenge/$id': typeof AdminChallengeIdRoute
+  '/admin/portfolio/$id': typeof AdminPortfolioIdRoute
+  '/admin/portfolio/categories': typeof AdminPortfolioCategoriesRoute
+  '/admin/challenge': typeof AdminChallengeIndexRoute
+  '/admin/portfolio': typeof AdminPortfolioIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/24-hour-challenge': typeof R24HourChallengeRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRouteWithChildren
   '/contact': typeof ContactRoute
@@ -192,24 +298,37 @@ export interface FileRoutesById {
   '/process': typeof ProcessRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/admin/activity': typeof AdminActivityRoute
   '/admin/clients': typeof AdminClientsRoute
+  '/admin/content': typeof AdminContentRoute
+  '/admin/faqs': typeof AdminFaqsRoute
   '/admin/invoices': typeof AdminInvoicesRoute
   '/admin/leads': typeof AdminLeadsRoute
+  '/admin/media': typeof AdminMediaRoute
   '/admin/pipeline': typeof AdminPipelineRoute
+  '/admin/process': typeof AdminProcessRoute
   '/admin/projects': typeof AdminProjectsRoute
   '/admin/reviews': typeof AdminReviewsRoute
+  '/admin/seo': typeof AdminSeoRoute
+  '/admin/services': typeof AdminServicesRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/tasks': typeof AdminTasksRoute
+  '/admin_/login': typeof AdminLoginRoute
+  '/admin_/reset-password': typeof AdminResetPasswordRoute
   '/work/$slug': typeof WorkSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/work/': typeof WorkIndexRoute
-  '/admin/projects_/$projectId': typeof AdminProjectsProjectIdRoute
-  '/admin/projects_/new': typeof AdminProjectsNewRoute
+  '/admin/challenge/$id': typeof AdminChallengeIdRoute
+  '/admin/portfolio/$id': typeof AdminPortfolioIdRoute
+  '/admin/portfolio/categories': typeof AdminPortfolioCategoriesRoute
+  '/admin/challenge/': typeof AdminChallengeIndexRoute
+  '/admin/portfolio/': typeof AdminPortfolioIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/24-hour-challenge'
     | '/about'
     | '/admin'
     | '/contact'
@@ -217,44 +336,70 @@ export interface FileRouteTypes {
     | '/process'
     | '/services'
     | '/sitemap.xml'
+    | '/admin/activity'
     | '/admin/clients'
+    | '/admin/content'
+    | '/admin/faqs'
     | '/admin/invoices'
     | '/admin/leads'
+    | '/admin/media'
     | '/admin/pipeline'
+    | '/admin/process'
     | '/admin/projects'
     | '/admin/reviews'
+    | '/admin/seo'
+    | '/admin/services'
     | '/admin/settings'
     | '/admin/tasks'
+    | '/admin/login'
+    | '/admin/reset-password'
     | '/work/$slug'
     | '/admin/'
     | '/work/'
-    | '/admin/projects/$projectId'
-    | '/admin/projects/new'
+    | '/admin/challenge/$id'
+    | '/admin/portfolio/$id'
+    | '/admin/portfolio/categories'
+    | '/admin/challenge/'
+    | '/admin/portfolio/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/24-hour-challenge'
     | '/about'
     | '/contact'
     | '/privacy'
     | '/process'
     | '/services'
     | '/sitemap.xml'
+    | '/admin/activity'
     | '/admin/clients'
+    | '/admin/content'
+    | '/admin/faqs'
     | '/admin/invoices'
     | '/admin/leads'
+    | '/admin/media'
     | '/admin/pipeline'
+    | '/admin/process'
     | '/admin/projects'
     | '/admin/reviews'
+    | '/admin/seo'
+    | '/admin/services'
     | '/admin/settings'
     | '/admin/tasks'
+    | '/admin/login'
+    | '/admin/reset-password'
     | '/work/$slug'
     | '/admin'
     | '/work'
-    | '/admin/projects/$projectId'
-    | '/admin/projects/new'
+    | '/admin/challenge/$id'
+    | '/admin/portfolio/$id'
+    | '/admin/portfolio/categories'
+    | '/admin/challenge'
+    | '/admin/portfolio'
   id:
     | '__root__'
     | '/'
+    | '/24-hour-challenge'
     | '/about'
     | '/admin'
     | '/contact'
@@ -262,23 +407,36 @@ export interface FileRouteTypes {
     | '/process'
     | '/services'
     | '/sitemap.xml'
+    | '/admin/activity'
     | '/admin/clients'
+    | '/admin/content'
+    | '/admin/faqs'
     | '/admin/invoices'
     | '/admin/leads'
+    | '/admin/media'
     | '/admin/pipeline'
+    | '/admin/process'
     | '/admin/projects'
     | '/admin/reviews'
+    | '/admin/seo'
+    | '/admin/services'
     | '/admin/settings'
     | '/admin/tasks'
+    | '/admin_/login'
+    | '/admin_/reset-password'
     | '/work/$slug'
     | '/admin/'
     | '/work/'
-    | '/admin/projects_/$projectId'
-    | '/admin/projects_/new'
+    | '/admin/challenge/$id'
+    | '/admin/portfolio/$id'
+    | '/admin/portfolio/categories'
+    | '/admin/challenge/'
+    | '/admin/portfolio/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  R24HourChallengeRoute: typeof R24HourChallengeRoute
   AboutRoute: typeof AboutRoute
   AdminRoute: typeof AdminRouteWithChildren
   ContactRoute: typeof ContactRoute
@@ -286,6 +444,8 @@ export interface RootRouteChildren {
   ProcessRoute: typeof ProcessRoute
   ServicesRoute: typeof ServicesRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  AdminLoginRoute: typeof AdminLoginRoute
+  AdminResetPasswordRoute: typeof AdminResetPasswordRoute
   WorkSlugRoute: typeof WorkSlugRoute
   WorkIndexRoute: typeof WorkIndexRoute
 }
@@ -297,6 +457,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/24-hour-challenge': {
+      id: '/24-hour-challenge'
+      path: '/24-hour-challenge'
+      fullPath: '/24-hour-challenge'
+      preLoaderRoute: typeof R24HourChallengeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -355,11 +522,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminIndexRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/activity': {
+      id: '/admin/activity'
+      path: '/activity'
+      fullPath: '/admin/activity'
+      preLoaderRoute: typeof AdminActivityRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/clients': {
       id: '/admin/clients'
       path: '/clients'
       fullPath: '/admin/clients'
       preLoaderRoute: typeof AdminClientsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/content': {
+      id: '/admin/content'
+      path: '/content'
+      fullPath: '/admin/content'
+      preLoaderRoute: typeof AdminContentRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/faqs': {
+      id: '/admin/faqs'
+      path: '/faqs'
+      fullPath: '/admin/faqs'
+      preLoaderRoute: typeof AdminFaqsRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/invoices': {
@@ -376,11 +564,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminLeadsRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/media': {
+      id: '/admin/media'
+      path: '/media'
+      fullPath: '/admin/media'
+      preLoaderRoute: typeof AdminMediaRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/pipeline': {
       id: '/admin/pipeline'
       path: '/pipeline'
       fullPath: '/admin/pipeline'
       preLoaderRoute: typeof AdminPipelineRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/process': {
+      id: '/admin/process'
+      path: '/process'
+      fullPath: '/admin/process'
+      preLoaderRoute: typeof AdminProcessRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/projects': {
@@ -397,6 +599,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminReviewsRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/seo': {
+      id: '/admin/seo'
+      path: '/seo'
+      fullPath: '/admin/seo'
+      preLoaderRoute: typeof AdminSeoRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/services': {
+      id: '/admin/services'
+      path: '/services'
+      fullPath: '/admin/services'
+      preLoaderRoute: typeof AdminServicesRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/settings': {
       id: '/admin/settings'
       path: '/settings'
@@ -410,6 +626,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/tasks'
       preLoaderRoute: typeof AdminTasksRouteImport
       parentRoute: typeof AdminRoute
+    }
+    '/admin_/login': {
+      id: '/admin_/login'
+      path: '/admin/login'
+      fullPath: '/admin/login'
+      preLoaderRoute: typeof AdminLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin_/reset-password': {
+      id: '/admin_/reset-password'
+      path: '/admin/reset-password'
+      fullPath: '/admin/reset-password'
+      preLoaderRoute: typeof AdminResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/work/': {
       id: '/work/'
@@ -425,55 +655,97 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/projects_/$projectId': {
-      id: '/admin/projects_/$projectId'
-      path: '/projects/$projectId'
-      fullPath: '/admin/projects/$projectId'
-      preLoaderRoute: typeof AdminProjectsProjectIdRouteImport
+    '/admin/challenge/': {
+      id: '/admin/challenge/'
+      path: '/challenge'
+      fullPath: '/admin/challenge/'
+      preLoaderRoute: typeof AdminChallengeIndexRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/admin/projects_/new': {
-      id: '/admin/projects_/new'
-      path: '/projects/new'
-      fullPath: '/admin/projects/new'
-      preLoaderRoute: typeof AdminProjectsNewRouteImport
+    '/admin/challenge/$id': {
+      id: '/admin/challenge/$id'
+      path: '/challenge/$id'
+      fullPath: '/admin/challenge/$id'
+      preLoaderRoute: typeof AdminChallengeIdRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/portfolio/': {
+      id: '/admin/portfolio/'
+      path: '/portfolio'
+      fullPath: '/admin/portfolio/'
+      preLoaderRoute: typeof AdminPortfolioIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/portfolio/$id': {
+      id: '/admin/portfolio/$id'
+      path: '/portfolio/$id'
+      fullPath: '/admin/portfolio/$id'
+      preLoaderRoute: typeof AdminPortfolioIdRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/portfolio/categories': {
+      id: '/admin/portfolio/categories'
+      path: '/portfolio/categories'
+      fullPath: '/admin/portfolio/categories'
+      preLoaderRoute: typeof AdminPortfolioCategoriesRouteImport
       parentRoute: typeof AdminRoute
     }
   }
 }
 
 interface AdminRouteChildren {
+  AdminActivityRoute: typeof AdminActivityRoute
   AdminClientsRoute: typeof AdminClientsRoute
+  AdminContentRoute: typeof AdminContentRoute
+  AdminFaqsRoute: typeof AdminFaqsRoute
   AdminInvoicesRoute: typeof AdminInvoicesRoute
   AdminLeadsRoute: typeof AdminLeadsRoute
+  AdminMediaRoute: typeof AdminMediaRoute
   AdminPipelineRoute: typeof AdminPipelineRoute
+  AdminProcessRoute: typeof AdminProcessRoute
   AdminProjectsRoute: typeof AdminProjectsRoute
   AdminReviewsRoute: typeof AdminReviewsRoute
+  AdminSeoRoute: typeof AdminSeoRoute
+  AdminServicesRoute: typeof AdminServicesRoute
   AdminSettingsRoute: typeof AdminSettingsRoute
   AdminTasksRoute: typeof AdminTasksRoute
   AdminIndexRoute: typeof AdminIndexRoute
-  AdminProjectsProjectIdRoute: typeof AdminProjectsProjectIdRoute
-  AdminProjectsNewRoute: typeof AdminProjectsNewRoute
+  AdminChallengeIdRoute: typeof AdminChallengeIdRoute
+  AdminPortfolioIdRoute: typeof AdminPortfolioIdRoute
+  AdminPortfolioCategoriesRoute: typeof AdminPortfolioCategoriesRoute
+  AdminChallengeIndexRoute: typeof AdminChallengeIndexRoute
+  AdminPortfolioIndexRoute: typeof AdminPortfolioIndexRoute
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
+  AdminActivityRoute: AdminActivityRoute,
   AdminClientsRoute: AdminClientsRoute,
+  AdminContentRoute: AdminContentRoute,
+  AdminFaqsRoute: AdminFaqsRoute,
   AdminInvoicesRoute: AdminInvoicesRoute,
   AdminLeadsRoute: AdminLeadsRoute,
+  AdminMediaRoute: AdminMediaRoute,
   AdminPipelineRoute: AdminPipelineRoute,
+  AdminProcessRoute: AdminProcessRoute,
   AdminProjectsRoute: AdminProjectsRoute,
   AdminReviewsRoute: AdminReviewsRoute,
+  AdminSeoRoute: AdminSeoRoute,
+  AdminServicesRoute: AdminServicesRoute,
   AdminSettingsRoute: AdminSettingsRoute,
   AdminTasksRoute: AdminTasksRoute,
   AdminIndexRoute: AdminIndexRoute,
-  AdminProjectsProjectIdRoute: AdminProjectsProjectIdRoute,
-  AdminProjectsNewRoute: AdminProjectsNewRoute,
+  AdminChallengeIdRoute: AdminChallengeIdRoute,
+  AdminPortfolioIdRoute: AdminPortfolioIdRoute,
+  AdminPortfolioCategoriesRoute: AdminPortfolioCategoriesRoute,
+  AdminChallengeIndexRoute: AdminChallengeIndexRoute,
+  AdminPortfolioIndexRoute: AdminPortfolioIndexRoute,
 }
 
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  R24HourChallengeRoute: R24HourChallengeRoute,
   AboutRoute: AboutRoute,
   AdminRoute: AdminRouteWithChildren,
   ContactRoute: ContactRoute,
@@ -481,6 +753,8 @@ const rootRouteChildren: RootRouteChildren = {
   ProcessRoute: ProcessRoute,
   ServicesRoute: ServicesRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  AdminLoginRoute: AdminLoginRoute,
+  AdminResetPasswordRoute: AdminResetPasswordRoute,
   WorkSlugRoute: WorkSlugRoute,
   WorkIndexRoute: WorkIndexRoute,
 }
