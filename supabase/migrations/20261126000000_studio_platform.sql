@@ -121,7 +121,8 @@ create table if not exists public.seo_metadata (
 );
 
 create table if not exists public.redirects (
-  from_path text primary key check (from_path ~ '^/'),
+  id uuid primary key default gen_random_uuid(),
+  from_path text not null unique check (from_path ~ '^/'),
   to_path text not null check (to_path ~ '^/'),
   status_code int not null default 301 check (status_code in (301, 302, 308)),
   created_at timestamptz not null default now(),
@@ -505,7 +506,7 @@ create or replace function public.submit_challenge(
   _current_problems text, _desired_improvements text, _reference_sites text, _additional_info text,
   _consent boolean, _ip_hash text default '', _user_agent text default ''
 ) returns jsonb language plpgsql security definer set search_path = public as $$
-declare rec public.challenge_submissions;
+declare rec public.challenge_submissions; new_lead uuid;
 begin
   if _email !~* '^[^@\s]+@[^@\s]+\.[^@\s]+$' then
     raise exception 'Enter a valid email address.' using errcode = '22023';
@@ -514,11 +515,16 @@ begin
     raise exception 'Consent is required to submit the challenge.' using errcode = '22023';
   end if;
   perform public.form_rate_check('challenge', _ip_hash, _email);
+  insert into public.leads (name, email, company, source, service, notes, tags, activities)
+  values (trim(_full_name), trim(_email), trim(_company), '24-hour challenge', 'Website redesign',
+          trim(_website_url) || E'\n' || trim(_current_problems), array['24-hour challenge'],
+          array['24-hour challenge request received'])
+  returning id into new_lead;
   insert into public.challenge_submissions (full_name, email, company, website_url, industry, current_problems,
-    desired_improvements, reference_sites, additional_info, consent, ip_hash, user_agent)
+    desired_improvements, reference_sites, additional_info, consent, ip_hash, user_agent, lead_id)
   values (trim(_full_name), trim(_email), trim(_company), trim(_website_url), trim(_industry), trim(_current_problems),
     trim(_desired_improvements), trim(coalesce(_reference_sites, '')), trim(coalesce(_additional_info, '')), true,
-    left(coalesce(_ip_hash, ''), 128), left(coalesce(_user_agent, ''), 300))
+    left(coalesce(_ip_hash, ''), 128), left(coalesce(_user_agent, ''), 300), new_lead)
   returning * into rec;
   insert into public.challenge_activity (submission_id, kind, message)
   values (rec.id, 'submitted', 'Submitted from the 24-hour challenge page');

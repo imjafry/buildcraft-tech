@@ -1,12 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ClientsPage } from "@/components/studio/crm-workspace";
-import { pageHead } from "@/lib/page-head";
+import { z } from "zod";
+import { ResourcePage } from "@/components/admin/resource";
+import { clientsConfig } from "@/components/admin/resources";
+
 export const Route = createFileRoute("/admin/clients")({
-  head: () =>
-    pageHead(
-      "Clients preview",
-      "Manage studio clients and related records in the frontend preview.",
-      true,
-    ),
-  component: ClientsPage,
+  validateSearch: z.object({ edit: z.string().uuid().optional().catch(undefined) }),
+  component: function Page() {
+    const { edit } = Route.useSearch();
+    return <ResourcePage key="/admin/clients" config={clientsConfig} initialEditId={edit} />;
+  },
 });

@@ -18,7 +18,7 @@ type ViewportId = (typeof viewports)[number]["id"];
 export function hasPreview(project: ProjectDetail) {
   const p = project.preview;
   if (p.mode === "embed") return Boolean(liveUrlOrNull(p.url)) || Boolean(p.imageUrl || p.videoUrl);
-  if (p.mode === "media") return Boolean(p.imageUrl || p.videoUrl || project.media.length);
+  if (p.mode === "media") return Boolean(p.imageUrl || p.videoUrl || project.media.length || project.coverUrl);
   return false;
 }
 

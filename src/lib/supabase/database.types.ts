@@ -125,9 +125,9 @@ export type Database = {
         Relationships: [];
       };
       redirects: {
-        Row: { from_path: string; to_path: string; status_code: number; created_at: string };
-        Insert: { from_path: string; to_path: string; status_code?: number; created_at?: string };
-        Update: { from_path?: string; to_path?: string; status_code?: number; created_at?: string };
+        Row: { id: string; from_path: string; to_path: string; status_code: number; created_at: string };
+        Insert: { id?: string; from_path: string; to_path: string; status_code?: number; created_at?: string };
+        Update: { id?: string; from_path?: string; to_path?: string; status_code?: number; created_at?: string };
         Relationships: [];
       };
       reviews: {

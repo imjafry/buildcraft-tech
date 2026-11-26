@@ -75,7 +75,7 @@ export function SiteHeader() {
                 const active = isActive(pathname, item.href);
                 return (
                   <li key={item.href}>
-                    <Link to={item.href} className="site-nav-link" aria-current={active ? "page" : undefined}>
+                    <Link to={item.href} className="site-nav-link" activeOptions={{ exact: item.href === "/" }}>
                       {item.label}
                       {active && (
                         <motion.span
@@ -133,7 +133,7 @@ export function SiteHeader() {
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.18 + i * 0.05, duration: 0.6, ease: easeOut }}
                               >
-                                <Link to={item.href} aria-current={isActive(pathname, item.href) ? "page" : undefined}>
+                                <Link to={item.href} activeOptions={{ exact: item.href === "/" }}>
                                   {item.label}
                                   <ArrowUpRight aria-hidden="true" />
                                 </Link>

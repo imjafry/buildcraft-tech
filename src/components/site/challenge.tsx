@@ -109,21 +109,21 @@ function ChallengeForm() {
   const change = <K extends keyof ChallengeInput>(key: K, value: ChallengeInput[K]) => setForm((f) => ({ ...f, [key]: value }));
   const aria = (key: keyof ChallengeInput) => ({ "aria-invalid": errors[key] ? true : undefined, "aria-describedby": errors[key] ? `${key}-error` : undefined });
 
-  const addFiles = useCallback((list: FileList | File[]) => {
-    const incoming = Array.from(list);
-    const problems: string[] = [];
-    setFiles((current) => {
-      const next = [...current];
-      for (const file of incoming) {
+  const addFiles = useCallback(
+    (list: FileList | File[]) => {
+      const problems: string[] = [];
+      const next = [...files];
+      for (const file of Array.from(list)) {
         const issue = validateAttachment(file);
         if (issue) problems.push(issue);
         else if (next.length >= attachmentRules.maxFiles) problems.push(`You can attach up to ${attachmentRules.maxFiles} files.`);
         else if (!next.some((f) => f.name === file.name && f.size === file.size)) next.push(file);
       }
-      return next;
-    });
-    setFileError([...new Set(problems)].join(" "));
-  }, []);
+      setFiles(next);
+      setFileError([...new Set(problems)].join(" "));
+    },
+    [files],
+  );
 
   const onDrop = (e: DragEvent<HTMLLabelElement>) => {
     e.preventDefault();

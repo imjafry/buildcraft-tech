@@ -230,7 +230,8 @@ async function fetchSiteData(supabase: TypedClient): Promise<SiteData> {
   };
 }
 
-const TTL = 60_000;
+// Browser: one minute (admin saves clear it). Server: just long enough to share one fetch per request.
+const TTL = typeof window === "undefined" ? 2_000 : 60_000;
 let cache: { at: number; promise: Promise<SiteData> } | null = null;
 
 /** Loads all public content in one round of parallel queries, cached for a minute. Never throws. */

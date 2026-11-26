@@ -137,7 +137,7 @@ function RootComponent() {
             <ConsentBanner />
           </>
         )}
-        <Toaster position="bottom-right" />
+        <Toaster position={admin ? "top-right" : "bottom-right"} />
       </SiteProvider>
     </QueryClientProvider>
   );

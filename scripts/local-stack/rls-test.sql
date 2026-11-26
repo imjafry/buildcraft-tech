@@ -72,7 +72,7 @@ set role authenticated;
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000a1","role":"authenticated"}', false);
 select pg_temp.ok(public.is_admin(), 'admin recognised');
 select pg_temp.ok((select count(*) from public.portfolio_projects) = 4, 'admin sees draft projects');
-select pg_temp.ok((select count(*) from public.leads) = 1, 'inquiry created a lead');
+select pg_temp.ok((select count(*) from public.leads where source = 'Website') = 1 and (select count(*) from public.leads where source = '24-hour challenge') = 3, 'inquiry and challenges created leads');
 select pg_temp.ok((select count(*) from public.notifications) >= 4, 'notifications recorded');
 select id as cid from public.challenge_submissions order by created_at limit 1 \gset
 select pg_temp.expect_error(format($q$update public.challenge_submissions set status = 'delivered' where id = %L$q$, :'cid'), 'direct status change');

@@ -1,12 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { SettingsPage } from "@/components/studio/crm-records";
-import { pageHead } from "@/lib/page-head";
+import { SettingsPage } from "@/components/admin/settings";
+
 export const Route = createFileRoute("/admin/settings")({
-  head: () =>
-    pageHead(
-      "Studio settings preview",
-      "Profile, notifications, email templates and integrations.",
-      true,
-    ),
   component: SettingsPage,
 });
