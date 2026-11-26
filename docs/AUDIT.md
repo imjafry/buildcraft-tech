@@ -4,9 +4,9 @@ Source inspected: the `main` branch at `dc9b48d`, plus the live site at buildcra
 
 ## Stack
 
-- TanStack Start 1.168 (file routes, SSR, server functions) on Vite 8, React 19, Tailwind 4, framer-motion, Radix/shadcn primitives, zod. Built by Lovable; deploys as a Cloudflare worker through nitro.
-- **Not Next.js.** The brief assumes Next.js; the redesign keeps TanStack Start because it is what Lovable deploys and every route/SSR/server-function need is covered by it.
-- Lovable Cloud Supabase is linked (`.env` holds only the publishable URL/key; the generated `src/integrations/supabase/types.ts` shows **no tables** — the two existing migrations were never applied).
+- TanStack Start 1.168 (file routes, SSR, server functions) on Vite 8, React 19, Tailwind 4, framer-motion, Radix/shadcn primitives, zod. Deploys as a Cloudflare worker through nitro.
+- **Not Next.js.** The redesign keeps TanStack Start because every route/SSR/server-function need is covered by it.
+- At audit time, Supabase was linked but migrations had not been applied (`src/integrations/supabase/types.ts` showed no tables).
 
 ## What works
 
@@ -38,9 +38,9 @@ Source inspected: the `main` branch at `dc9b48d`, plus the live site at buildcra
 
 ## Risks
 
-- Lovable syncs `main`; work happens on the `redesign/premium-studio` branch.
+- Work happens on the `redesign/premium-studio` branch.
 - Existing URLs (`/work/project-1…4`, `/contact`, `/privacy`) must keep resolving.
-- `.env` is Lovable-managed and is not touched; `.env.local` is never created.
+- Keep `.env` local and out of git.
 
 ## Plan
 
