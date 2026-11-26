@@ -1,13 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ContactPage } from "@/components/studio/contact-page";
+import { z } from "zod";
+import { ContactPage } from "@/components/site/contact";
 import { pageHead } from "@/lib/page-head";
+import { loadSiteData } from "@/lib/content/load";
+
 export const Route = createFileRoute("/contact")({
-  head: () =>
+  validateSearch: z.object({ service: z.string().max(80).optional().catch(undefined) }),
+  loader: () => loadSiteData(),
+  head: ({ loaderData }) =>
     pageHead(
-      "Hire a full-stack developer",
-      "Start your web app, SaaS, dashboard or e-commerce project with buildcraft.tech. Share goals, budget and timeline and get a reply within one business day.",
+      "Start a project",
+      "Tell BuildCraft about your web application, SaaS, dashboard, e-commerce or API project — goals, budget and timeline — and hear back from the engineer who would build it.",
       false,
-      { path: "/contact", breadcrumb: "Contact" },
+      { path: "/contact", breadcrumb: "Contact", seo: loaderData?.seo["/contact"] },
     ),
-  component: ContactPage,
+  component: function ContactRoute() {
+    const { service } = Route.useSearch();
+    return <ContactPage service={service} />;
+  },
 });

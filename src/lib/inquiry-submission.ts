@@ -48,6 +48,23 @@ export const web3FormsSubmitter: InquirySubmitter = {
   },
 };
 
+/** Sends any flat set of fields through Web3Forms (fallback delivery when the database is not configured). */
+export async function sendWeb3Forms(subject: string, replyTo: string, fields: Record<string, string>): Promise<SubmissionResult> {
+  const accessKey = (import.meta.env["VITE_WEB3FORMS_ACCESS_KEY"] as string | undefined) ?? WEB3FORMS_PUBLIC_ACCESS_KEY;
+  try {
+    const response = await fetch(WEB3FORMS_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ access_key: accessKey, subject, from_name: "BuildCraft website", replyto: replyTo, ...fields }),
+    });
+    const result = (await response.json().catch(() => null)) as { success?: boolean } | null;
+    if (response.ok && result?.success) return { ok: true };
+    return { ok: false, error: "We couldn't send your request. Please try again in a moment." };
+  } catch {
+    return { ok: false, error: "Network error — check your connection and try again." };
+  }
+}
+
 /** Fingerprint used to block re-sending an identical inquiry in the same session. */
 export function inquiryFingerprint(inquiry: Inquiry) {
   return [inquiry.email, inquiry.projectType, inquiry.budget, inquiry.message]

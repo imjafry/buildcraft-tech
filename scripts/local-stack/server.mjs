@@ -453,6 +453,9 @@ http.createServer(async (req, res) => {
   const claims = claimsFor(req);
   try {
     if (url.pathname.startsWith("/auth/v1")) return await auth(req, res, url, claims);
+    if (url.pathname.startsWith("/storage/v1/object/public/") || url.pathname.startsWith("/storage/v1/object/sign/") && req.method === "GET") {
+      return await storage(req, res, url, claims ?? { role: "anon" });
+    }
     if (!claims) return send(res, 401, { message: "Invalid API key" });
     if (url.pathname.startsWith("/rest/v1")) return await rest(req, res, url, claims);
     if (url.pathname.startsWith("/storage/v1")) return await storage(req, res, url, claims);

@@ -89,12 +89,8 @@ export const sendChallengeEmail = createServerFn({ method: "POST" })
     const { data: sub, error } = await supabase.from("challenge_submissions").select("id,email,full_name,reference").eq("id", data.id).single();
     if (error || !sub) return { ok: false, error: "Challenge not found." };
     const { sendEmail, emailConfig } = await import("./server/email.server");
-    const status = await sendEmail({
-      to: sub.email,
-      subject: data.subject,
-      text: data.message,
-      replyTo: emailConfig().adminTo || undefined,
-    });
+    const adminTo = emailConfig().adminTo;
+    const status = await sendEmail({ to: sub.email, subject: data.subject, text: data.message, ...(adminTo ? { replyTo: adminTo } : {}) });
     await supabase.from("challenge_activity").insert({
       submission_id: sub.id,
       actor_id: userId,

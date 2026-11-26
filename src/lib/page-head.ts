@@ -2,14 +2,14 @@ import { absoluteUrl, breadcrumbJsonLd, DEFAULT_OG_IMAGE } from "./seo";
 import type { SeoEntry } from "./content/types";
 
 interface PageHeadOptions {
-  path?: string;
-  type?: "website" | "article";
-  jsonLd?: object[];
-  breadcrumb?: string;
+  path?: string | undefined;
+  type?: "website" | "article" | undefined;
+  jsonLd?: object[] | undefined;
+  breadcrumb?: string | undefined;
   /** Overrides managed in the admin SEO module. */
   seo?: SeoEntry | undefined;
-  image?: string;
-  imageAlt?: string;
+  image?: string | undefined;
+  imageAlt?: string | undefined;
 }
 
 const clip = (value: string, max: number) => (value.length > max ? `${value.slice(0, max - 1).trimEnd()}…` : value);
