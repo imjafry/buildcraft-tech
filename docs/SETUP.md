@@ -55,6 +55,12 @@ Further admins can be granted from **Admin → Settings → Administrators** onc
 
 In Authentication → URL configuration, add `https://buildcraft.tech/admin/reset-password` as a redirect URL so password-reset emails work. Disable “Allow new users to sign up” (recommended).
 
+### Portfolio seed (optional)
+
+`supabase/seed/portfolio.sql` adds 30 published case studies taken from the live sites, in eight categories, plus three gallery images each. Run it after the migration, in the Supabase SQL editor or with `psql "$DATABASE_URL" -f supabase/seed/portfolio.sql`. It can be run more than once: rows are matched by slug and updated, and it removes the four empty `project-1`…`project-4` placeholder drafts.
+
+Images live in `public/work/<slug>/` and are referenced as `/work/<slug>/…`, so they appear once this branch is deployed. To change the content, edit `scripts/portfolio-seed/projects.py` and rebuild with `python3 scripts/portfolio-seed/build.py <crawl-dir>` (needs the crawl screenshots), or edit the projects in the admin afterwards.
+
 ## 3. Security model
 
 - Every table has row-level security. Visitors can read only published content (services, process, FAQs, published projects and their media, approved + published testimonials, site content, SEO entries, redirects).

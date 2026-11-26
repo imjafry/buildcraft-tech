@@ -83,9 +83,12 @@ export function validate(fields: FieldDef[], values: Values): Record<string, str
     if (
       (f.type === "url" || f.type === "image" || f.type === "video") &&
       typeof v === "string" &&
-      !/^https?:\/\/\S+$/i.test(v)
+      !(/^https?:\/\/\S+$/i.test(v) || (f.type !== "url" && /^\/[^/\s]\S*$/.test(v)))
     )
-      errors[f.key] = "Enter a full address starting with https://";
+      errors[f.key] =
+        f.type === "url"
+          ? "Enter a full address starting with https://"
+          : "Enter a full address starting with https://, or a site path such as /work/name/cover.webp";
     if (f.type === "slug" && typeof v === "string" && !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(v))
       errors[f.key] = "Use lowercase letters, numbers and single hyphens.";
     if (
