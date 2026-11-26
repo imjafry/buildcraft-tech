@@ -4,10 +4,22 @@ import type { ProjectSummary } from "@/lib/content/types";
 import { Reveal } from "./motion";
 
 /** Static cover frame. Shows a drawn frame (not a stock image) when no cover is uploaded. */
-export function ProjectCover({ project, priority = false, sizes }: { project: ProjectSummary; priority?: boolean; sizes?: string }) {
+export function ProjectCover({
+  project,
+  priority = false,
+  sizes,
+}: {
+  project: ProjectSummary;
+  priority?: boolean;
+  sizes?: string;
+}) {
   if (!project.coverUrl) {
     return (
-      <div className="cover-frame cover-empty" role="img" aria-label={`${project.title} — cover image not added yet`}>
+      <div
+        className="cover-frame cover-empty"
+        role="img"
+        aria-label={`${project.title} — cover image not added yet`}
+      >
         <span className="mono">{project.category || "Case study"}</span>
       </div>
     );
@@ -32,15 +44,29 @@ export function ProjectCover({ project, priority = false, sizes }: { project: Pr
  * Editorial project list. Each entry carries its own always-visible cover; nothing
  * appears or follows the cursor on hover.
  */
-export function ProjectIndex({ projects, headingLevel = "h3" }: { projects: ProjectSummary[]; headingLevel?: "h2" | "h3" }) {
+export function ProjectIndex({
+  projects,
+  headingLevel = "h3",
+}: {
+  projects: ProjectSummary[];
+  headingLevel?: "h2" | "h3";
+}) {
   const Heading = headingLevel;
   return (
     <ol className="project-index">
       {projects.map((project, i) => (
-        <Reveal as="li" key={project.id} className={`project-entry ${i === 0 && project.featured ? "is-lead" : ""}`}>
+        <Reveal
+          as="li"
+          key={project.id}
+          className={`project-entry ${i === 0 && project.featured ? "is-lead" : ""}`}
+        >
           <Link to="/work/$slug" params={{ slug: project.slug }} className="project-entry-link">
             <div className="project-entry-media">
-              <ProjectCover project={project} priority={i === 0} sizes="(max-width: 860px) 100vw, 55vw" />
+              <ProjectCover
+                project={project}
+                priority={i === 0}
+                sizes="(max-width: 860px) 100vw, 55vw"
+              />
             </div>
             <div className="project-entry-copy">
               <p className="project-entry-meta">

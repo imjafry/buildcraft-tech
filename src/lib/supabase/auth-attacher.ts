@@ -1,12 +1,20 @@
 import { createMiddleware } from "@tanstack/react-start";
-import { getSupabase } from "./client";
+
+export const ADMIN_AUTH_STORAGE_KEY = "buildcraft-admin-auth";
 
 /**
- * Sends the signed-in admin's access token with every server-function call so admin
- * functions can verify it. Safe when Supabase is not configured (sends nothing).
+ * Sends the signed-in admin's access token with server-function calls so admin functions can
+ * verify it. Public visitors have no stored session, so Supabase is never loaded for them.
  */
 export const attachAdminAuth = createMiddleware({ type: "function" }).client(async ({ next }) => {
-  const supabase = getSupabase();
-  const token = supabase ? (await supabase.auth.getSession()).data.session?.access_token : undefined;
+  let hasSession = false;
+  try {
+    hasSession = typeof window !== "undefined" && Boolean(window.localStorage.getItem(ADMIN_AUTH_STORAGE_KEY));
+  } catch {
+    hasSession = false;
+  }
+  if (!hasSession) return next();
+  const { getSupabase } = await import("./client");
+  const token = (await getSupabase()?.auth.getSession())?.data.session?.access_token;
   return next({ headers: token ? { Authorization: `Bearer ${token}` } : {} });
 });

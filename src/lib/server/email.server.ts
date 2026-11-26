@@ -26,7 +26,10 @@ export function emailConfig() {
 }
 
 const escapeHtml = (value: string) =>
-  value.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] ?? c);
+  value.replace(
+    /[&<>"']/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] ?? c,
+  );
 
 export function textToHtml(text: string) {
   return `<div style="font-family:system-ui,sans-serif;font-size:15px;line-height:1.6;color:#141416">${text
@@ -53,7 +56,11 @@ export async function sendEmail(message: EmailMessage): Promise<EmailStatus> {
       }),
     });
     if (!response.ok) {
-      console.error("[email] provider rejected message", response.status, await response.text().catch(() => ""));
+      console.error(
+        "[email] provider rejected message",
+        response.status,
+        await response.text().catch(() => ""),
+      );
       return "failed";
     }
     return "sent";

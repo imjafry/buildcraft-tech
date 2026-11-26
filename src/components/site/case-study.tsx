@@ -21,10 +21,13 @@ import { LivePreview, hasPreview } from "./live-preview";
 
 function RichOrPlain({ value }: { value: string }) {
   if (!value) return null;
-  if (isRichText(value)) return <div className="rich" dangerouslySetInnerHTML={{ __html: sanitizeRichText(value) }} />;
+  if (isRichText(value))
+    return <div className="rich" dangerouslySetInnerHTML={{ __html: sanitizeRichText(value) }} />;
   return (
     <div className="rich">
-      {value.split(/\n{2,}/).map((p, i) => <p key={i}>{p}</p>)}
+      {value.split(/\n{2,}/).map((p, i) => (
+        <p key={i}>{p}</p>
+      ))}
     </div>
   );
 }
@@ -43,7 +46,9 @@ function useActiveSection(ids: string[]) {
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
         if (visible[0]) setActive(visible[0].target.id);
       },
       { rootMargin: "-30% 0px -60% 0px" },
@@ -57,7 +62,13 @@ function useActiveSection(ids: string[]) {
   return active;
 }
 
-export function CaseStudy({ project, isDraft = false }: { project: ProjectDetail; isDraft?: boolean }) {
+export function CaseStudy({
+  project,
+  isDraft = false,
+}: {
+  project: ProjectDetail;
+  isDraft?: boolean;
+}) {
   const { projects } = useSite();
   const reduced = useReducedMotion();
   const [previewOpen, setPreviewOpen] = useState(false);
@@ -65,13 +76,23 @@ export function CaseStudy({ project, isDraft = false }: { project: ProjectDetail
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
 
-  const overviewHas = Boolean(project.overview || project.keyFeatures.length || project.problemsSolved.length || project.media.length || project.results.length);
+  const overviewHas = Boolean(
+    project.overview ||
+    project.keyFeatures.length ||
+    project.problemsSolved.length ||
+    project.media.length ||
+    project.results.length,
+  );
   const sections = useMemo(
     () =>
       [
         { id: "overview", label: "Overview", show: overviewHas },
         { id: "technologies", label: "Technologies", show: project.techGroups.length > 0 },
-        { id: "role", label: "Role & contributions", show: Boolean(project.roleDetail || project.team) },
+        {
+          id: "role",
+          label: "Role & contributions",
+          show: Boolean(project.roleDetail || project.team),
+        },
         { id: "testimonials", label: "Testimonials", show: project.testimonials.length > 0 },
         { id: "technical", label: "Technical details", show: project.technicalDetails.length > 0 },
         { id: "future", label: "Future plans", show: Boolean(project.futurePlans) },
@@ -95,21 +116,35 @@ export function CaseStudy({ project, isDraft = false }: { project: ProjectDetail
   return (
     <article className="case" aria-labelledby="case-title">
       <motion.div className="case-progress" style={{ scaleX: progress }} aria-hidden="true" />
-      {isDraft && <p className="draft-banner" role="status">Draft preview — only signed-in admins can see this page.</p>}
+      {isDraft && (
+        <p className="draft-banner" role="status">
+          Draft preview — only signed-in admins can see this page.
+        </p>
+      )}
       <div className="wrap">
         <nav aria-label="Breadcrumb">
           <ol className="breadcrumbs">
-            <li><Link to="/">Home</Link></li>
-            <li><Link to="/work">Work</Link></li>
-            <li><span aria-current="page">{project.title}</span></li>
+            <li>
+              <Link to="/">Home</Link>
+            </li>
+            <li>
+              <Link to="/work">Work</Link>
+            </li>
+            <li>
+              <span aria-current="page">{project.title}</span>
+            </li>
           </ol>
         </nav>
-        <Link to="/work" className="case-back"><ArrowLeft aria-hidden="true" /> All work</Link>
+        <Link to="/work" className="case-back">
+          <ArrowLeft aria-hidden="true" /> All work
+        </Link>
 
         <header className="case-hero">
           <motion.div
             className="case-hero-media"
-            initial={reduced ? false : { clipPath: "inset(12% 12% 12% 12% round 8px)", opacity: 0.4 }}
+            initial={
+              reduced ? false : { clipPath: "inset(12% 12% 12% 12% round 8px)", opacity: 0.4 }
+            }
             animate={{ clipPath: "inset(0% 0% 0% 0% round 8px)", opacity: 1 }}
             transition={{ duration: 1.2, ease: easeOut }}
           >
@@ -117,27 +152,53 @@ export function CaseStudy({ project, isDraft = false }: { project: ProjectDetail
           </motion.div>
           <div className="case-hero-copy">
             {project.category && <p className="kicker">{project.category}</p>}
-            <h1 id="case-title" className="case-title">{project.title}</h1>
+            <h1 id="case-title" className="case-title">
+              {project.title}
+            </h1>
             {project.clientName && <p className="case-client">{project.clientName}</p>}
             {project.summary && <p className="case-summary">{project.summary}</p>}
             {(previewable || live) && (
               <div className="case-actions">
                 {previewable && (
-                  <button type="button" className="btn btn-primary" onClick={() => setPreviewOpen(true)}>
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    onClick={() => setPreviewOpen(true)}
+                  >
                     <Eye aria-hidden="true" /> Live preview
                   </button>
                 )}
                 {live && (
-                  <a href={live} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+                  <a
+                    href={live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-ghost"
+                  >
                     Visit {liveUrlLabel(live)} <ArrowUpRight className="arrow" aria-hidden="true" />
                   </a>
                 )}
               </div>
             )}
             <dl className="case-meta">
-              {project.year && <div><dt>Year</dt><dd>{project.year}</dd></div>}
-              {project.role && <div><dt>Role</dt><dd>{project.role}</dd></div>}
-              {stack.length > 0 && <div><dt>Stack</dt><dd>{stack.join(" · ")}</dd></div>}
+              {project.year && (
+                <div>
+                  <dt>Year</dt>
+                  <dd>{project.year}</dd>
+                </div>
+              )}
+              {project.role && (
+                <div>
+                  <dt>Role</dt>
+                  <dd>{project.role}</dd>
+                </div>
+              )}
+              {stack.length > 0 && (
+                <div>
+                  <dt>Stack</dt>
+                  <dd>{stack.join(" · ")}</dd>
+                </div>
+              )}
             </dl>
           </div>
         </header>
@@ -151,7 +212,17 @@ export function CaseStudy({ project, isDraft = false }: { project: ProjectDetail
                     <a href={`#${s.id}`} aria-current={active === s.id ? "true" : undefined}>
                       <span className="mono">{String(i + 1).padStart(2, "0")}</span>
                       {s.label}
-                      {active === s.id && <motion.i layoutId="case-nav-marker" className="case-nav-marker" transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 400, damping: 34 }} />}
+                      {active === s.id && (
+                        <motion.i
+                          layoutId="case-nav-marker"
+                          className="case-nav-marker"
+                          transition={
+                            reduced
+                              ? { duration: 0 }
+                              : { type: "spring", stiffness: 400, damping: 34 }
+                          }
+                        />
+                      )}
                     </a>
                   </li>
                 ))}
@@ -162,12 +233,19 @@ export function CaseStudy({ project, isDraft = false }: { project: ProjectDetail
             {overviewHas && (
               <section id="overview" className="cs-section">
                 <h2>Overview</h2>
-                {project.overview && <Block title="Description"><RichOrPlain value={project.overview} /></Block>}
+                {project.overview && (
+                  <Block title="Description">
+                    <RichOrPlain value={project.overview} />
+                  </Block>
+                )}
                 {project.keyFeatures.length > 0 && (
                   <Block title="Key features">
                     <ul className="cs-list">
                       {project.keyFeatures.map((f) => (
-                        <li key={f.title}><strong>{f.title}</strong>{f.description && <span>{f.description}</span>}</li>
+                        <li key={f.title}>
+                          <strong>{f.title}</strong>
+                          {f.description && <span>{f.description}</span>}
+                        </li>
                       ))}
                     </ul>
                   </Block>
@@ -176,7 +254,10 @@ export function CaseStudy({ project, isDraft = false }: { project: ProjectDetail
                   <Block title="Problem solved">
                     <ul className="cs-list">
                       {project.problemsSolved.map((f) => (
-                        <li key={f.title}><strong>{f.title}</strong>{f.description && <span>{f.description}</span>}</li>
+                        <li key={f.title}>
+                          <strong>{f.title}</strong>
+                          {f.description && <span>{f.description}</span>}
+                        </li>
                       ))}
                     </ul>
                   </Block>
@@ -185,12 +266,17 @@ export function CaseStudy({ project, isDraft = false }: { project: ProjectDetail
                   <Block title="Results">
                     <dl className="cs-results">
                       {project.results.map((r) => (
-                        <div key={r.label}><dd>{r.value}</dd><dt>{r.label}</dt></div>
+                        <div key={r.label}>
+                          <dd>{r.value}</dd>
+                          <dt>{r.label}</dt>
+                        </div>
                       ))}
                     </dl>
                   </Block>
                 )}
-                {project.media.length > 0 && <MediaGallery items={project.media} title={project.title} />}
+                {project.media.length > 0 && (
+                  <MediaGallery items={project.media} title={project.title} />
+                )}
               </section>
             )}
             {project.techGroups.length > 0 && (
@@ -200,7 +286,13 @@ export function CaseStudy({ project, isDraft = false }: { project: ProjectDetail
                   {project.techGroups.map((g) => (
                     <Reveal key={g.group} className="cs-tech-group">
                       <h3>{g.group}</h3>
-                      <ul className="chips">{g.items.map((t) => <li key={t} className="chip">{t}</li>)}</ul>
+                      <ul className="chips">
+                        {g.items.map((t) => (
+                          <li key={t} className="chip">
+                            {t}
+                          </li>
+                        ))}
+                      </ul>
                     </Reveal>
                   ))}
                 </div>
@@ -209,8 +301,16 @@ export function CaseStudy({ project, isDraft = false }: { project: ProjectDetail
             {(project.roleDetail || project.team) && (
               <section id="role" className="cs-section">
                 <h2>Role &amp; contributions</h2>
-                {project.roleDetail && <Block title="Role"><RichOrPlain value={project.roleDetail} /></Block>}
-                {project.team && <Block title="Team"><RichOrPlain value={project.team} /></Block>}
+                {project.roleDetail && (
+                  <Block title="Role">
+                    <RichOrPlain value={project.roleDetail} />
+                  </Block>
+                )}
+                {project.team && (
+                  <Block title="Team">
+                    <RichOrPlain value={project.team} />
+                  </Block>
+                )}
               </section>
             )}
             {project.testimonials.length > 0 && (
@@ -219,8 +319,13 @@ export function CaseStudy({ project, isDraft = false }: { project: ProjectDetail
                 <div className="cs-quotes">
                   {project.testimonials.map((t) => (
                     <Reveal as="figure" key={t.id} className="cs-quote">
-                      <blockquote><p>“{t.quote}”</p></blockquote>
-                      <figcaption><strong>{t.name}</strong><span>{[t.role, t.company].filter(Boolean).join(", ")}</span></figcaption>
+                      <blockquote>
+                        <p>“{t.quote}”</p>
+                      </blockquote>
+                      <figcaption>
+                        <strong>{t.name}</strong>
+                        <span>{[t.role, t.company].filter(Boolean).join(", ")}</span>
+                      </figcaption>
                     </Reveal>
                   ))}
                 </div>
@@ -233,7 +338,10 @@ export function CaseStudy({ project, isDraft = false }: { project: ProjectDetail
                   <Block key={area.area} title={area.area}>
                     <ul className="cs-list">
                       {area.items.map((item) => (
-                        <li key={item.title}><strong>{item.title}</strong>{item.description && <span>{item.description}</span>}</li>
+                        <li key={item.title}>
+                          <strong>{item.title}</strong>
+                          {item.description && <span>{item.description}</span>}
+                        </li>
                       ))}
                     </ul>
                   </Block>
@@ -243,10 +351,14 @@ export function CaseStudy({ project, isDraft = false }: { project: ProjectDetail
             {project.futurePlans && (
               <section id="future" className="cs-section">
                 <h2>Future plans</h2>
-                <Block title="Roadmap"><RichOrPlain value={project.futurePlans} /></Block>
+                <Block title="Roadmap">
+                  <RichOrPlain value={project.futurePlans} />
+                </Block>
               </section>
             )}
-            {!sections.length && <p className="empty-note">The full write-up for this project is on its way.</p>}
+            {!sections.length && (
+              <p className="empty-note">The full write-up for this project is on its way.</p>
+            )}
           </div>
         </div>
       </div>
@@ -256,8 +368,13 @@ export function CaseStudy({ project, isDraft = false }: { project: ProjectDetail
           <Link to="/work/$slug" params={{ slug: next.slug }} className="wrap case-next-link">
             <span className="case-next-label">Next project</span>
             <span className="case-next-title">{next.title}</span>
-            <span className="case-next-meta">{next.category}{next.technologies.length ? ` — ${next.technologies.slice(0, 2).join(", ")}` : ""}</span>
-            <span className="case-next-arrow" aria-hidden="true"><ArrowUpRight /></span>
+            <span className="case-next-meta">
+              {next.category}
+              {next.technologies.length ? ` — ${next.technologies.slice(0, 2).join(", ")}` : ""}
+            </span>
+            <span className="case-next-arrow" aria-hidden="true">
+              <ArrowUpRight />
+            </span>
           </Link>
         </section>
       )}
@@ -272,7 +389,9 @@ export function CaseStudy({ project, isDraft = false }: { project: ProjectDetail
       >
         <ArrowUp />
       </button>
-      {previewable && <LivePreview project={project} open={previewOpen} onOpenChange={setPreviewOpen} />}
+      {previewable && (
+        <LivePreview project={project} open={previewOpen} onOpenChange={setPreviewOpen} />
+      )}
     </article>
   );
 }

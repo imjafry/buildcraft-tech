@@ -1,12 +1,31 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { ArrowDown, ArrowUp, ArrowUpDown, Check, Download, Pencil, Plus, Search, Trash2 } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUp,
+  ArrowUpDown,
+  Check,
+  Download,
+  Pencil,
+  Plus,
+  Search,
+  Trash2,
+} from "lucide-react";
 import type { TableName } from "@/lib/supabase/database.types";
-import { invalidateSiteData } from "@/lib/content/load";
+import { invalidateSiteData } from "@/lib/content/site-data";
 import { db, friendlyError } from "./session";
 import { FieldGrid, validate, type FieldDef, type Values } from "./fields";
-import { Confirm, EmptyState, ErrorNote, PageHeader, Pagination, Sheet, SkeletonRows, Spinner } from "./ui";
+import {
+  Confirm,
+  EmptyState,
+  ErrorNote,
+  PageHeader,
+  Pagination,
+  Sheet,
+  SkeletonRows,
+  Spinner,
+} from "./ui";
 
 export interface Column {
   key: string;
@@ -50,20 +69,39 @@ const escapeLike = (v: string) => v.replace(/[,()*%]/g, " ").trim();
 
 function toCsv(rows: Values[], columns: Column[]) {
   const esc = (v: unknown) => {
-    const s = Array.isArray(v) ? v.join("; ") : v === null || v === undefined ? "" : typeof v === "object" ? JSON.stringify(v) : String(v);
+    const s = Array.isArray(v)
+      ? v.join("; ")
+      : v === null || v === undefined
+        ? ""
+        : typeof v === "object"
+          ? JSON.stringify(v)
+          : String(v);
     return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
   };
-  return [columns.map((c) => esc(c.label)).join(","), ...rows.map((r) => columns.map((c) => esc(r[c.key])).join(","))].join("\n");
+  return [
+    columns.map((c) => esc(c.label)).join(","),
+    ...rows.map((r) => columns.map((c) => esc(r[c.key])).join(",")),
+  ].join("\n");
 }
 
 /** Generic list + create/edit/delete page for one table, enforced by RLS on the server. */
-export function ResourcePage({ config, initialEditId }: { config: ResourceConfig; initialEditId?: string | undefined }) {
+export function ResourcePage({
+  config,
+  initialEditId,
+}: {
+  config: ResourceConfig;
+  initialEditId?: string | undefined;
+}) {
   const qc = useQueryClient();
   const pageSize = config.pageSize ?? 20;
   const [search, setSearch] = useState("");
   const [debounced, setDebounced] = useState("");
   const [filters, setFilters] = useState<Record<string, string>>({});
-  const [sort, setSort] = useState(config.orderable ? { key: config.orderable, ascending: true } : config.defaultSort ?? { key: "created_at", ascending: false });
+  const [sort, setSort] = useState(
+    config.orderable
+      ? { key: config.orderable, ascending: true }
+      : (config.defaultSort ?? { key: "created_at", ascending: false }),
+  );
   const [page, setPage] = useState(0);
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [editing, setEditing] = useState<Values | null>(null);
@@ -97,24 +135,40 @@ export function ResourcePage({ config, initialEditId }: { config: ResourceConfig
 
   useEffect(() => {
     if (!initialEditId) return;
-    void db().from(config.table).select("*").eq("id" as never, initialEditId as never).maybeSingle().then(({ data }) => data && setEditing(data as unknown as Values));
+    void db()
+      .from(config.table)
+      .select("*")
+      .eq("id" as never, initialEditId as never)
+      .maybeSingle()
+      .then(({ data }) => data && setEditing(data as unknown as Values));
   }, [initialEditId, config.table]);
 
   const rows = query.data?.rows ?? [];
   const allSelected = rows.length > 0 && rows.every((r) => selected.has(String(r["id"])));
-  const toggleSort = (k: string) => setSort((s) => (s.key === k ? { key: k, ascending: !s.ascending } : { key: k, ascending: true }));
+  const toggleSort = (k: string) =>
+    setSort((s) =>
+      s.key === k ? { key: k, ascending: !s.ascending } : { key: k, ascending: true },
+    );
 
   const bulkDelete = async () => {
     const ids = [...selected];
-    const { error } = await db().from(config.table).delete().in("id" as never, ids as never);
+    const { error } = await db()
+      .from(config.table)
+      .delete()
+      .in("id" as never, ids as never);
     if (error) return void toast.error(friendlyError(error));
-    toast.success(`Deleted ${ids.length} ${ids.length === 1 ? config.singular.toLowerCase() : config.title.toLowerCase()}`);
+    toast.success(
+      `Deleted ${ids.length} ${ids.length === 1 ? config.singular.toLowerCase() : config.title.toLowerCase()}`,
+    );
     setSelected(new Set());
     refresh();
   };
   const bulkUpdate = async (field: string, value: unknown) => {
     const ids = [...selected];
-    const { error } = await db().from(config.table).update({ [field]: value } as never).in("id" as never, ids as never);
+    const { error } = await db()
+      .from(config.table)
+      .update({ [field]: value } as never)
+      .in("id" as never, ids as never);
     if (error) return void toast.error(friendlyError(error));
     toast.success(`Updated ${ids.length} records`);
     setSelected(new Set());
@@ -129,8 +183,14 @@ export function ResourcePage({ config, initialEditId }: { config: ResourceConfig
     const b = Number(other[col] ?? index + dir);
     const supabase = db();
     const [r1, r2] = await Promise.all([
-      supabase.from(config.table).update({ [col]: b === a ? a + dir : b } as never).eq("id" as never, row["id"] as never),
-      supabase.from(config.table).update({ [col]: a } as never).eq("id" as never, other["id"] as never),
+      supabase
+        .from(config.table)
+        .update({ [col]: b === a ? a + dir : b } as never)
+        .eq("id" as never, row["id"] as never),
+      supabase
+        .from(config.table)
+        .update({ [col]: a } as never)
+        .eq("id" as never, other["id"] as never),
     ]);
     if (r1.error || r2.error) return void toast.error(friendlyError(r1.error ?? r2.error));
     refresh();
@@ -138,7 +198,9 @@ export function ResourcePage({ config, initialEditId }: { config: ResourceConfig
   const exportCsv = async () => {
     const { data, error } = await db().from(config.table).select("*").limit(5000);
     if (error) return void toast.error(friendlyError(error));
-    const blob = new Blob([toCsv(data as unknown as Values[], config.columns)], { type: "text/csv" });
+    const blob = new Blob([toCsv(data as unknown as Values[], config.columns)], {
+      type: "text/csv",
+    });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = `${config.table}-${new Date().toISOString().slice(0, 10)}.csv`;
@@ -154,8 +216,18 @@ export function ResourcePage({ config, initialEditId }: { config: ResourceConfig
         actions={
           <>
             {config.headerActions}
-            {config.exportable && <button type="button" className="ad-btn" onClick={() => void exportCsv()}><Download /> Export CSV</button>}
-            <button type="button" className="ad-btn ad-btn-primary" onClick={() => setEditing({ ...(config.defaults ?? {}) })}><Plus /> New {config.singular.toLowerCase()}</button>
+            {config.exportable && (
+              <button type="button" className="ad-btn" onClick={() => void exportCsv()}>
+                <Download /> Export CSV
+              </button>
+            )}
+            <button
+              type="button"
+              className="ad-btn ad-btn-primary"
+              onClick={() => setEditing({ ...(config.defaults ?? {}) })}
+            >
+              <Plus /> New {config.singular.toLowerCase()}
+            </button>
           </>
         }
       />
@@ -164,15 +236,27 @@ export function ResourcePage({ config, initialEditId }: { config: ResourceConfig
           <label className="ad-search">
             <Search aria-hidden="true" />
             <span className="sr-only">Search {config.title.toLowerCase()}</span>
-            <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder={`Search ${config.title.toLowerCase()}`} />
+            <input
+              type="search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder={`Search ${config.title.toLowerCase()}`}
+            />
           </label>
         ) : null}
         {config.filters?.map((f) => (
           <label key={f.key} className="ad-filter">
             <span className="sr-only">{f.label}</span>
-            <select value={filters[f.key] ?? ""} onChange={(e) => setFilters((s) => ({ ...s, [f.key]: e.target.value }))}>
+            <select
+              value={filters[f.key] ?? ""}
+              onChange={(e) => setFilters((s) => ({ ...s, [f.key]: e.target.value }))}
+            >
               <option value="">All {f.label.toLowerCase()}</option>
-              {f.options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+              {f.options.map((o) => (
+                <option key={o.value} value={o.value}>
+                  {o.label}
+                </option>
+              ))}
             </select>
           </label>
         ))}
@@ -183,19 +267,39 @@ export function ResourcePage({ config, initialEditId }: { config: ResourceConfig
           {config.bulk?.map((b) => (
             <label key={b.key} className="ad-filter">
               <span className="sr-only">{b.label}</span>
-              <select value="" onChange={(e) => { const opt = b.options[Number(e.target.value)]; if (opt) void bulkUpdate(b.key, opt.value); }}>
+              <select
+                value=""
+                onChange={(e) => {
+                  const opt = b.options[Number(e.target.value)];
+                  if (opt) void bulkUpdate(b.key, opt.value);
+                }}
+              >
                 <option value="">{b.label}…</option>
-                {b.options.map((o, i) => <option key={o.label} value={i}>{o.label}</option>)}
+                {b.options.map((o, i) => (
+                  <option key={o.label} value={i}>
+                    {o.label}
+                  </option>
+                ))}
               </select>
             </label>
           ))}
           <Confirm
-            trigger={<button type="button" className="ad-btn ad-btn-danger ad-btn-sm"><Trash2 /> Delete</button>}
+            trigger={
+              <button type="button" className="ad-btn ad-btn-danger ad-btn-sm">
+                <Trash2 /> Delete
+              </button>
+            }
             title={`Delete ${selected.size} records?`}
             body="This permanently removes the selected records. This can’t be undone."
             onConfirm={bulkDelete}
           />
-          <button type="button" className="ad-btn ad-btn-sm ad-btn-ghost" onClick={() => setSelected(new Set())}>Clear</button>
+          <button
+            type="button"
+            className="ad-btn ad-btn-sm ad-btn-ghost"
+            onClick={() => setSelected(new Set())}
+          >
+            Clear
+          </button>
         </div>
       )}
       {query.isLoading ? (
@@ -204,9 +308,25 @@ export function ResourcePage({ config, initialEditId }: { config: ResourceConfig
         <ErrorNote error={(query.error as Error).message} />
       ) : !rows.length ? (
         <EmptyState
-          title={debounced || Object.values(filters).some(Boolean) ? "Nothing matches" : `No ${config.title.toLowerCase()} yet`}
-          body={debounced || Object.values(filters).some(Boolean) ? "Try a different search or filter." : config.emptyBody}
-          action={<button type="button" className="ad-btn ad-btn-primary" onClick={() => setEditing({ ...(config.defaults ?? {}) })}><Plus /> New {config.singular.toLowerCase()}</button>}
+          title={
+            debounced || Object.values(filters).some(Boolean)
+              ? "Nothing matches"
+              : `No ${config.title.toLowerCase()} yet`
+          }
+          body={
+            debounced || Object.values(filters).some(Boolean)
+              ? "Try a different search or filter."
+              : config.emptyBody
+          }
+          action={
+            <button
+              type="button"
+              className="ad-btn ad-btn-primary"
+              onClick={() => setEditing({ ...(config.defaults ?? {}) })}
+            >
+              <Plus /> New {config.singular.toLowerCase()}
+            </button>
+          }
         />
       ) : (
         <div className="ad-table-wrap">
@@ -214,18 +334,46 @@ export function ResourcePage({ config, initialEditId }: { config: ResourceConfig
             <thead>
               <tr>
                 <th className="ad-col-check">
-                  <input type="checkbox" aria-label="Select all on this page" checked={allSelected} onChange={() => setSelected(allSelected ? new Set() : new Set(rows.map((r) => String(r["id"]))))} />
+                  <input
+                    type="checkbox"
+                    aria-label="Select all on this page"
+                    checked={allSelected}
+                    onChange={() =>
+                      setSelected(
+                        allSelected ? new Set() : new Set(rows.map((r) => String(r["id"]))),
+                      )
+                    }
+                  />
                 </th>
                 {config.columns.map((c) => (
-                  <th key={c.key} className={c.className} aria-sort={sort.key === c.key ? (sort.ascending ? "ascending" : "descending") : undefined}>
+                  <th
+                    key={c.key}
+                    className={c.className}
+                    aria-sort={
+                      sort.key === c.key ? (sort.ascending ? "ascending" : "descending") : undefined
+                    }
+                  >
                     {c.sortable && !config.orderable ? (
                       <button type="button" onClick={() => toggleSort(c.key)}>
-                        {c.label} {sort.key === c.key ? (sort.ascending ? <ArrowUp /> : <ArrowDown />) : <ArrowUpDown />}
+                        {c.label}{" "}
+                        {sort.key === c.key ? (
+                          sort.ascending ? (
+                            <ArrowUp />
+                          ) : (
+                            <ArrowDown />
+                          )
+                        ) : (
+                          <ArrowUpDown />
+                        )}
                       </button>
-                    ) : c.label}
+                    ) : (
+                      c.label
+                    )}
                   </th>
                 ))}
-                <th className="ad-col-actions"><span className="sr-only">Actions</span></th>
+                <th className="ad-col-actions">
+                  <span className="sr-only">Actions</span>
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -234,25 +382,68 @@ export function ResourcePage({ config, initialEditId }: { config: ResourceConfig
                 return (
                   <tr key={id} data-selected={selected.has(id) || undefined}>
                     <td className="ad-col-check">
-                      <input type="checkbox" aria-label="Select row" checked={selected.has(id)} onChange={() => setSelected((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; })} />
+                      <input
+                        type="checkbox"
+                        aria-label="Select row"
+                        checked={selected.has(id)}
+                        onChange={() =>
+                          setSelected((s) => {
+                            const n = new Set(s);
+                            if (n.has(id)) n.delete(id);
+                            else n.add(id);
+                            return n;
+                          })
+                        }
+                      />
                     </td>
                     {config.columns.map((c, ci) => (
                       <td key={c.key} className={c.className}>
                         {ci === 0 ? (
-                          <button type="button" className="ad-link" onClick={() => setEditing(row)}>{c.render ? c.render(row) : String(row[c.key] ?? "—")}</button>
-                        ) : c.render ? c.render(row) : Array.isArray(row[c.key]) ? (row[c.key] as string[]).join(", ") : String(row[c.key] ?? "—")}
+                          <button type="button" className="ad-link" onClick={() => setEditing(row)}>
+                            {c.render ? c.render(row) : String(row[c.key] ?? "—")}
+                          </button>
+                        ) : c.render ? (
+                          c.render(row)
+                        ) : Array.isArray(row[c.key]) ? (
+                          (row[c.key] as string[]).join(", ")
+                        ) : (
+                          String(row[c.key] ?? "—")
+                        )}
                       </td>
                     ))}
                     <td className="ad-col-actions">
                       <div className="ad-row-actions">
                         {config.orderable && (
                           <>
-                            <button type="button" className="ad-icon" aria-label="Move up" disabled={i === 0 && page === 0} onClick={() => void move(row, -1)}><ArrowUp /></button>
-                            <button type="button" className="ad-icon" aria-label="Move down" disabled={i === rows.length - 1} onClick={() => void move(row, 1)}><ArrowDown /></button>
+                            <button
+                              type="button"
+                              className="ad-icon"
+                              aria-label="Move up"
+                              disabled={i === 0 && page === 0}
+                              onClick={() => void move(row, -1)}
+                            >
+                              <ArrowUp />
+                            </button>
+                            <button
+                              type="button"
+                              className="ad-icon"
+                              aria-label="Move down"
+                              disabled={i === rows.length - 1}
+                              onClick={() => void move(row, 1)}
+                            >
+                              <ArrowDown />
+                            </button>
                           </>
                         )}
                         {config.rowActions?.(row, refresh)}
-                        <button type="button" className="ad-icon" aria-label="Edit" onClick={() => setEditing(row)}><Pencil /></button>
+                        <button
+                          type="button"
+                          className="ad-icon"
+                          aria-label="Edit"
+                          onClick={() => setEditing(row)}
+                        >
+                          <Pencil />
+                        </button>
                       </div>
                     </td>
                   </tr>
@@ -268,7 +459,10 @@ export function ResourcePage({ config, initialEditId }: { config: ResourceConfig
           config={config}
           record={editing}
           onClose={() => setEditing(null)}
-          onSaved={() => { refresh(); setEditing(null); }}
+          onSaved={() => {
+            refresh();
+            setEditing(null);
+          }}
           nextPosition={config.orderable ? (query.data?.count ?? 0) + 1 : undefined}
         />
       )}
@@ -276,7 +470,19 @@ export function ResourcePage({ config, initialEditId }: { config: ResourceConfig
   );
 }
 
-export function RecordSheet({ config, record, onClose, onSaved, nextPosition }: { config: ResourceConfig; record: Values; onClose: () => void; onSaved: (row: Values) => void; nextPosition?: number | undefined }) {
+export function RecordSheet({
+  config,
+  record,
+  onClose,
+  onSaved,
+  nextPosition,
+}: {
+  config: ResourceConfig;
+  record: Values;
+  onClose: () => void;
+  onSaved: (row: Values) => void;
+  nextPosition?: number | undefined;
+}) {
   const isNew = !record["id"];
   const [values, setValues] = useState<Values>(record);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -296,16 +502,30 @@ export function RecordSheet({ config, record, onClose, onSaved, nextPosition }: 
     for (const f of editable) {
       if (f.when && !f.when.equals.includes(values[f.when.key])) continue;
       let v = values[f.key];
-      if (v === "" && ["relation", "profile", "date", "datetime", "number", "money"].includes(f.type)) v = null;
+      if (
+        v === "" &&
+        ["relation", "profile", "date", "datetime", "number", "money"].includes(f.type)
+      )
+        v = null;
       if (v === undefined) continue;
       payload[f.key] = v;
     }
-    if (isNew && config.orderable && payload[config.orderable] === undefined) payload[config.orderable] = nextPosition ?? 0;
+    if (isNew && config.orderable && payload[config.orderable] === undefined)
+      payload[config.orderable] = nextPosition ?? 0;
     const row = config.toRow ? config.toRow(payload) : payload;
     const supabase = db();
     const result = isNew
-      ? await supabase.from(config.table).insert(row as never).select().single()
-      : await supabase.from(config.table).update(row as never).eq("id" as never, record["id"] as never).select().single();
+      ? await supabase
+          .from(config.table)
+          .insert(row as never)
+          .select()
+          .single()
+      : await supabase
+          .from(config.table)
+          .update(row as never)
+          .eq("id" as never, record["id"] as never)
+          .select()
+          .single();
     setSaving(false);
     if (result.error) {
       setError(friendlyError(result.error));
@@ -315,7 +535,10 @@ export function RecordSheet({ config, record, onClose, onSaved, nextPosition }: 
     onSaved(result.data as unknown as Values);
   };
   const remove = async () => {
-    const { error: e } = await db().from(config.table).delete().eq("id" as never, record["id"] as never);
+    const { error: e } = await db()
+      .from(config.table)
+      .delete()
+      .eq("id" as never, record["id"] as never);
     if (e) return void toast.error(friendlyError(e));
     toast.success(`${config.singular} deleted`);
     onSaved(record);
@@ -324,26 +547,52 @@ export function RecordSheet({ config, record, onClose, onSaved, nextPosition }: 
     <Sheet
       open
       onOpenChange={(o) => !o && onClose()}
-      title={isNew ? `New ${config.singular.toLowerCase()}` : `Edit ${config.singular.toLowerCase()}`}
+      title={
+        isNew ? `New ${config.singular.toLowerCase()}` : `Edit ${config.singular.toLowerCase()}`
+      }
       footer={
         <>
           {!isNew && (
             <Confirm
-              trigger={<button type="button" className="ad-btn ad-btn-danger"><Trash2 /> Delete</button>}
+              trigger={
+                <button type="button" className="ad-btn ad-btn-danger">
+                  <Trash2 /> Delete
+                </button>
+              }
               title={`Delete this ${config.singular.toLowerCase()}?`}
               body="This permanently removes the record. This can’t be undone."
               onConfirm={remove}
             />
           )}
           <span className="ad-spacer" />
-          <button type="button" className="ad-btn" onClick={onClose}>Cancel</button>
-          <button type="button" className="ad-btn ad-btn-primary" onClick={() => void save()} disabled={saving}>{saving ? <Spinner /> : <Check />} {isNew ? "Create" : "Save changes"}</button>
+          <button type="button" className="ad-btn" onClick={onClose}>
+            Cancel
+          </button>
+          <button
+            type="button"
+            className="ad-btn ad-btn-primary"
+            onClick={() => void save()}
+            disabled={saving}
+          >
+            {saving ? <Spinner /> : <Check />} {isNew ? "Create" : "Save changes"}
+          </button>
         </>
       }
     >
-      <form onSubmit={(e) => { e.preventDefault(); void save(); }} noValidate>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          void save();
+        }}
+        noValidate
+      >
         {error && <ErrorNote error={error} />}
-        <FieldGrid fields={config.fields} values={values} errors={errors} onChange={(k, v) => setValues((s) => ({ ...s, [k]: v }))} />
+        <FieldGrid
+          fields={config.fields}
+          values={values}
+          errors={errors}
+          onChange={(k, v) => setValues((s) => ({ ...s, [k]: v }))}
+        />
         <button type="submit" hidden />
       </form>
     </Sheet>

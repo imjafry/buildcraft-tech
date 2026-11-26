@@ -31,10 +31,16 @@ export function useAuthUser() {
   useEffect(() => {
     const supabase = getSupabase();
     if (!supabase) return;
-    void supabase.auth.getUser().then(({ data }) => data.user && setUser({ id: data.user.id, email: data.user.email ?? "" }));
+    void supabase.auth
+      .getUser()
+      .then(({ data }) => data.user && setUser({ id: data.user.id, email: data.user.email ?? "" }));
     const { data } = supabase.auth.onAuthStateChange((event, session) => {
       setUser(session ? { id: session.user.id, email: session.user.email ?? "" } : null);
-      if (event === "SIGNED_OUT" && window.location.pathname.startsWith("/admin") && !window.location.pathname.startsWith("/admin/login")) {
+      if (
+        event === "SIGNED_OUT" &&
+        window.location.pathname.startsWith("/admin") &&
+        !window.location.pathname.startsWith("/admin/login")
+      ) {
         window.location.assign("/admin/login");
       }
     });
@@ -47,9 +53,12 @@ export function useAuthUser() {
 export function friendlyError(error: unknown): string {
   const e = error as { message?: string; code?: string } | null;
   const message = e?.message ?? (error instanceof Error ? error.message : "Something went wrong.");
-  if (e?.code === "23505") return "That value is already used by another record (it must be unique).";
-  if (e?.code === "23503") return "This record is linked to other records. Remove those links first.";
-  if (e?.code === "42501" || /row-level security|permission denied/i.test(message)) return "Your account isn’t allowed to do that. Sign in again as an administrator.";
+  if (e?.code === "23505")
+    return "That value is already used by another record (it must be unique).";
+  if (e?.code === "23503")
+    return "This record is linked to other records. Remove those links first.";
+  if (e?.code === "42501" || /row-level security|permission denied/i.test(message))
+    return "Your account isn’t allowed to do that. Sign in again as an administrator.";
   if (/JWT|token/i.test(message)) return "Your session expired. Sign in again.";
   return message;
 }

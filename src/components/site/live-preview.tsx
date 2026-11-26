@@ -1,7 +1,18 @@
 import { useEffect, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Laptop, Maximize2, Minimize2, Monitor, Play, RotateCw, Smartphone, Tablet, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  Laptop,
+  Maximize2,
+  Minimize2,
+  Monitor,
+  Play,
+  RotateCw,
+  Smartphone,
+  Tablet,
+  X,
+} from "lucide-react";
 import type { ProjectDetail } from "@/lib/content/types";
 import { liveUrlOrNull } from "@/lib/project-links";
 import { easeOut } from "./motion";
@@ -18,7 +29,8 @@ type ViewportId = (typeof viewports)[number]["id"];
 export function hasPreview(project: ProjectDetail) {
   const p = project.preview;
   if (p.mode === "embed") return Boolean(liveUrlOrNull(p.url)) || Boolean(p.imageUrl || p.videoUrl);
-  if (p.mode === "media") return Boolean(p.imageUrl || p.videoUrl || project.media.length || project.coverUrl);
+  if (p.mode === "media")
+    return Boolean(p.imageUrl || p.videoUrl || project.media.length || project.coverUrl);
   return false;
 }
 
@@ -27,7 +39,15 @@ export function hasPreview(project: ProjectDetail) {
  * Sites are framed only when they allow it (checked in the admin from X-Frame-Options / CSP);
  * otherwise, or if the frame fails to load, the approved screenshot or walkthrough video is shown.
  */
-export function LivePreview({ project, open, onOpenChange }: { project: ProjectDetail; open: boolean; onOpenChange: (open: boolean) => void }) {
+export function LivePreview({
+  project,
+  open,
+  onOpenChange,
+}: {
+  project: ProjectDetail;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}) {
   const reduced = useReducedMotion();
   const [viewport, setViewport] = useState<ViewportId>("desktop");
   const [expanded, setExpanded] = useState(false);
@@ -36,11 +56,20 @@ export function LivePreview({ project, open, onOpenChange }: { project: ProjectD
   const [reloadKey, setReloadKey] = useState(0);
   const stage = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
-  const embedUrl = project.preview.mode === "embed" && project.preview.embeddable !== false ? liveUrlOrNull(project.preview.url) : null;
+  const embedUrl =
+    project.preview.mode === "embed" && project.preview.embeddable !== false
+      ? liveUrlOrNull(project.preview.url)
+      : null;
   const showEmbed = Boolean(embedUrl) && !failed;
-  const external = project.showExternalLink ? liveUrlOrNull(project.liveUrl || project.preview.url) : null;
+  const external = project.showExternalLink
+    ? liveUrlOrNull(project.liveUrl || project.preview.url)
+    : null;
   const width = viewports.find((v) => v.id === viewport)?.width ?? 1440;
-  const fallbackImage = project.preview.imageUrl || project.coverUrl || project.media.find((m) => m.kind === "image")?.url || "";
+  const fallbackImage =
+    project.preview.imageUrl ||
+    project.coverUrl ||
+    project.media.find((m) => m.kind === "image")?.url ||
+    "";
 
   useEffect(() => {
     if (!open) return;
@@ -71,7 +100,12 @@ export function LivePreview({ project, open, onOpenChange }: { project: ProjectD
         {open && (
           <Dialog.Portal forceMount>
             <Dialog.Overlay asChild forceMount>
-              <motion.div className="lp-overlay" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} />
+              <motion.div
+                className="lp-overlay"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+              />
             </Dialog.Overlay>
             <Dialog.Content asChild forceMount aria-describedby="lp-desc">
               <motion.div
@@ -83,15 +117,32 @@ export function LivePreview({ project, open, onOpenChange }: { project: ProjectD
                 transition={{ duration: 0.5, ease: easeOut }}
               >
                 <div className="lp-bar">
-                  <div className="lp-dots" aria-hidden="true"><i /><i /><i /></div>
-                  <Dialog.Title className="lp-title">{project.title}<span> — live preview</span></Dialog.Title>
+                  <div className="lp-dots" aria-hidden="true">
+                    <i />
+                    <i />
+                    <i />
+                  </div>
+                  <Dialog.Title className="lp-title">
+                    {project.title}
+                    <span> — live preview</span>
+                  </Dialog.Title>
                   <p id="lp-desc" className="sr-only">
-                    {showEmbed ? "An interactive preview of the website. Press Escape to close." : "Screenshots of the website. Press Escape to close."}
+                    {showEmbed
+                      ? "An interactive preview of the website. Press Escape to close."
+                      : "Screenshots of the website. Press Escape to close."}
                   </p>
                   {showEmbed && (
                     <div className="lp-viewports" role="radiogroup" aria-label="Preview size">
                       {viewports.map((v) => (
-                        <button key={v.id} type="button" role="radio" aria-checked={viewport === v.id} aria-label={v.label} title={v.label} onClick={() => setViewport(v.id)}>
+                        <button
+                          key={v.id}
+                          type="button"
+                          role="radio"
+                          aria-checked={viewport === v.id}
+                          aria-label={v.label}
+                          title={v.label}
+                          onClick={() => setViewport(v.id)}
+                        >
                           <v.icon />
                         </button>
                       ))}
@@ -99,15 +150,27 @@ export function LivePreview({ project, open, onOpenChange }: { project: ProjectD
                   )}
                   <div className="lp-actions">
                     {showEmbed && (
-                      <button type="button" className="icon-btn" aria-label="Reload preview" onClick={() => setReloadKey((k) => k + 1)}>
+                      <button
+                        type="button"
+                        className="icon-btn"
+                        aria-label="Reload preview"
+                        onClick={() => setReloadKey((k) => k + 1)}
+                      >
                         <RotateCw />
                       </button>
                     )}
-                    <button type="button" className="icon-btn" aria-label={expanded ? "Exit full screen" : "Full screen"} onClick={() => setExpanded((e) => !e)}>
+                    <button
+                      type="button"
+                      className="icon-btn"
+                      aria-label={expanded ? "Exit full screen" : "Full screen"}
+                      onClick={() => setExpanded((e) => !e)}
+                    >
                       {expanded ? <Minimize2 /> : <Maximize2 />}
                     </button>
                     <Dialog.Close asChild>
-                      <button type="button" className="icon-btn" aria-label="Close preview"><X /></button>
+                      <button type="button" className="icon-btn" aria-label="Close preview">
+                        <X />
+                      </button>
                     </Dialog.Close>
                   </div>
                 </div>
@@ -146,7 +209,12 @@ export function LivePreview({ project, open, onOpenChange }: { project: ProjectD
                         : "Approved screenshots and walkthrough."}
                   </span>
                   {external && (
-                    <a href={external} target="_blank" rel="noopener noreferrer" className="text-link">
+                    <a
+                      href={external}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-link"
+                    >
                       Open the website in a new tab <ArrowUpRight aria-hidden="true" />
                     </a>
                   )}
@@ -167,22 +235,45 @@ function MediaFallback({ project, image }: { project: ProjectDetail; image: stri
     return (
       <div className="lp-media">
         {playing ? (
-          <video src={video} controls autoPlay playsInline poster={image || undefined} aria-label={`${project.title} walkthrough`} />
+          <video
+            src={video}
+            controls
+            autoPlay
+            playsInline
+            poster={image || undefined}
+            aria-label={`${project.title} walkthrough`}
+          />
         ) : (
-          <button type="button" className="lp-poster" onClick={() => setPlaying(true)} aria-label="Play the walkthrough video">
+          <button
+            type="button"
+            className="lp-poster"
+            onClick={() => setPlaying(true)}
+            aria-label="Play the walkthrough video"
+          >
             {image && <img src={image} alt="" />}
-            <span className="lp-play"><Play /></span>
+            <span className="lp-play">
+              <Play />
+            </span>
           </button>
         )}
       </div>
     );
   }
-  const shots = [image, ...project.media.filter((m) => m.kind === "image").map((m) => m.url)].filter((u, i, a) => u && a.indexOf(u) === i);
-  if (!shots.length) return <p className="lp-empty">A preview hasn’t been added for this project yet.</p>;
+  const shots = [
+    image,
+    ...project.media.filter((m) => m.kind === "image").map((m) => m.url),
+  ].filter((u, i, a) => u && a.indexOf(u) === i);
+  if (!shots.length)
+    return <p className="lp-empty">A preview hasn’t been added for this project yet.</p>;
   return (
     <div className="lp-scroll" tabIndex={0} aria-label="Project screenshots">
       {shots.map((src, i) => (
-        <img key={src} src={src} alt={`${project.title} — screen ${i + 1}`} loading={i ? "lazy" : "eager"} />
+        <img
+          key={src}
+          src={src}
+          alt={`${project.title} — screen ${i + 1}`}
+          loading={i ? "lazy" : "eager"}
+        />
       ))}
     </div>
   );

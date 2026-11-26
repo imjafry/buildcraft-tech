@@ -1,12 +1,7 @@
 import { getSupabase, type TypedClient } from "@/lib/supabase/client";
 import type { Row } from "@/lib/supabase/database.types";
-import {
-  contentDefaults,
-  defaultCategories,
-  defaultFaqs,
-  defaultProcess,
-  defaultServices,
-} from "@/data/defaults";
+import { fallbackSiteData, mergeDoc } from "./fallback";
+export { fallbackSiteData, mergeDoc };
 import type {
   Category,
   ContentKey,
@@ -24,36 +19,30 @@ import type {
 } from "./types";
 
 // ---------------------------------------------------------------- mapping helpers
-const arr = <T,>(value: unknown, guard: (item: unknown) => item is T): T[] =>
+const arr = <T>(value: unknown, guard: (item: unknown) => item is T): T[] =>
   Array.isArray(value) ? value.filter(guard) : [];
-const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
+const isObj = (v: unknown): v is Record<string, unknown> =>
+  typeof v === "object" && v !== null && !Array.isArray(v);
 const str = (v: unknown) => (typeof v === "string" ? v : "");
 const titled = (v: unknown): TitledText[] =>
-  arr(v, isObj).map((o) => ({ title: str(o["title"]), description: str(o["description"]) })).filter((t) => t.title || t.description);
+  arr(v, isObj)
+    .map((o) => ({ title: str(o["title"]), description: str(o["description"]) }))
+    .filter((t) => t.title || t.description);
 const techGroups = (v: unknown): TechGroup[] =>
   arr(v, isObj)
-    .map((o) => ({ group: str(o["group"]), items: arr(o["items"], (i): i is string => typeof i === "string") }))
+    .map((o) => ({
+      group: str(o["group"]),
+      items: arr(o["items"], (i): i is string => typeof i === "string"),
+    }))
     .filter((g) => g.group && g.items.length);
 const technical = (v: unknown): TechnicalArea[] =>
-  arr(v, isObj).map((o) => ({ area: str(o["area"]), items: titled(o["items"]) })).filter((a) => a.area && a.items.length);
+  arr(v, isObj)
+    .map((o) => ({ area: str(o["area"]), items: titled(o["items"]) }))
+    .filter((a) => a.area && a.items.length);
 const results = (v: unknown) =>
-  arr(v, isObj).map((o) => ({ value: str(o["value"]), label: str(o["label"]) })).filter((r) => r.value && r.label);
-
-/** Merges a stored JSON document over its default so new fields never come back undefined. */
-export function mergeDoc<T extends object>(fallback: T, stored: unknown): T {
-  if (!isObj(stored)) return fallback;
-  const out = { ...fallback } as Record<string, unknown>;
-  for (const [key, def] of Object.entries(fallback)) {
-    const value = stored[key];
-    if (value === undefined || value === null) continue;
-    if (Array.isArray(def)) {
-      if (Array.isArray(value)) out[key] = value;
-    } else if (typeof def === typeof value) {
-      out[key] = value;
-    }
-  }
-  return out as T;
-}
+  arr(v, isObj)
+    .map((o) => ({ value: str(o["value"]), label: str(o["label"]) }))
+    .filter((r) => r.value && r.label);
 
 export function mapService(r: Row<"services">): Service {
   return {
@@ -95,7 +84,10 @@ export function mapReview(r: Row<"reviews">): Review {
     projectId: r.portfolio_project_id,
   };
 }
-export function mapProjectSummary(r: Row<"portfolio_projects">, categories: Category[]): ProjectSummary {
+export function mapProjectSummary(
+  r: Row<"portfolio_projects">,
+  categories: Category[],
+): ProjectSummary {
   const category = categories.find((c) => c.id === r.category_id);
   const groups = techGroups(r.tech_groups);
   return {
@@ -174,20 +166,6 @@ function mapSeo(r: Row<"seo_metadata">): SeoEntry {
 }
 
 // ---------------------------------------------------------------- site data
-export function fallbackSiteData(): SiteData {
-  return {
-    source: "fallback",
-    ...contentDefaults,
-    services: defaultServices,
-    process: defaultProcess,
-    categories: defaultCategories,
-    projects: [],
-    reviews: [],
-    faqs: defaultFaqs,
-    seo: {},
-  };
-}
-
 async function fetchSiteData(supabase: TypedClient): Promise<SiteData> {
   const fb = fallbackSiteData();
   const [content, services, stages, categories, projects, reviews, faqs, seo] = await Promise.all([
@@ -196,14 +174,20 @@ async function fetchSiteData(supabase: TypedClient): Promise<SiteData> {
     supabase.from("process_stages").select("*").eq("published", true).order("position"),
     supabase.from("project_categories").select("*").order("position"),
     supabase.from("portfolio_projects").select("*").eq("status", "published").order("position"),
-    supabase.from("reviews").select("*").eq("published", true).eq("approved", true).order("position"),
+    supabase
+      .from("reviews")
+      .select("*")
+      .eq("published", true)
+      .eq("approved", true)
+      .order("position"),
     supabase.from("faqs").select("*").eq("published", true).order("position"),
     supabase.from("seo_metadata").select("*"),
   ]);
   const anyOk = [content, services, stages, categories, projects].some((r) => !r.error);
   if (!anyOk) return fb;
   const docs = new Map((content.data ?? []).map((row) => [row.key, row.value]));
-  const doc = <K extends ContentKey>(key: K) => mergeDoc(fb[key] as object, docs.get(key)) as SiteData[K];
+  const doc = <K extends ContentKey>(key: K) =>
+    mergeDoc(fb[key] as object, docs.get(key)) as SiteData[K];
   const navigationStored = docs.get("navigation");
   const cats: Category[] = categories.error
     ? fb.categories
@@ -212,7 +196,10 @@ async function fetchSiteData(supabase: TypedClient): Promise<SiteData> {
     source: "database",
     site: doc("site"),
     navigation: Array.isArray(navigationStored)
-      ? (navigationStored as unknown[]).filter(isObj).map((n) => ({ label: str(n["label"]), href: str(n["href"]) })).filter((n) => n.label && n.href.startsWith("/"))
+      ? (navigationStored as unknown[])
+          .filter(isObj)
+          .map((n) => ({ label: str(n["label"]), href: str(n["href"]) }))
+          .filter((n) => n.label && n.href.startsWith("/"))
       : fb.navigation,
     home: doc("home"),
     about: doc("about"),
@@ -225,13 +212,18 @@ async function fetchSiteData(supabase: TypedClient): Promise<SiteData> {
     reviews: reviews.error ? [] : (reviews.data ?? []).map(mapReview),
     faqs: faqs.error
       ? fb.faqs
-      : (faqs.data ?? []).map((f): Faq => ({ id: f.id, scope: f.scope as Faq["scope"], question: f.question, answer: f.answer })),
+      : (faqs.data ?? []).map((f): Faq => ({
+          id: f.id,
+          scope: f.scope as Faq["scope"],
+          question: f.question,
+          answer: f.answer,
+        })),
     seo: seo.error ? {} : Object.fromEntries((seo.data ?? []).map((s) => [s.path, mapSeo(s)])),
   };
 }
 
-// Browser: one minute (admin saves clear it). Server: just long enough to share one fetch per request.
-const TTL = typeof window === "undefined" ? 2_000 : 60_000;
+// Server-side: just long enough to share one fetch between the loaders of a single request.
+const TTL = 2_000;
 let cache: { at: number; promise: Promise<SiteData> } | null = null;
 
 /** Loads all public content in one round of parallel queries, cached for a minute. Never throws. */
@@ -248,9 +240,6 @@ export function loadSiteData(): Promise<SiteData> {
   return promise;
 }
 
-export function invalidateSiteData() {
-  cache = null;
-}
 
 /** A single case study. Returns drafts only for signed-in admins (RLS decides). */
 export async function loadProject(slug: string): Promise<ProjectDetail | null> {
@@ -258,13 +247,28 @@ export async function loadProject(slug: string): Promise<ProjectDetail | null> {
   if (!supabase) return null;
   try {
     const site = await loadSiteData();
-    const { data: project, error } = await supabase.from("portfolio_projects").select("*").eq("slug", slug).maybeSingle();
+    const { data: project, error } = await supabase
+      .from("portfolio_projects")
+      .select("*")
+      .eq("slug", slug)
+      .maybeSingle();
     if (error || !project) return null;
     const [media, reviews] = await Promise.all([
       supabase.from("portfolio_media").select("*").eq("project_id", project.id).order("position"),
-      supabase.from("reviews").select("*").eq("portfolio_project_id", project.id).eq("published", true).eq("approved", true).order("position"),
+      supabase
+        .from("reviews")
+        .select("*")
+        .eq("portfolio_project_id", project.id)
+        .eq("published", true)
+        .eq("approved", true)
+        .order("position"),
     ]);
-    return mapProjectDetail(project, site.categories, media.data ?? [], (reviews.data ?? []).map(mapReview));
+    return mapProjectDetail(
+      project,
+      site.categories,
+      media.data ?? [],
+      (reviews.data ?? []).map(mapReview),
+    );
   } catch (error) {
     console.error("[content] project load failed:", error);
     return null;
@@ -274,6 +278,10 @@ export async function loadProject(slug: string): Promise<ProjectDetail | null> {
 export async function loadRedirect(path: string): Promise<{ to: string; status: number } | null> {
   const supabase = getSupabase();
   if (!supabase) return null;
-  const { data } = await supabase.from("redirects").select("to_path,status_code").eq("from_path", path).maybeSingle();
+  const { data } = await supabase
+    .from("redirects")
+    .select("to_path,status_code")
+    .eq("from_path", path)
+    .maybeSingle();
   return data ? { to: data.to_path, status: data.status_code } : null;
 }

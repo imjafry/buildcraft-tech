@@ -42,7 +42,7 @@
   /* type */
   --foreground: oklch(0.959 0.011 106);     /* paper ≈ #f3f2ea */
   --muted-foreground: oklch(0.735 0.011 106); /* ash ≈ #aeada5, 7:1 on carbon */
-  --faint: oklch(0.56 0.008 106);
+  --faint: oklch(0.615 0.008 106);   /* ≥4.6:1 on carbon */
   /* signal */
   --primary: oklch(0.926 0.226 125.5);      /* brand lime */
   --primary-foreground: oklch(0.15 0.002 286);

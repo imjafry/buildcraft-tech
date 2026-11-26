@@ -12,7 +12,11 @@ export class AuthError extends Error {
  * Verifies the bearer token on a server-function request and confirms the admin role in the
  * database. Returns a client that acts as that admin, so every query still goes through RLS.
  */
-export async function requireAdmin(): Promise<{ supabase: TypedClient; userId: string; email: string }> {
+export async function requireAdmin(): Promise<{
+  supabase: TypedClient;
+  userId: string;
+  email: string;
+}> {
   const header = getRequestHeader("authorization") ?? "";
   const token = header.startsWith("Bearer ") ? header.slice(7) : "";
   if (!token) throw new AuthError();

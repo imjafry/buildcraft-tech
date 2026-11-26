@@ -1,4 +1,20 @@
-const ALLOWED = new Set(["b", "strong", "i", "em", "u", "p", "br", "ul", "ol", "li", "h3", "h4", "a", "blockquote", "code"]);
+const ALLOWED = new Set([
+  "b",
+  "strong",
+  "i",
+  "em",
+  "u",
+  "p",
+  "br",
+  "ul",
+  "ol",
+  "li",
+  "h3",
+  "h4",
+  "a",
+  "blockquote",
+  "code",
+]);
 const VOID = new Set(["br"]);
 
 /**
@@ -58,7 +74,13 @@ export function sanitizeRichText(html: string): string {
 
 /** Plain-text version for meta descriptions and previews. */
 export function richTextToPlain(html: string): string {
-  return sanitizeRichText(html).replace(/<[^>]+>/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+  return sanitizeRichText(html)
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 /** True when the value looks like HTML from the rich text editor rather than plain text. */

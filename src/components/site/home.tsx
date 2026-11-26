@@ -16,7 +16,10 @@ function Hero() {
     <section className="hero" aria-labelledby="hero-title">
       <div className="wrap hero-grid">
         <div className="hero-copy">
-          <p className="availability hero-availability" data-open={site.availabilityOpen || undefined}>
+          <p
+            className="availability hero-availability"
+            data-open={site.availabilityOpen || undefined}
+          >
             <span aria-hidden="true" />
             {site.availability} · {site.location.split(",")[0]} · Worldwide
           </p>
@@ -66,7 +69,13 @@ function Stats() {
 }
 
 /** Services as chapters with one sticky product visual that follows the active chapter. */
-export function ServiceChapters({ headingId = "capabilities-title", showHead = true }: { headingId?: string; showHead?: boolean }) {
+export function ServiceChapters({
+  headingId = "capabilities-title",
+  showHead = true,
+}: {
+  headingId?: string;
+  showHead?: boolean;
+}) {
   const { services, home } = useSite();
   const [active, setActive] = useState(0);
   const layout = useRef<HTMLDivElement>(null);
@@ -85,11 +94,16 @@ export function ServiceChapters({ headingId = "capabilities-title", showHead = t
       el.querySelectorAll<HTMLElement>(".chapter").forEach((chapter, i) => {
         const r = chapter.getBoundingClientRect();
         const d = Math.abs(r.top + r.height / 2 - anchor);
-        if (d < distance) { distance = d; best = i; }
+        if (d < distance) {
+          distance = d;
+          best = i;
+        }
       });
       setActive(best);
     };
-    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
     update();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
@@ -107,27 +121,44 @@ export function ServiceChapters({ headingId = "capabilities-title", showHead = t
       <div className="wrap">
         {showHead && (
           <Reveal className="section-head">
-            <h2 id={headingId} className="h-section">{home.capabilitiesTitle}</h2>
+            <h2 id={headingId} className="h-section">
+              {home.capabilitiesTitle}
+            </h2>
             <p>{home.capabilitiesIntro}</p>
           </Reveal>
         )}
         <div className="chapters-layout" ref={layout}>
           <div className="chapters-sticky">
             <ServiceVisual service={current} index={active} total={services.length} />
-            <div className="chapters-progress" aria-hidden="true"><motion.span style={{ scaleY: progress }} /></div>
+            <div className="chapters-progress" aria-hidden="true">
+              <motion.span style={{ scaleY: progress }} />
+            </div>
           </div>
           <ol className="chapters">
             {services.map((s, i) => (
-              <li key={s.slug} id={showHead ? undefined : s.slug} className="chapter" data-active={i === active || undefined}>
+              <li
+                key={s.slug}
+                id={showHead ? undefined : s.slug}
+                className="chapter"
+                data-active={i === active || undefined}
+              >
                 <p className="chapter-kicker">{s.kicker}</p>
                 <h3 className="chapter-title">
-                  <Link to="/services" hash={s.slug}>{s.title}</Link>
+                  <Link to="/services" hash={s.slug}>
+                    {s.title}
+                  </Link>
                 </h3>
                 <p className="chapter-summary">{s.description || s.summary}</p>
                 <ul className="chips" aria-label={`${s.title} technologies`}>
-                  {s.technologies.map((t) => <li key={t} className="chip">{t}</li>)}
+                  {s.technologies.map((t) => (
+                    <li key={t} className="chip">
+                      {t}
+                    </li>
+                  ))}
                 </ul>
-                <div className="chapter-mobile-visual"><ServiceVisual service={s} index={i} total={services.length} /></div>
+                <div className="chapter-mobile-visual">
+                  <ServiceVisual service={s} index={i} total={services.length} />
+                </div>
                 <Link to="/contact" search={{ service: s.title }} className="text-link chapter-cta">
                   Discuss a {s.title.toLowerCase()} project
                 </Link>
@@ -148,7 +179,9 @@ function SelectedWork() {
     <section className="section selected-work" aria-labelledby="work-title">
       <div className="wrap">
         <Reveal className="section-head">
-          <h2 id="work-title" className="h-section">{home.workTitle}</h2>
+          <h2 id="work-title" className="h-section">
+            {home.workTitle}
+          </h2>
           <p>{home.workIntro}</p>
         </Reveal>
         <ProjectIndex projects={list} />
@@ -166,7 +199,9 @@ function Approach() {
     <section className="section approach" aria-labelledby="approach-title">
       <div className="wrap approach-grid">
         <div className="approach-head">
-          <h2 id="approach-title" className="h-section">{home.approachTitle}</h2>
+          <h2 id="approach-title" className="h-section">
+            {home.approachTitle}
+          </h2>
         </div>
         <ul className="approach-list">
           {home.approachPoints.map((p, i) => (
@@ -191,14 +226,22 @@ function ProcessTrack() {
     <section className="section process-track" aria-labelledby="process-title">
       <div className="wrap">
         <Reveal className="section-head">
-          <h2 id="process-title" className="h-section">From first idea to launch.</h2>
+          <h2 id="process-title" className="h-section">
+            From first idea to launch.
+          </h2>
           <p>
             Four stages, one shared plan.{" "}
-            <Link to="/process" className="text-link">See how each stage works</Link>
+            <Link to="/process" className="text-link">
+              See how each stage works
+            </Link>
           </p>
         </Reveal>
         <ol className="track" ref={ref}>
-          <motion.span className="track-fill" style={{ scaleX: reduced ? 1 : fill }} aria-hidden="true" />
+          <motion.span
+            className="track-fill"
+            style={{ scaleX: reduced ? 1 : fill }}
+            aria-hidden="true"
+          />
           {process.map((stage, i) => (
             <li key={stage.id}>
               <span className="track-step mono">{String(i + 1).padStart(2, "0")}</span>
@@ -218,7 +261,9 @@ function Stack() {
     <section className="section stack" aria-labelledby="stack-title">
       <div className="wrap">
         <Reveal className="section-head">
-          <h2 id="stack-title" className="h-section">{home.stackTitle}</h2>
+          <h2 id="stack-title" className="h-section">
+            {home.stackTitle}
+          </h2>
           <p>Chosen per project, from the interface to the database.</p>
         </Reveal>
         <dl className="stack-layers">
@@ -226,7 +271,11 @@ function Stack() {
             <Reveal key={layer.layer} className="stack-layer" delay={i * 0.06}>
               <dt>{layer.layer}</dt>
               <dd>
-                <ul>{layer.items.map((item) => <li key={item}>{item}</li>)}</ul>
+                <ul>
+                  {layer.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
               </dd>
             </Reveal>
           ))}
@@ -245,7 +294,9 @@ function Reviews() {
     <section className="section reviews" aria-labelledby="reviews-title">
       <div className="wrap">
         <Reveal className="section-head">
-          <h2 id="reviews-title" className="h-section">{home.reviewsTitle}</h2>
+          <h2 id="reviews-title" className="h-section">
+            {home.reviewsTitle}
+          </h2>
         </Reveal>
         <ReviewsCarousel reviews={list} />
       </div>
@@ -260,19 +311,31 @@ function Studio() {
       <div className="wrap studio-grid">
         <Reveal className="studio-portrait">
           {about.portraitUrl ? (
-            <img src={about.portraitUrl} alt={about.portraitAlt} loading="lazy" width={900} height={1100} />
+            <img
+              src={about.portraitUrl}
+              alt={about.portraitAlt}
+              loading="lazy"
+              width={900}
+              height={1100}
+            />
           ) : (
-            <div className="studio-mark" aria-hidden="true"><BrandCube size={96} /></div>
+            <div className="studio-mark" aria-hidden="true">
+              <BrandCube size={96} />
+            </div>
           )}
         </Reveal>
         <div className="studio-copy">
-          <h2 id="studio-title" className="h-block">{home.studioTitle}</h2>
+          <h2 id="studio-title" className="h-block">
+            {home.studioTitle}
+          </h2>
           <p className="body-copy">{home.studioBody}</p>
           <p className="studio-sign">
             <strong>{site.founder}</strong>
             <span>{site.founderRole}</span>
           </p>
-          <Link to="/about" className="text-link">More about the studio</Link>
+          <Link to="/about" className="text-link">
+            More about the studio
+          </Link>
         </div>
       </div>
     </section>
@@ -293,7 +356,9 @@ function ChallengeTeaser() {
             <span>24h</span>
           </div>
           <div>
-            <h2 id="challenge-teaser-title" className="h-block">{home.challengeTeaserTitle}</h2>
+            <h2 id="challenge-teaser-title" className="h-block">
+              {home.challengeTeaserTitle}
+            </h2>
             <p className="body-copy">{home.challengeTeaserBody}</p>
           </div>
           <Link to="/24-hour-challenge" className="btn btn-primary">

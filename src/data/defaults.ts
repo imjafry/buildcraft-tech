@@ -103,9 +103,18 @@ export const defaultAbout: AboutContent = {
     "BuildCraft is an independent studio. There are no account managers in between — you work directly with the engineer who plans, designs and builds your product.",
   ],
   principles: [
-    { title: "Clarity first", body: "Goals, users and scope are agreed in writing before development starts." },
-    { title: "Craft in the details", body: "Interfaces, APIs and data models get the same care, because users feel all of them." },
-    { title: "Reliable delivery", body: "Weekly demos, tested releases and honest progress updates." },
+    {
+      title: "Clarity first",
+      body: "Goals, users and scope are agreed in writing before development starts.",
+    },
+    {
+      title: "Craft in the details",
+      body: "Interfaces, APIs and data models get the same care, because users feel all of them.",
+    },
+    {
+      title: "Reliable delivery",
+      body: "Weekly demos, tested releases and honest progress updates.",
+    },
   ],
   toolkit: [
     "JavaScript",
@@ -213,7 +222,12 @@ export const defaultServices: Service[] = [
     summary: "SaaS platforms and portals built on React and Next.js.",
     description:
       "Customer-facing products and portals, engineered from the interface down to the data model so they stay fast and maintainable as they grow.",
-    capabilities: ["SaaS platforms", "Client and partner portals", "Authentication and roles", "Responsive interfaces"],
+    capabilities: [
+      "SaaS platforms",
+      "Client and partner portals",
+      "Authentication and roles",
+      "Responsive interfaces",
+    ],
     technologies: ["React", "Next.js", "Vue", "TypeScript", "Tailwind"],
     deliverables: ["Product brief", "Interactive prototype", "Production application"],
     visual: "application",
@@ -241,7 +255,12 @@ export const defaultServices: Service[] = [
     summary: "Fast stores and custom checkout flows.",
     description:
       "Online stores and checkout flows built for speed and clarity, from catalogue structure to the last step of payment.",
-    capabilities: ["Storefronts", "Custom checkout flows", "Catalogue management", "Performance tuning"],
+    capabilities: [
+      "Storefronts",
+      "Custom checkout flows",
+      "Catalogue management",
+      "Performance tuning",
+    ],
     technologies: ["OpenCart", "PHP", "MySQL", "Vue"],
     deliverables: ["Store build", "Checkout flow", "Launch support"],
     visual: "commerce",
@@ -325,7 +344,8 @@ export const defaultFaqs: Faq[] = [
     id: "faq-2",
     scope: "challenge",
     question: "What will I receive?",
-    answer: "A private preview link to a redesigned website concept based on your current site and the goals you describe.",
+    answer:
+      "A private preview link to a redesigned website concept based on your current site and the goals you describe.",
   },
   {
     id: "faq-3",
@@ -345,7 +365,8 @@ export const defaultFaqs: Faq[] = [
     id: "faq-5",
     scope: "challenge",
     question: "What happens to the files I upload?",
-    answer: "Attachments are stored privately and are only visible to the studio while we review and work on your request.",
+    answer:
+      "Attachments are stored privately and are only visible to the studio while we review and work on your request.",
   },
 ];
 
@@ -366,5 +387,16 @@ export const inquiryServiceOptions = [
   "APIs & backend",
   "Something else",
 ];
-export const inquiryBudgetOptions = ["Under $1,000", "$1,000–$5,000", "$5,000–$10,000", "$10,000+", "Let’s discuss"];
-export const inquiryTimelineOptions = ["As soon as possible", "1–3 months", "3–6 months", "Flexible"];
+export const inquiryBudgetOptions = [
+  "Under $1,000",
+  "$1,000–$5,000",
+  "$5,000–$10,000",
+  "$10,000+",
+  "Let’s discuss",
+];
+export const inquiryTimelineOptions = [
+  "As soon as possible",
+  "1–3 months",
+  "3–6 months",
+  "Flexible",
+];

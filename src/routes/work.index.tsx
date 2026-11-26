@@ -2,12 +2,19 @@ import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 import { WorkPage } from "@/components/site/work";
 import { pageHead } from "@/lib/page-head";
-import { loadSiteData } from "@/lib/content/load";
+import { siteData } from "@/lib/content/site-data";
 import { absoluteUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/work/")({
-  validateSearch: z.object({ category: z.string().regex(/^[a-z0-9-]+$/).max(60).optional().catch(undefined) }),
-  loader: () => loadSiteData(),
+  validateSearch: z.object({
+    category: z
+      .string()
+      .regex(/^[a-z0-9-]+$/)
+      .max(60)
+      .optional()
+      .catch(undefined),
+  }),
+  loader: () => siteData(),
   head: ({ loaderData }) =>
     pageHead(
       "Work — web apps, dashboards & e-commerce case studies",
@@ -22,7 +29,12 @@ export const Route = createFileRoute("/work/")({
               {
                 "@context": "https://schema.org",
                 "@type": "ItemList",
-                itemListElement: loaderData.projects.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: absoluteUrl(`/work/${p.slug}`), name: p.title })),
+                itemListElement: loaderData.projects.map((p, i) => ({
+                  "@type": "ListItem",
+                  position: i + 1,
+                  url: absoluteUrl(`/work/${p.slug}`),
+                  name: p.title,
+                })),
               },
             ]
           : [],

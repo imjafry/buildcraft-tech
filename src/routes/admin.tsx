@@ -1,7 +1,6 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { AdminShell } from "@/components/admin/shell";
 import { NotConfigured } from "@/components/admin/auth";
-import { checkAdmin } from "@/components/admin/session";
 import { pageHead } from "@/lib/page-head";
 
 export const Route = createFileRoute("/admin")({
@@ -10,9 +9,12 @@ export const Route = createFileRoute("/admin")({
   ssr: false,
   head: () => pageHead("Studio admin", "Private administration.", true),
   beforeLoad: async ({ location }) => {
+    const { checkAdmin } = await import("@/components/admin/session");
     const result = await checkAdmin();
-    if (result.status === "signed-out") throw redirect({ to: "/admin/login", search: { redirect: location.href } });
-    if (result.status === "forbidden") throw redirect({ to: "/admin/login", search: { reason: "forbidden" } });
+    if (result.status === "signed-out")
+      throw redirect({ to: "/admin/login", search: { redirect: location.href } });
+    if (result.status === "forbidden")
+      throw redirect({ to: "/admin/login", search: { reason: "forbidden" } });
     return { admin: result };
   },
   component: function AdminLayout() {
@@ -20,5 +22,9 @@ export const Route = createFileRoute("/admin")({
     if (admin.status === "unconfigured") return <NotConfigured />;
     return <AdminShell email={admin.status === "admin" ? admin.email : ""} />;
   },
-  pendingComponent: () => <div className="ad-boot" role="status">Checking your session…</div>,
+  pendingComponent: () => (
+    <div className="ad-boot" role="status">
+      Checking your session…
+    </div>
+  ),
 });

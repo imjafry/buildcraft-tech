@@ -4,9 +4,10 @@ No website can be *guaranteed* the #1 Google spot — rankings depend on competi
 reputation earned over time. The code side is done; the steps below are what moves rankings.
 
 ## Already built into the site
-- Unique title, description, Open Graph and Twitter tags on every public page; canonical URLs pointing at `https://buildcraft.tech`.
-- Structured data (JSON-LD): ProfessionalService/organization + WebSite on the home page, BreadcrumbList on inner pages, CreativeWork on case studies.
-- `/sitemap.xml` (auto-generated from public pages and case studies) and `robots.txt` that blocks `/admin`.
+- Unique title, description, canonical, Open Graph (with a 1200×630 sharing image) and Twitter tags on every public page; editable per page in **Admin → SEO** and per case study in **Admin → Portfolio**.
+- Structured data (JSON-LD): ProfessionalService + WebSite on the home page, Person on About, Service entries on Services and the 24-hour challenge, FAQPage on the challenge page, ItemList on Work, CreativeWork + BreadcrumbList on case studies.
+- `/sitemap.xml` generated from the database (published case studies with images and last-modified dates; noindexed pages excluded) and `robots.txt` that blocks `/admin`.
+- Permanent redirects: managed in **Admin → SEO → Redirects**; renaming a published case study adds one automatically. The old placeholder URLs `/work/project-1…4` redirect to `/work`.
 - `/admin` pages are `noindex, nofollow`.
 - Server-rendered HTML, semantic headings, alt text, fast fonts, mobile-friendly layouts.
 - Cookie consent with **Google Consent Mode v2** (analytics/ads denied until the visitor agrees) and a `/privacy` page.

@@ -5,7 +5,9 @@ import { categoriesConfig } from "@/components/admin/resources";
 export const Route = createFileRoute("/admin/portfolio/categories")({
   component: () => (
     <>
-      <Link to="/admin/portfolio" className="ad-back">← Portfolio</Link>
+      <Link to="/admin/portfolio" className="ad-back">
+        ← Portfolio
+      </Link>
       <ResourcePage config={categoriesConfig} />
     </>
   ),

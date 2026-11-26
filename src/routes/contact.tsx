@@ -2,11 +2,11 @@ import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 import { ContactPage } from "@/components/site/contact";
 import { pageHead } from "@/lib/page-head";
-import { loadSiteData } from "@/lib/content/load";
+import { siteData } from "@/lib/content/site-data";
 
 export const Route = createFileRoute("/contact")({
   validateSearch: z.object({ service: z.string().max(80).optional().catch(undefined) }),
-  loader: () => loadSiteData(),
+  loader: () => siteData(),
   head: ({ loaderData }) =>
     pageHead(
       "Start a project",

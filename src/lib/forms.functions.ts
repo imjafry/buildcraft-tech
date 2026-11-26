@@ -9,21 +9,18 @@ export type FormResult =
   | { ok: true; stored: boolean; emailed: boolean; reference?: string; uploadToken?: string }
   | { ok: false; error: string };
 
-const knownMessages = [
-  "Too many submissions",
-  "Enter a valid email",
-  "Consent is required",
-];
+const knownMessages = ["Too many submissions", "Enter a valid email", "Consent is required"];
 function publicError(message: string | undefined, fallback: string) {
   if (message && knownMessages.some((m) => message.startsWith(m))) return message;
   return fallback;
 }
 
 export const submitInquiry = createServerFn({ method: "POST" })
-  .inputValidator(inquirySchema.extend({ website: z.string().max(200), startedAt: z.number() }))
+  .validator(inquirySchema.extend({ website: z.string().max(200), startedAt: z.number() }))
   .handler(async ({ data }): Promise<FormResult> => {
     // Bots fill the hidden field or submit instantly; answer as if it worked.
-    if (data.website || Date.now() - data.startedAt < MIN_FILL_MS) return { ok: true, stored: false, emailed: true };
+    if (data.website || Date.now() - data.startedAt < MIN_FILL_MS)
+      return { ok: true, stored: false, emailed: true };
     const { getSupabase } = await import("./supabase/client");
     const supabase = getSupabase();
     if (!supabase) return { ok: true, stored: false, emailed: false };
@@ -42,7 +39,13 @@ export const submitInquiry = createServerFn({ method: "POST" })
     });
     if (error) {
       console.error("[inquiry]", error.message);
-      return { ok: false, error: publicError(error.message, "We couldn’t save your inquiry. Please try again in a moment.") };
+      return {
+        ok: false,
+        error: publicError(
+          error.message,
+          "We couldn’t save your inquiry. Please try again in a moment.",
+        ),
+      };
     }
     const { emailConfig, sendEmail } = await import("./server/email.server");
     const config = emailConfig();
@@ -60,9 +63,10 @@ export const submitInquiry = createServerFn({ method: "POST" })
   });
 
 export const submitChallenge = createServerFn({ method: "POST" })
-  .inputValidator(challengeSchema.extend({ website: z.string().max(200), startedAt: z.number() }))
+  .validator(challengeSchema.extend({ website: z.string().max(200), startedAt: z.number() }))
   .handler(async ({ data }): Promise<FormResult> => {
-    if (data.website || Date.now() - data.startedAt < MIN_FILL_MS) return { ok: true, stored: false, emailed: true, reference: "BC-RECEIVED" };
+    if (data.website || Date.now() - data.startedAt < MIN_FILL_MS)
+      return { ok: true, stored: false, emailed: true, reference: "BC-RECEIVED" };
     const { getSupabase } = await import("./supabase/client");
     const supabase = getSupabase();
     if (!supabase) return { ok: true, stored: false, emailed: false };
@@ -84,7 +88,13 @@ export const submitChallenge = createServerFn({ method: "POST" })
     });
     if (error || !created || typeof created !== "object" || Array.isArray(created)) {
       console.error("[challenge]", error?.message);
-      return { ok: false, error: publicError(error?.message, "We couldn’t save your request. Please try again in a moment.") };
+      return {
+        ok: false,
+        error: publicError(
+          error?.message,
+          "We couldn’t save your request. Please try again in a moment.",
+        ),
+      };
     }
     const record = created as { id: string; reference: string; upload_token: string };
     const { emailConfig, sendEmail } = await import("./server/email.server");
@@ -108,5 +118,11 @@ export const submitChallenge = createServerFn({ method: "POST" })
       ]);
       emailed = adminStatus === "sent";
     }
-    return { ok: true, stored: true, emailed, reference: record.reference, uploadToken: record.upload_token };
+    return {
+      ok: true,
+      stored: true,
+      emailed,
+      reference: record.reference,
+      uploadToken: record.upload_token,
+    };
   });

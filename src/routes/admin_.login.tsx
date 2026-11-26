@@ -5,7 +5,10 @@ import { pageHead } from "@/lib/page-head";
 
 export const Route = createFileRoute("/admin_/login")({
   ssr: false,
-  validateSearch: z.object({ redirect: z.string().max(300).optional().catch(undefined), reason: z.string().max(40).optional().catch(undefined) }),
+  validateSearch: z.object({
+    redirect: z.string().max(300).optional().catch(undefined),
+    reason: z.string().max(40).optional().catch(undefined),
+  }),
   head: () => pageHead("Sign in", "Studio administration sign in.", true),
   component: function Login() {
     const { redirect, reason } = Route.useSearch();

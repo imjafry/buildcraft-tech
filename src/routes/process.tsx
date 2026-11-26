@@ -1,10 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ProcessPage } from "@/components/site/pages";
 import { pageHead } from "@/lib/page-head";
-import { loadSiteData } from "@/lib/content/load";
+import { siteData } from "@/lib/content/site-data";
 
 export const Route = createFileRoute("/process")({
-  loader: () => loadSiteData(),
+  loader: () => siteData(),
   head: ({ loaderData }) =>
     pageHead(
       "Process — from first idea to launch",

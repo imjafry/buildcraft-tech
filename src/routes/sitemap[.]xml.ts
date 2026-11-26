@@ -13,15 +13,33 @@ export const Route = createFileRoute("/sitemap.xml")({
         let hidden = new Set<string>();
         if (supabase) {
           const [p, seo] = await Promise.all([
-            supabase.from("portfolio_projects").select("slug,updated_at,cover_url,title").eq("status", "published").order("position"),
+            supabase
+              .from("portfolio_projects")
+              .select("slug,updated_at,cover_url,title")
+              .eq("status", "published")
+              .order("position"),
             supabase.from("seo_metadata").select("path,noindex").eq("noindex", true),
           ]);
           projects = p.data ?? [];
           hidden = new Set((seo.data ?? []).map((s) => s.path));
         }
         const entries = [
-          ...publicPaths.filter((path) => !hidden.has(path)).map((path) => ({ loc: absoluteUrl(path), priority: path === "/" ? "1.0" : path === "/privacy" ? "0.3" : "0.8", lastmod: "", image: "", title: "" })),
-          ...projects.map((p) => ({ loc: absoluteUrl(`/work/${p.slug}`), priority: "0.7", lastmod: p.updated_at.slice(0, 10), image: p.cover_url, title: p.title })),
+          ...publicPaths
+            .filter((path) => !hidden.has(path))
+            .map((path) => ({
+              loc: absoluteUrl(path),
+              priority: path === "/" ? "1.0" : path === "/privacy" ? "0.3" : "0.8",
+              lastmod: "",
+              image: "",
+              title: "",
+            })),
+          ...projects.map((p) => ({
+            loc: absoluteUrl(`/work/${p.slug}`),
+            priority: "0.7",
+            lastmod: p.updated_at.slice(0, 10),
+            image: p.cover_url,
+            title: p.title,
+          })),
         ];
         const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
@@ -32,7 +50,12 @@ ${entries
   )
   .join("\n")}
 </urlset>`;
-        return new Response(xml, { headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=900" } });
+        return new Response(xml, {
+          headers: {
+            "Content-Type": "application/xml; charset=utf-8",
+            "Cache-Control": "public, max-age=900",
+          },
+        });
       },
     },
   },

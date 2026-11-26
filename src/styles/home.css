@@ -67,6 +67,7 @@
   .hero-index a:nth-child(3) { padding-left: 0; }
 }
 @media (max-width: 560px) {
+  .hero-title { white-space: normal; font-size: clamp(2.4rem, 11.5vw, 3.4rem); }
   .hero-drawing { margin-top: -10px; }
   .hd-leader text { font-size: 15px; }
   .hd-dimension { display: none; }

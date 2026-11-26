@@ -28,7 +28,12 @@ export function ConsentBanner() {
     return () => window.removeEventListener(CONSENT_EVENT, reopen);
   }, []);
   const decide = (a: boolean, m: boolean) => {
-    applyConsent({ necessary: true, analytics: a, marketing: m, decidedAt: new Date().toISOString() });
+    applyConsent({
+      necessary: true,
+      analytics: a,
+      marketing: m,
+      decidedAt: new Date().toISOString(),
+    });
     setOpen(false);
   };
   return (
@@ -53,31 +58,61 @@ export function ConsentBanner() {
             <div className="consent-options">
               <label>
                 <input type="checkbox" checked disabled />
-                <span><strong>Necessary</strong> — keeps the site and your choices working.</span>
+                <span>
+                  <strong>Necessary</strong> — keeps the site and your choices working.
+                </span>
               </label>
               <label>
-                <input type="checkbox" checked={analytics} onChange={(e) => setAnalytics(e.target.checked)} />
-                <span><strong>Analytics</strong> — anonymous usage statistics.</span>
+                <input
+                  type="checkbox"
+                  checked={analytics}
+                  onChange={(e) => setAnalytics(e.target.checked)}
+                />
+                <span>
+                  <strong>Analytics</strong> — anonymous usage statistics.
+                </span>
               </label>
               <label>
-                <input type="checkbox" checked={marketing} onChange={(e) => setMarketing(e.target.checked)} />
-                <span><strong>Marketing</strong> — measuring advertising.</span>
+                <input
+                  type="checkbox"
+                  checked={marketing}
+                  onChange={(e) => setMarketing(e.target.checked)}
+                />
+                <span>
+                  <strong>Marketing</strong> — measuring advertising.
+                </span>
               </label>
             </div>
           )}
           <div className="consent-actions">
-            <button type="button" className="btn btn-primary btn-sm" onClick={() => decide(true, true)}>
+            <button
+              type="button"
+              className="btn btn-primary btn-sm"
+              onClick={() => decide(true, true)}
+            >
               Accept all
             </button>
-            <button type="button" className="btn btn-ghost btn-sm" onClick={() => decide(false, false)}>
+            <button
+              type="button"
+              className="btn btn-ghost btn-sm"
+              onClick={() => decide(false, false)}
+            >
               Reject optional
             </button>
             {custom ? (
-              <button type="button" className="btn btn-ghost btn-sm" onClick={() => decide(analytics, marketing)}>
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                onClick={() => decide(analytics, marketing)}
+              >
                 Save choices
               </button>
             ) : (
-              <button type="button" className="btn btn-quiet btn-sm" onClick={() => setCustom(true)}>
+              <button
+                type="button"
+                className="btn btn-quiet btn-sm"
+                onClick={() => setCustom(true)}
+              >
                 Choose
               </button>
             )}

@@ -13,7 +13,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { loadSiteData } from "@/lib/content/load";
+import { siteData } from "@/lib/content/site-data";
 import { SiteProvider } from "@/components/site/site-context";
 import { PublicLayout } from "@/components/site/shell";
 import { ConsentBanner } from "@/components/site/consent-banner";
@@ -27,8 +27,12 @@ function NotFoundComponent() {
       <h1 className="display">This page isn’t here.</h1>
       <p className="lede">The address may have changed, or the page was never published.</p>
       <div className="not-found-actions">
-        <Link to="/" className="btn btn-primary">Go to the homepage</Link>
-        <Link to="/work" className="btn btn-ghost">See the work</Link>
+        <Link to="/" className="btn btn-primary">
+          Go to the homepage
+        </Link>
+        <Link to="/work" className="btn btn-ghost">
+          See the work
+        </Link>
       </div>
     </section>
   );
@@ -44,7 +48,9 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
     <section className="wrap not-found">
       <p className="mono">Error</p>
       <h1 className="display">This page didn’t load.</h1>
-      <p className="lede">Something went wrong on our side. Try again, or go back to the homepage.</p>
+      <p className="lede">
+        Something went wrong on our side. Try again, or go back to the homepage.
+      </p>
       <div className="not-found-actions">
         <button
           type="button"
@@ -56,27 +62,38 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
         >
           Try again
         </button>
-        <a href="/" className="btn btn-ghost">Go to the homepage</a>
+        <a href="/" className="btn btn-ghost">
+          Go to the homepage
+        </a>
       </div>
     </section>
   );
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  loader: () => loadSiteData(),
+  loader: () => siteData(),
   head: () => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { title: "BuildCraft — Digital product engineering studio" },
-      { name: "description", content: "Independent engineering studio building web applications, dashboards, e-commerce and APIs for startups and brands worldwide." },
+      {
+        name: "description",
+        content:
+          "Independent engineering studio building web applications, dashboards, e-commerce and APIs for startups and brands worldwide.",
+      },
       { name: "author", content: "Jafry Mondol Deep" },
       { name: "theme-color", content: "#131315" },
       { name: "color-scheme", content: "dark" },
       { property: "og:site_name", content: "BuildCraft" },
       { property: "og:locale", content: "en_US" },
       ...(import.meta.env["VITE_GOOGLE_SITE_VERIFICATION"]
-        ? [{ name: "google-site-verification", content: String(import.meta.env["VITE_GOOGLE_SITE_VERIFICATION"]) }]
+        ? [
+            {
+              name: "google-site-verification",
+              content: String(import.meta.env["VITE_GOOGLE_SITE_VERIFICATION"]),
+            },
+          ]
         : []),
     ],
     scripts: [
@@ -142,4 +159,3 @@ function RootComponent() {
     </QueryClientProvider>
   );
 }
-

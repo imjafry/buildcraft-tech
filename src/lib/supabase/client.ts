@@ -1,5 +1,6 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "./database.types";
+import { ADMIN_AUTH_STORAGE_KEY } from "./auth-attacher";
 
 export type TypedClient = SupabaseClient<Database>;
 
@@ -37,7 +38,7 @@ export function getSupabase(): TypedClient | null {
           persistSession: isBrowser,
           autoRefreshToken: isBrowser,
           detectSessionInUrl: isBrowser,
-          storageKey: "buildcraft-admin-auth",
+          storageKey: ADMIN_AUTH_STORAGE_KEY,
         },
       })
     : null;
@@ -52,7 +53,10 @@ export function isSupabaseConfigured() {
 
 export function requireSupabase(): TypedClient {
   const supabase = getSupabase();
-  if (!supabase) throw new Error("Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY.");
+  if (!supabase)
+    throw new Error(
+      "Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY.",
+    );
   return supabase;
 }
 

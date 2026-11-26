@@ -10,5 +10,13 @@ export function Wordmark({ className = "" }: { className?: string }) {
 }
 
 export function BrandCube({ size = 28 }: { size?: number }) {
-  return <img src="/brand/buildcraft-icon.png" alt="" width={size} height={Math.round((size * 183) / 160)} decoding="async" />;
+  return (
+    <img
+      src="/brand/buildcraft-icon.png"
+      alt=""
+      width={size}
+      height={Math.round((size * 183) / 160)}
+      decoding="async"
+    />
+  );
 }

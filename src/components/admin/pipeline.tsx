@@ -14,15 +14,30 @@ export function PipelinePage() {
   const { data, isLoading, error } = useQuery({
     queryKey: ["leads", "pipeline"],
     queryFn: async () => {
-      const { data: rows, error: e } = await db().from("leads").select("*").order("updated_at", { ascending: false }).limit(500);
+      const { data: rows, error: e } = await db()
+        .from("leads")
+        .select("*")
+        .order("updated_at", { ascending: false })
+        .limit(500);
       if (e) throw new Error(friendlyError(e));
       return rows;
     },
   });
   const move = async (lead: Row<"leads">, stage: string) => {
     if (lead.stage === stage) return;
-    qc.setQueryData<Row<"leads">[]>(["leads", "pipeline"], (rows) => rows?.map((r) => (r.id === lead.id ? { ...r, stage: stage as Row<"leads">["stage"] } : r)));
-    const { error: e } = await db().from("leads").update({ stage: stage as Row<"leads">["stage"], activities: [...lead.activities, `Moved to ${stage} on ${new Date().toISOString().slice(0, 10)}`] }).eq("id", lead.id);
+    qc.setQueryData<Row<"leads">[]>(["leads", "pipeline"], (rows) =>
+      rows?.map((r) => (r.id === lead.id ? { ...r, stage: stage as Row<"leads">["stage"] } : r)),
+    );
+    const { error: e } = await db()
+      .from("leads")
+      .update({
+        stage: stage as Row<"leads">["stage"],
+        activities: [
+          ...lead.activities,
+          `Moved to ${stage} on ${new Date().toISOString().slice(0, 10)}`,
+        ],
+      })
+      .eq("id", lead.id);
     if (e) toast.error(friendlyError(e));
     else toast.success(`${lead.name} → ${stage}`);
     void qc.invalidateQueries({ queryKey: ["leads"] });
@@ -37,25 +52,61 @@ export function PipelinePage() {
   };
   return (
     <>
-      <PageHeader title="Pipeline" description="Leads by stage. Drag cards between columns or use the stage menu on each card." />
-      {isLoading ? <SkeletonRows /> : error ? <ErrorNote error={(error as Error).message} /> : (
+      <PageHeader
+        title="Pipeline"
+        description="Leads by stage. Drag cards between columns or use the stage menu on each card."
+      />
+      {isLoading ? (
+        <SkeletonRows />
+      ) : error ? (
+        <ErrorNote error={(error as Error).message} />
+      ) : (
         <div className="ad-board">
           {leadStages.map((stage) => {
             const cards = (data ?? []).filter((l) => l.stage === stage);
             const value = cards.reduce((s, l) => s + Number(l.value), 0);
             return (
-              <section key={stage} className="ad-column" data-over={over === stage || undefined} onDragOver={(e) => { e.preventDefault(); setOver(stage); }} onDragLeave={() => setOver(null)} onDrop={(e) => onDrop(e, stage)} aria-label={`${stage}: ${cards.length} leads`}>
-                <header><h2>{stage}</h2><span>{cards.length}{value ? ` · ${fmtMoney(value)}` : ""}</span></header>
+              <section
+                key={stage}
+                className="ad-column"
+                data-over={over === stage || undefined}
+                onDragOver={(e) => {
+                  e.preventDefault();
+                  setOver(stage);
+                }}
+                onDragLeave={() => setOver(null)}
+                onDrop={(e) => onDrop(e, stage)}
+                aria-label={`${stage}: ${cards.length} leads`}
+              >
+                <header>
+                  <h2>{stage}</h2>
+                  <span>
+                    {cards.length}
+                    {value ? ` · ${fmtMoney(value)}` : ""}
+                  </span>
+                </header>
                 <ul>
                   {cards.map((l) => (
-                    <li key={l.id} draggable onDragStart={(e) => e.dataTransfer.setData("text/plain", l.id)} className="ad-card-mini">
-                      <Link to="/admin/leads" search={{ edit: l.id }} className="ad-link"><strong>{l.name}</strong></Link>
+                    <li
+                      key={l.id}
+                      draggable
+                      onDragStart={(e) => e.dataTransfer.setData("text/plain", l.id)}
+                      className="ad-card-mini"
+                    >
+                      <Link to="/admin/leads" search={{ edit: l.id }} className="ad-link">
+                        <strong>{l.name}</strong>
+                      </Link>
                       <small>{l.company || l.email}</small>
-                      <small>{l.service || l.source}{l.follow_up ? ` · follow up ${fmtDate(l.follow_up)}` : ""}</small>
+                      <small>
+                        {l.service || l.source}
+                        {l.follow_up ? ` · follow up ${fmtDate(l.follow_up)}` : ""}
+                      </small>
                       <label>
                         <span className="sr-only">Stage for {l.name}</span>
                         <select value={l.stage} onChange={(e) => void move(l, e.target.value)}>
-                          {leadStages.map((s) => <option key={s}>{s}</option>)}
+                          {leadStages.map((s) => (
+                            <option key={s}>{s}</option>
+                          ))}
                         </select>
                       </label>
                     </li>

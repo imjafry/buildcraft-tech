@@ -12,10 +12,16 @@ interface PageHeadOptions {
   imageAlt?: string | undefined;
 }
 
-const clip = (value: string, max: number) => (value.length > max ? `${value.slice(0, max - 1).trimEnd()}…` : value);
+const clip = (value: string, max: number) =>
+  value.length > max ? `${value.slice(0, max - 1).trimEnd()}…` : value;
 
 /** Builds title, description, canonical, Open Graph, Twitter and JSON-LD tags for a route. */
-export function pageHead(title: string, description: string, privatePage = false, options: PageHeadOptions = {}) {
+export function pageHead(
+  title: string,
+  description: string,
+  privatePage = false,
+  options: PageHeadOptions = {},
+) {
   const seo = options.seo;
   const baseTitle = seo?.title || title;
   const fullTitle = baseTitle.includes("BuildCraft") ? baseTitle : `${baseTitle} — BuildCraft`;
@@ -26,7 +32,9 @@ export function pageHead(title: string, description: string, privatePage = false
   const noindex = privatePage || seo?.noindex;
   const jsonLd = [
     ...(options.jsonLd ?? []),
-    ...(options.path && options.breadcrumb ? [breadcrumbJsonLd([{ name: options.breadcrumb, path: options.path }])] : []),
+    ...(options.path && options.breadcrumb
+      ? [breadcrumbJsonLd([{ name: options.breadcrumb, path: options.path }])]
+      : []),
   ];
   return {
     meta: [
@@ -42,9 +50,13 @@ export function pageHead(title: string, description: string, privatePage = false
       { name: "twitter:title", content: seo?.ogTitle || fullTitle },
       { name: "twitter:description", content: seo?.ogDescription || desc },
       { name: "twitter:image", content: image },
-      ...(noindex ? [{ name: "robots", content: "noindex, nofollow" }] : [{ name: "robots", content: "index, follow, max-image-preview:large" }]),
+      ...(noindex
+        ? [{ name: "robots", content: "noindex, nofollow" }]
+        : [{ name: "robots", content: "index, follow, max-image-preview:large" }]),
     ],
     links: canonical && !noindex ? [{ rel: "canonical", href: canonical }] : [],
-    scripts: noindex ? [] : jsonLd.map((data) => ({ type: "application/ld+json", children: JSON.stringify(data) })),
+    scripts: noindex
+      ? []
+      : jsonLd.map((data) => ({ type: "application/ld+json", children: JSON.stringify(data) })),
   };
 }

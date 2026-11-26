@@ -31,8 +31,13 @@ export function buildWeb3FormsPayload(inquiry: Inquiry, accessKey: string) {
 export const web3FormsSubmitter: InquirySubmitter = {
   async submit(inquiry) {
     const accessKey =
-      (import.meta.env['VITE_WEB3FORMS_ACCESS_KEY'] as string | undefined) ?? WEB3FORMS_PUBLIC_ACCESS_KEY;
-    if (!accessKey) return { ok: false, error: "The contact form isn't configured yet. Please email us directly." };
+      (import.meta.env["VITE_WEB3FORMS_ACCESS_KEY"] as string | undefined) ??
+      WEB3FORMS_PUBLIC_ACCESS_KEY;
+    if (!accessKey)
+      return {
+        ok: false,
+        error: "The contact form isn't configured yet. Please email us directly.",
+      };
     try {
       const response = await fetch(WEB3FORMS_ENDPOINT, {
         method: "POST",
@@ -49,13 +54,25 @@ export const web3FormsSubmitter: InquirySubmitter = {
 };
 
 /** Sends any flat set of fields through Web3Forms (fallback delivery when the database is not configured). */
-export async function sendWeb3Forms(subject: string, replyTo: string, fields: Record<string, string>): Promise<SubmissionResult> {
-  const accessKey = (import.meta.env["VITE_WEB3FORMS_ACCESS_KEY"] as string | undefined) ?? WEB3FORMS_PUBLIC_ACCESS_KEY;
+export async function sendWeb3Forms(
+  subject: string,
+  replyTo: string,
+  fields: Record<string, string>,
+): Promise<SubmissionResult> {
+  const accessKey =
+    (import.meta.env["VITE_WEB3FORMS_ACCESS_KEY"] as string | undefined) ??
+    WEB3FORMS_PUBLIC_ACCESS_KEY;
   try {
     const response = await fetch(WEB3FORMS_ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ access_key: accessKey, subject, from_name: "BuildCraft website", replyto: replyTo, ...fields }),
+      body: JSON.stringify({
+        access_key: accessKey,
+        subject,
+        from_name: "BuildCraft website",
+        replyto: replyTo,
+        ...fields,
+      }),
     });
     const result = (await response.json().catch(() => null)) as { success?: boolean } | null;
     if (response.ok && result?.success) return { ok: true };

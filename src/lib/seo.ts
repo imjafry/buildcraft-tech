@@ -3,7 +3,8 @@ import type { SiteSettings } from "@/lib/content/types";
 
 export const SITE_URL = "https://buildcraft.tech";
 export const DEFAULT_OG_IMAGE = "/og/buildcraft-og.png";
-export const absoluteUrl = (path = "/") => (/^https?:\/\//.test(path) ? path : `${SITE_URL}${path === "/" ? "" : path}`);
+export const absoluteUrl = (path = "/") =>
+  /^https?:\/\//.test(path) ? path : `${SITE_URL}${path === "/" ? "" : path}`;
 
 export function personJsonLd(site: SiteSettings = defaultSite) {
   return {
@@ -31,9 +32,22 @@ export function organizationJsonLdFor(site: SiteSettings = defaultSite) {
     description: site.description,
     founder: { "@id": `${SITE_URL}/#founder` },
     ...(site.email ? { email: site.email } : {}),
-    address: { "@type": "PostalAddress", addressLocality: site.location.split(",")[0]?.trim(), addressCountry: "BD" },
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: site.location.split(",")[0]?.trim(),
+      addressCountry: "BD",
+    },
     areaServed: "Worldwide",
-    knowsAbout: ["Web application development", "SaaS development", "Admin dashboards", "E-commerce development", "API development", "React", "Next.js", "Node.js"],
+    knowsAbout: [
+      "Web application development",
+      "SaaS development",
+      "Admin dashboards",
+      "E-commerce development",
+      "API development",
+      "React",
+      "Next.js",
+      "Node.js",
+    ],
     sameAs: site.socials.map((l) => l.href),
   };
 }
@@ -63,4 +77,13 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
 }
 
 /** Public routes listed in the sitemap (project pages are added from the database). */
-export const publicPaths = ["/", "/work", "/services", "/process", "/about", "/24-hour-challenge", "/contact", "/privacy"];
+export const publicPaths = [
+  "/",
+  "/work",
+  "/services",
+  "/process",
+  "/about",
+  "/24-hour-challenge",
+  "/contact",
+  "/privacy",
+];

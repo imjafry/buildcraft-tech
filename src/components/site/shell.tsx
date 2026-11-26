@@ -75,13 +75,21 @@ export function SiteHeader() {
                 const active = isActive(pathname, item.href);
                 return (
                   <li key={item.href}>
-                    <Link to={item.href} className="site-nav-link" activeOptions={{ exact: item.href === "/" }}>
+                    <Link
+                      to={item.href}
+                      className="site-nav-link"
+                      activeOptions={{ exact: item.href === "/" }}
+                    >
                       {item.label}
                       {active && (
                         <motion.span
                           className="site-nav-marker"
                           layoutId="nav-marker"
-                          transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 34 }}
+                          transition={
+                            reduced
+                              ? { duration: 0 }
+                              : { type: "spring", stiffness: 420, damping: 34 }
+                          }
                         />
                       )}
                     </Link>
@@ -91,7 +99,12 @@ export function SiteHeader() {
             </ul>
           </nav>
           <div className="site-header-actions">
-            <button type="button" className="palette-trigger" onClick={() => setPaletteOpen(true)} aria-label="Search pages (Ctrl or Cmd + K)">
+            <button
+              type="button"
+              className="palette-trigger"
+              onClick={() => setPaletteOpen(true)}
+              aria-label="Search pages (Ctrl or Cmd + K)"
+            >
               <Search aria-hidden="true" />
               <kbd>⌘K</kbd>
             </button>
@@ -126,12 +139,20 @@ export function SiteHeader() {
                         </div>
                         <nav className="wrap mobile-menu-nav" aria-label="Mobile">
                           <ul>
-                            {[{ label: "Home", href: "/" }, ...navigation, { label: "Contact", href: "/contact" }].map((item, i) => (
+                            {[
+                              { label: "Home", href: "/" },
+                              ...navigation,
+                              { label: "Contact", href: "/contact" },
+                            ].map((item, i) => (
                               <motion.li
                                 key={item.href}
                                 initial={reduced ? false : { opacity: 0, y: 28 }}
                                 animate={{ opacity: 1, y: 0 }}
-                                transition={{ delay: 0.18 + i * 0.05, duration: 0.6, ease: easeOut }}
+                                transition={{
+                                  delay: 0.18 + i * 0.05,
+                                  duration: 0.6,
+                                  ease: easeOut,
+                                }}
                               >
                                 <Link to={item.href} activeOptions={{ exact: item.href === "/" }}>
                                   {item.label}
@@ -142,11 +163,18 @@ export function SiteHeader() {
                           </ul>
                         </nav>
                         <div className="wrap mobile-menu-foot">
-                          <p className="availability" data-open={site.availabilityOpen || undefined}>
+                          <p
+                            className="availability"
+                            data-open={site.availabilityOpen || undefined}
+                          >
                             <span aria-hidden="true" />
                             {site.availability}
                           </p>
-                          {site.email && <a href={`mailto:${site.email}`} className="text-link">{site.email}</a>}
+                          {site.email && (
+                            <a href={`mailto:${site.email}`} className="text-link">
+                              {site.email}
+                            </a>
+                          )}
                         </div>
                       </motion.div>
                     </Dialog.Content>
@@ -162,7 +190,13 @@ export function SiteHeader() {
   );
 }
 
-function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
+function CommandPalette({
+  open,
+  onOpenChange,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}) {
   const { navigation, services, projects } = useSite();
   const [query, setQuery] = useState("");
   const [index, setIndex] = useState(0);
@@ -178,7 +212,9 @@ function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenChange: (
     ],
     [navigation, services, projects],
   );
-  const results = items.filter((item) => item.label.toLowerCase().includes(query.trim().toLowerCase()));
+  const results = items.filter((item) =>
+    item.label.toLowerCase().includes(query.trim().toLowerCase()),
+  );
   useEffect(() => setIndex(0), [query, open]);
   const go = (href: string) => {
     onOpenChange(false);
@@ -204,8 +240,14 @@ function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenChange: (
               aria-activedescendant={results[index] ? `palette-${index}` : undefined}
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={(e) => {
-                if (e.key === "ArrowDown") { e.preventDefault(); setIndex((i) => Math.min(i + 1, results.length - 1)); }
-                if (e.key === "ArrowUp") { e.preventDefault(); setIndex((i) => Math.max(i - 1, 0)); }
+                if (e.key === "ArrowDown") {
+                  e.preventDefault();
+                  setIndex((i) => Math.min(i + 1, results.length - 1));
+                }
+                if (e.key === "ArrowUp") {
+                  e.preventDefault();
+                  setIndex((i) => Math.max(i - 1, 0));
+                }
                 if (e.key === "Enter" && results[index]) go(results[index].href);
               }}
             />
@@ -266,18 +308,28 @@ export function SiteFooter() {
           <nav aria-label="Footer">
             <h3>Studio</h3>
             <ul>
-              <li><Link to="/">Home</Link></li>
+              <li>
+                <Link to="/">Home</Link>
+              </li>
               {navigation.map((n) => (
-                <li key={n.href}><Link to={n.href}>{n.label}</Link></li>
+                <li key={n.href}>
+                  <Link to={n.href}>{n.label}</Link>
+                </li>
               ))}
-              <li><Link to="/contact">Contact</Link></li>
+              <li>
+                <Link to="/contact">Contact</Link>
+              </li>
             </ul>
           </nav>
           <div>
             <h3>Services</h3>
             <ul>
               {services.map((s) => (
-                <li key={s.slug}><Link to="/services" hash={s.slug}>{s.title}</Link></li>
+                <li key={s.slug}>
+                  <Link to="/services" hash={s.slug}>
+                    {s.title}
+                  </Link>
+                </li>
               ))}
             </ul>
           </div>
@@ -295,7 +347,9 @@ export function SiteFooter() {
           </div>
         </div>
         <div className="footer-legal">
-          <span>© {year} {site.name} · {site.founder}</span>
+          <span>
+            © {year} {site.name} · {site.founder}
+          </span>
           <Link to="/privacy">Privacy</Link>
         </div>
       </div>
@@ -305,18 +359,21 @@ export function SiteFooter() {
 
 export function PublicLayout({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const main = useRef<HTMLDivElement>(null);
+  const main = useRef<HTMLElement>(null);
   // Move focus to the page on client navigation so screen readers announce the new page.
   useEffect(() => {
-    if (main.current && document.activeElement !== document.body) main.current.focus({ preventScroll: true });
+    if (main.current && document.activeElement !== document.body)
+      main.current.focus({ preventScroll: true });
   }, [pathname]);
   return (
     <div className="site">
-      <a href="#main" className="skip-link">Skip to content</a>
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
       <SiteHeader />
-      <div id="main" ref={main} tabIndex={-1} className="site-main">
+      <main id="main" ref={main} tabIndex={-1} className="site-main">
         {children}
-      </div>
+      </main>
       <SiteFooter />
     </div>
   );

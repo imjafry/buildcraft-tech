@@ -1,11 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ChallengePage } from "@/components/site/challenge";
 import { pageHead } from "@/lib/page-head";
-import { loadSiteData } from "@/lib/content/load";
+import { siteData } from "@/lib/content/site-data";
 import { SITE_URL, absoluteUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/24-hour-challenge")({
-  loader: () => loadSiteData(),
+  loader: () => siteData(),
   head: ({ loaderData }) => {
     const faqs = (loaderData?.faqs ?? []).filter((f) => f.scope === "challenge");
     return pageHead(
@@ -28,11 +28,17 @@ export const Route = createFileRoute("/24-hour-challenge")({
             areaServed: "Worldwide",
           },
           ...(faqs.length
-            ? [{
-                "@context": "https://schema.org",
-                "@type": "FAQPage",
-                mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })),
-              }]
+            ? [
+                {
+                  "@context": "https://schema.org",
+                  "@type": "FAQPage",
+                  mainEntity: faqs.map((f) => ({
+                    "@type": "Question",
+                    name: f.question,
+                    acceptedAnswer: { "@type": "Answer", text: f.answer },
+                  })),
+                },
+              ]
             : []),
         ],
       },

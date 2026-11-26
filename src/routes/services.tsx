@@ -1,11 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicesPage } from "@/components/site/pages";
 import { pageHead } from "@/lib/page-head";
-import { loadSiteData } from "@/lib/content/load";
+import { siteData } from "@/lib/content/site-data";
 import { SITE_URL, absoluteUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/services")({
-  loader: () => loadSiteData(),
+  loader: () => siteData(),
   head: ({ loaderData }) =>
     pageHead(
       "Services — web apps, dashboards, e-commerce & APIs",

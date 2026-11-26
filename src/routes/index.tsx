@@ -2,10 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { HomePage } from "@/components/site/home";
 import { pageHead } from "@/lib/page-head";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
-import { loadSiteData } from "@/lib/content/load";
+import { siteData } from "@/lib/content/site-data";
 
 export const Route = createFileRoute("/")({
-  loader: () => loadSiteData(),
+  loader: () => siteData(),
   head: ({ loaderData }) =>
     pageHead(
       "Digital product engineering studio",
