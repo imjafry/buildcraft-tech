@@ -1,6 +1,6 @@
 # BuildCraft — setup, operations and deployment
 
-Stack: TanStack Start (React 19, SSR, server functions) on Vite, deployed by Lovable as a Cloudflare worker through nitro. Supabase provides Postgres, Auth, Storage and row-level security. There is no other backend.
+Stack: TanStack Start (React 19, SSR, server functions) on Vite, deployed as a Cloudflare worker through nitro. Supabase provides Postgres, Auth, Storage and row-level security. There is no other backend.
 
 ## 1. Environment variables
 
@@ -21,7 +21,7 @@ Optional:
 | `VITE_WEB3FORMS_ACCESS_KEY` | Contact-form email fallback (a public key is already built in). |
 | `VITE_GA_MEASUREMENT_ID`, `VITE_GOOGLE_SITE_VERIFICATION` | Analytics after consent; Search Console verification. |
 
-The app never needs the Supabase service-role key. The repository’s `.env` is managed by Lovable Cloud and is left untouched; `.env.local` is never created.
+The app never needs the Supabase service-role key for normal operation. Keep secrets in `.env` (not committed).
 
 When Supabase variables are missing the public site still renders from the built-in content in `src/data/defaults.ts`, the contact form falls back to Web3Forms email, and `/admin` shows a “Connect Supabase” screen.
 
@@ -40,7 +40,7 @@ supabase link --project-ref <ref>
 supabase db push
 ```
 
-or paste each file into the SQL editor in order. On Lovable Cloud, apply them from the Lovable editor. Afterwards regenerate types with `supabase gen types typescript --linked > src/lib/supabase/database.types.ts` (the committed file was generated from the same migrations).
+or paste each file into the SQL editor in order. Afterwards regenerate types with `supabase gen types typescript --linked > src/lib/supabase/database.types.ts` (the committed file was generated from the same migrations).
 
 ### Create the first administrator
 
@@ -99,7 +99,7 @@ python3 scripts/e2e/run.py                           # 27 end-to-end checks (Pla
 
 ## 5. Deploying
 
-The project deploys through Lovable (Cloudflare worker build via nitro). After merging:
+The project builds as a Cloudflare worker through nitro. After merging:
 
 1. Set the environment variables above in the hosting environment.
 2. Apply the migrations and create your admin user.

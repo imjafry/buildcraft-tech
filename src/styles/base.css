@@ -105,3 +105,6 @@
 
 /* ---------- reveal (motion handled by framer; this is the no-JS/initial state guard) ---------- */
 .no-js-visible { opacity: 1 !important; transform: none !important; }
+
+/* Hosting proxies sometimes inject an “Edit with Lovable” badge — never show it. */
+#lovable-badge { display: none !important; }

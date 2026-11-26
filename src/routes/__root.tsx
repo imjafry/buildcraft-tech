@@ -9,16 +9,18 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
 import { siteData } from "@/lib/content/site-data";
 import { SiteProvider } from "@/components/site/site-context";
 import { PublicLayout } from "@/components/site/shell";
 import { ConsentBanner } from "@/components/site/consent-banner";
 import { revealScript } from "@/components/site/motion";
 import { Toaster } from "@/components/ui/sonner";
+
+/** Strip host-injected “Edit with Lovable” badge if the edge proxy inserts it. */
+const stripHostBadgeScript = `(()=>{const r=()=>{document.getElementById("lovable-badge")?.remove()};r();new MutationObserver(r).observe(document.documentElement,{childList:true,subtree:true})})();`;
 
 function NotFoundComponent() {
   return (
@@ -41,9 +43,6 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
-  useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
   return (
     <section className="wrap not-found">
       <p className="mono">Error</p>
@@ -97,6 +96,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         : []),
     ],
     scripts: [
+      { children: stripHostBadgeScript },
       { children: revealScript },
       {
         children:
