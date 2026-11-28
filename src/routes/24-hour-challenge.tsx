@@ -10,7 +10,7 @@ export const Route = createFileRoute("/24-hour-challenge")({
     const faqs = (loaderData?.faqs ?? []).filter((f) => f.scope === "challenge");
     return pageHead(
       "24-hour website redesign challenge",
-      "Submit your website. Once your request is accepted and the brief is complete, BuildCraft designs a redesigned website concept within 24 hours and sends you a private preview.",
+      "Submit your website. Once your request is accepted and the brief is complete, BuildCraft designs a redesign concept within 24 hours and sends a private preview.",
       false,
       {
         path: "/24-hour-challenge",

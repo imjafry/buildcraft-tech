@@ -51,3 +51,13 @@ export function applyConsent(choice: ConsentChoice) {
     gtag("config", id, { anonymize_ip: true });
   }
 }
+
+/**
+ * Sends a GA4 event through gtag. Events only leave the browser once the visitor has granted
+ * analytics consent (GA4 is loaded only then); before that they queue in the dataLayer.
+ * Never pass personal data (names, emails, messages) as parameters.
+ */
+export function trackEvent(name: string, params: Record<string, string | number> = {}) {
+  if (typeof window === "undefined" || typeof window.gtag !== "function") return;
+  window.gtag("event", name, params);
+}

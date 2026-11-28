@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Loader2 } from "lucide-reac
 import { emptyInquiry, inquirySchema, type Inquiry } from "@/lib/inquiry";
 import { inquiryFingerprint, web3FormsSubmitter } from "@/lib/inquiry-submission";
 import { submitInquiry } from "@/lib/forms.functions";
+import { trackEvent } from "@/lib/consent";
 import {
   inquiryBudgetOptions,
   inquiryServiceOptions,
@@ -110,6 +111,8 @@ export function ContactPage({ service }: { service?: string | undefined }) {
       }
       sent.current.add(fingerprint);
       setDone(true);
+      // Counted only after the inquiry was accepted by the server or delivered by email.
+      trackEvent("generate_lead", { form_name: "project_inquiry" });
     } catch (error) {
       setSubmitError(
         error instanceof Error ? error.message : "We couldn’t send your inquiry. Please try again.",

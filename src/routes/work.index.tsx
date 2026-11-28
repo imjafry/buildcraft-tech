@@ -17,7 +17,7 @@ export const Route = createFileRoute("/work/")({
   loader: () => siteData(),
   head: ({ loaderData }) =>
     pageHead(
-      "Work — web apps, dashboards & e-commerce case studies",
+      "Case studies — web apps, websites & e-commerce",
       "Case studies of web applications, SaaS platforms, admin dashboards, e-commerce stores and APIs engineered by BuildCraft.",
       false,
       {

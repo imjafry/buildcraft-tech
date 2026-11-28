@@ -6,6 +6,7 @@ import { ArrowUpRight, Menu, Search, X } from "lucide-react";
 import { Wordmark } from "./brand";
 import { useSite } from "./site-context";
 import { easeOut } from "./motion";
+import { trackEvent } from "@/lib/consent";
 
 function isActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
@@ -360,6 +361,20 @@ export function SiteFooter() {
 export function PublicLayout({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const main = useRef<HTMLElement>(null);
+  // Conversion signals for GA4: email link clicks and "start a project" CTA clicks.
+  // Clicks are intent, not leads — successful form submissions send `generate_lead`.
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      const link = (event.target as Element | null)?.closest?.("a[href]");
+      if (!link) return;
+      const href = link.getAttribute("href") ?? "";
+      if (href.startsWith("mailto:")) trackEvent("contact_email_click");
+      else if (href === "/contact" || href.startsWith("/contact?"))
+        trackEvent("start_project_click", { link_path: window.location.pathname });
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
   // Move focus to the page on client navigation so screen readers announce the new page.
   useEffect(() => {
     if (main.current && document.activeElement !== document.body)

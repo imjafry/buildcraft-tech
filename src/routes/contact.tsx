@@ -9,8 +9,8 @@ export const Route = createFileRoute("/contact")({
   loader: () => siteData(),
   head: ({ loaderData }) =>
     pageHead(
-      "Start a project",
-      "Tell BuildCraft about your web application, SaaS, dashboard, e-commerce or API project — goals, budget and timeline — and hear back from the engineer who would build it.",
+      "Start a web app, SaaS or e-commerce project",
+      "Tell BuildCraft about your web app, SaaS, dashboard, e-commerce or API project — goals, budget, timeline — and hear back from the engineer who would build it.",
       false,
       { path: "/contact", breadcrumb: "Contact", seo: loaderData?.seo["/contact"] },
     ),

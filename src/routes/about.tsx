@@ -8,8 +8,8 @@ export const Route = createFileRoute("/about")({
   loader: () => siteData(),
   head: ({ loaderData }) =>
     pageHead(
-      "About — Jafry Mondol Deep, senior full-stack engineer",
-      "Jafry Mondol Deep builds web and mobile products with React, Next.js, React Native and AI. Seven years of engineering, Top Rated on Upwork, founder of BuildCraft.",
+      "About Jafry Mondol Deep, senior full-stack engineer",
+      "Jafry Mondol Deep builds web and mobile products with React, Next.js, React Native and AI. 7+ years of engineering, Top Rated on Upwork, founder of BuildCraft.",
       false,
       {
         path: "/about",
