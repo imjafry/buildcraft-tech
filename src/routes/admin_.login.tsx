@@ -10,6 +10,11 @@ export const Route = createFileRoute("/admin_/login")({
     reason: z.string().max(40).optional().catch(undefined),
   }),
   head: () => pageHead("Sign in", "Studio administration sign in.", true),
+  pendingComponent: () => (
+    <div className="ad-boot" role="status">
+      Loading sign in…
+    </div>
+  ),
   component: function Login() {
     const { redirect, reason } = Route.useSearch();
     return <LoginPage redirect={redirect} reason={reason} />;

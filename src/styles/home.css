@@ -235,16 +235,139 @@
 .reviews-controls .mono { margin-right: auto; color: var(--muted-foreground); }
 .reviews-controls button:disabled { opacity: 0.35; cursor: default; }
 
-/* ================= Studio ================= */
-.studio-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
-.studio-portrait > img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; filter: grayscale(0.2) contrast(1.05); }
-.studio-mark { aspect-ratio: 4 / 5; display: grid; place-items: center; border: 1px solid var(--border-soft); border-radius: 6px; background: radial-gradient(circle at 50% 45%, var(--primary-dim), transparent 60%); }
-.studio-copy { display: grid; gap: 22px; justify-items: start; }
-.studio-sign { display: flex; flex-direction: column; gap: 2px; }
-.studio-sign span { color: var(--muted-foreground); font-size: var(--t-sm); }
-@media (max-width: 760px) {
+/* ================= Studio (animated mark — portrait stays on /about) ================= */
+.studio {
+  position: relative;
+  overflow: clip;
+  padding-block: clamp(48px, 8vw, 112px);
+}
+.studio::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 55% 70% at 88% 42%, color-mix(in oklab, var(--primary) 14%, transparent), transparent 60%),
+    linear-gradient(180deg, color-mix(in oklab, var(--card) 50%, transparent), transparent 35%, color-mix(in oklab, var(--card) 35%, transparent));
+  pointer-events: none;
+}
+.studio-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(36px, 7vw, 96px);
+  align-items: center;
+}
+.studio-copy {
+  display: grid;
+  gap: clamp(18px, 2.5vw, 28px);
+  justify-items: start;
+}
+.studio-title {
+  font-size: clamp(2.35rem, 1.1rem + 3.8vw, 4.8rem);
+  font-weight: 350;
+  line-height: 1.05;
+  max-width: 12ch;
+}
+.studio-body .lede {
+  max-width: 40ch;
+  font-size: clamp(1.05rem, 0.95rem + 0.35vw, 1.2rem);
+}
+.studio-foot {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px 36px;
+  width: 100%;
+  margin-top: 8px;
+  padding-top: clamp(22px, 3vw, 34px);
+}
+.studio-rule {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--primary);
+  transform-origin: left center;
+}
+.studio-sign {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.studio-sign strong {
+  font-family: var(--font-heading);
+  font-size: var(--t-lg);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.studio-sign span {
+  color: var(--muted-foreground);
+  font-size: var(--t-sm);
+}
+.studio-foot .text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.studio-foot .text-link svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.3s var(--ease-out);
+}
+.studio-foot .text-link:hover svg {
+  transform: translateX(4px);
+}
+
+.studio-visual {
+  justify-self: end;
+  width: min(100%, 460px);
+}
+.studio-cube {
+  position: relative;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+.studio-cube-glow {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--primary) 42%, transparent),
+    color-mix(in oklab, var(--primary) 12%, transparent) 42%,
+    transparent 72%
+  );
+  filter: blur(18px);
+  opacity: 0.9;
+  pointer-events: none;
+  z-index: 0;
+  animation: studio-glow 4.8s var(--ease-in-out) infinite alternate;
+}
+.studio-cube-video {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: transparent;
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 0 28px color-mix(in oklab, var(--primary) 35%, transparent));
+}
+@keyframes studio-glow {
+  from { opacity: 0.55; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1.04); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio-cube-glow { animation: none; opacity: 0.7; }
+}
+@media (max-width: 900px) {
   .studio-grid { grid-template-columns: 1fr; }
-  .studio-portrait { max-width: 360px; }
+  .studio-visual { justify-self: stretch; width: min(100%, 380px); margin-inline: auto; }
 }
 
 /* ================= Challenge teaser ================= */
