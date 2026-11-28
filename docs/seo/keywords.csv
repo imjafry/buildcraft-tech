@@ -1,0 +1,23 @@
+keyword,search_intent,target_country,relevant_page,priority,competition,search_volume,cpc,ranking_opportunity,content_recommendation
+custom web application development,commercial,US/UK/CA/AU,/services#web-applications,P1,High (agency service pages + Clutch/Upwork/Fiverr listings in SERP),unverified,unverified,Low short term; medium with a dedicated service page + case studies,Create /services/web-applications with scope/process/FAQ; link from home and 3 case studies
+web app development studio,commercial,Worldwide EN,/,P1,Medium,unverified,unverified,Medium – "studio" phrasing is less contested than "agency/company",Keep on home title + description (implemented)
+saas development company,commercial,US/UK/CA/DE/NL,/services#web-applications,P2,Very high (large agencies + listicles),unverified,unverified,Low; target long tail instead,Article: SaaS MVP cost & scope; service page section on SaaS
+saas mvp development,commercial,US/UK/CA,/services#web-applications,P1,Medium-high,unverified,unverified,Medium with a focused page and a real MVP case study,Article + service FAQ; reuse Bloomola as an AI web app example
+nextjs development agency,commercial,US/UK/DE/NL/CH,/services#web-applications,P2,High (Clutch category pages + specialist agencies),unverified,unverified,Low-medium,Next.js service section; technical articles to build topical authority
+hire next.js developer,transactional,US/UK/CA/AU,/about,P1,High (marketplaces),unverified,unverified,Medium for founder-led positioning,About page already matches; add "work with me" CTA copy (needs approval)
+react development agency,commercial,US/UK/CA,/services#web-applications,P3,High,unverified,unverified,Low,Supporting articles only
+custom admin dashboard development,commercial,US/UK/CA/AU,/services#dashboards-admin,P1,Medium (mostly Fiverr/Upwork gigs in SERP),unverified,unverified,Medium-high – few strong studio pages compete,Dedicated /services/dashboards-admin page with screenshots of the CMS/CRM built for this site
+admin panel development,commercial,Worldwide EN,/services#dashboards-admin,P2,Medium,unverified,unverified,Medium,Same page as above; avoid a second page (cannibalisation)
+internal tools development,commercial,US/UK,/services#dashboards-admin,P2,Medium,unverified,unverified,Medium,Article: build vs buy internal tools (Retool vs custom)
+ecommerce website development,commercial,UK/AU/CH,/services#e-commerce,P3,Very high,unverified,unverified,Low,Keep on services; prioritise niche OpenCart terms
+opencart development,commercial,Worldwide EN,/services#e-commerce,P2,Low-medium,unverified,unverified,Medium – niche platform,OpenCart section with real stack details
+api development services,commercial,US/UK,/services#apis-backend,P3,High,unverified,unverified,Low,Supporting article on API design
+node.js backend development,commercial,Worldwide EN,/services#apis-backend,P3,High,unverified,unverified,Low,Supporting articles
+lovable app to production,commercial,US/UK/CA,/about (Prototype to product offer),P1,Low-medium (new, fast-growing topic),unverified,unverified,High – matches a real offer on /about,Dedicated page/article: taking a Lovable/Bolt/Cursor prototype to production (Supabase RLS, Stripe, deploy)
+supabase rls security audit,commercial,Worldwide EN,/about,P1,Low,unverified,unverified,High – specific expertise shown on site,Article + checklist; CTA to contact
+website redesign in 24 hours,commercial,Worldwide EN,/24-hour-challenge,P2,Low,unverified,unverified,High (unique offer),Keep page; add FAQ (exists)
+free website redesign concept,commercial,UK/CH/FR/AU,/24-hour-challenge,P2,Medium,unverified,unverified,Medium,Title/description already aligned
+restaurant website design switzerland,commercial,CH,/work (hospitality case studies),P3,Medium,unverified,unverified,Medium – several real Swiss hospitality projects,Only with genuine case-study depth; French-language version only if you choose to serve Romandy clients in French
+digital product engineering studio,commercial,Worldwide EN,/,P3,Low,unverified,unverified,Medium (low demand),Brand descriptor only
+buildcraft studio / buildcraft.tech,navigational,Worldwide,/,P1,n/a,unverified,n/a,Brand name collides with the Minecraft mod "BuildCraft"; always pair with "studio" or the domain,WebSite alternateName added; use "BuildCraft studio" in profiles
+jafry mondol deep,navigational,Worldwide,/about,P1,n/a,unverified,n/a,High,Person schema + consistent profiles (Upwork/LinkedIn/GitHub)

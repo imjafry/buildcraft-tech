@@ -31,6 +31,7 @@ import {
 } from "@/lib/challenge";
 import { submitChallenge } from "@/lib/forms.functions";
 import { sendWeb3Forms } from "@/lib/inquiry-submission";
+import { trackEvent } from "@/lib/consent";
 
 /* ---------- Hero visual: a dated layout being rebuilt under a scan line ---------- */
 function RedesignInProgress() {
@@ -300,6 +301,7 @@ function ChallengeForm() {
       }
       setResult({ reference: outcome.reference, uploadNote });
       setPhase("done");
+      trackEvent("generate_lead", { form_name: "24_hour_challenge" });
     } catch (error) {
       setPhase("idle");
       setSubmitError(

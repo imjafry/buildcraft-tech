@@ -16,6 +16,8 @@ export function personJsonLd(site: SiteSettings = defaultSite) {
     url: `${SITE_URL}/about`,
     worksFor: { "@id": `${SITE_URL}/#organization` },
     homeLocation: { "@type": "Place", name: site.location },
+    knowsLanguage: ["en", "bn", "hi"],
+    knowsAbout: ["React", "Next.js", "React Native", "TypeScript", "Node.js", "Supabase"],
     sameAs: site.socials.map((l) => l.href),
   };
 }
@@ -59,6 +61,7 @@ export const websiteJsonLd = {
   "@id": `${SITE_URL}/#website`,
   url: SITE_URL,
   name: "BuildCraft",
+  alternateName: "buildcraft.tech",
   publisher: { "@id": `${SITE_URL}/#organization` },
   inLanguage: "en",
 };

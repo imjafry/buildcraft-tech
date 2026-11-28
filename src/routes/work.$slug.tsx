@@ -4,7 +4,7 @@ import { CaseStudy } from "@/components/site/case-study";
 import { getProjectFn } from "@/lib/content/site-data";
 import type { ProjectDetail } from "@/lib/content/types";
 import { pageHead } from "@/lib/page-head";
-import { absoluteUrl, breadcrumbJsonLd } from "@/lib/seo";
+import { absoluteUrl, breadcrumbJsonLd, SITE_URL } from "@/lib/seo";
 import { richTextToPlain } from "@/lib/rich-text";
 
 export const Route = createFileRoute("/work/$slug")({
@@ -19,41 +19,59 @@ export const Route = createFileRoute("/work/$slug")({
   head: ({ loaderData, params }) => {
     const project = loaderData?.project;
     if (!project) return pageHead("Project not found", "This project is not available.", true);
+    const customDescription =
+      project.seoDescription && project.seoDescription.trim() !== project.summary.trim()
+        ? project.seoDescription
+        : "";
+    const baseDescription =
+      customDescription || project.summary || richTextToPlain(project.overview).slice(0, 160);
+    // Short summaries leave room in the snippet: add what the page itself shows (stack, studio).
     const description =
-      project.seoDescription || project.summary || richTextToPlain(project.overview).slice(0, 160);
+      !customDescription && baseDescription.length < 110
+        ? `${baseDescription.replace(/\.?$/, ".")} ${
+            project.technologies.length
+              ? `Built by BuildCraft with ${project.technologies.slice(0, 3).join(", ")}.`
+              : "A BuildCraft website case study."
+          }`
+        : baseDescription;
+    // A custom SEO title wins unless it only repeats the project name.
+    const title =
+      project.seoTitle && project.seoTitle.trim() !== project.title.trim()
+        ? project.seoTitle
+        : `${project.title} — ${project.category || "Website"} case study`;
     const draft = project.status !== "published";
-    return pageHead(
-      project.seoTitle || `${project.title} — ${project.category || "Case study"}`,
-      description,
-      draft,
-      {
-        path: `/work/${params.slug}`,
-        type: "article",
-        image: project.ogImageUrl || project.coverUrl || undefined,
-        imageAlt: project.coverAlt,
-        jsonLd: [
-          {
-            "@context": "https://schema.org",
-            "@type": "CreativeWork",
-            name: project.title,
-            headline: project.title,
-            about: project.category,
-            description,
-            url: absoluteUrl(`/work/${params.slug}`),
-            ...(project.coverUrl ? { image: absoluteUrl(project.coverUrl) } : {}),
-            ...(project.year ? { dateCreated: project.year } : {}),
-            ...(project.publishedAt ? { datePublished: project.publishedAt } : {}),
-            ...(project.updatedAt ? { dateModified: project.updatedAt } : {}),
-            keywords: project.technologies.join(", "),
-            creator: { "@id": "https://buildcraft.tech/#organization" },
+    return pageHead(title, description, draft, {
+      path: `/work/${params.slug}`,
+      type: "article",
+      image: project.ogImageUrl || project.coverUrl || undefined,
+      imageAlt: project.coverAlt,
+      jsonLd: [
+        {
+          "@context": "https://schema.org",
+          "@type": "CreativeWork",
+          name: project.title,
+          headline: project.title,
+          about: project.category,
+          description,
+          url: absoluteUrl(`/work/${params.slug}`),
+          ...(project.coverUrl ? { image: absoluteUrl(project.coverUrl) } : {}),
+          ...(project.year ? { dateCreated: project.year } : {}),
+          ...(project.publishedAt ? { datePublished: project.publishedAt } : {}),
+          ...(project.updatedAt ? { dateModified: project.updatedAt } : {}),
+          keywords: project.technologies.join(", "),
+          creator: {
+            "@type": "Organization",
+            "@id": `${SITE_URL}/#organization`,
+            name: "BuildCraft",
+            url: SITE_URL,
           },
-          breadcrumbJsonLd([
-            { name: "Work", path: "/work" },
-            { name: project.title, path: `/work/${params.slug}` },
-          ]),
-        ],
-      },
-    );
+        },
+        breadcrumbJsonLd([
+          { name: "Work", path: "/work" },
+          { name: project.title, path: `/work/${params.slug}` },
+        ]),
+      ],
+    });
   },
   component: function ProjectRoute() {
     const { project } = Route.useLoaderData();

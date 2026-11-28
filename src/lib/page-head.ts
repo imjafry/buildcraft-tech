@@ -45,6 +45,12 @@ export function pageHead(
       { property: "og:type", content: options.type ?? "website" },
       ...(canonical ? [{ property: "og:url", content: canonical }] : []),
       { property: "og:image", content: image },
+      ...(image === absoluteUrl(DEFAULT_OG_IMAGE)
+        ? [
+            { property: "og:image:width", content: "1200" },
+            { property: "og:image:height", content: "630" },
+          ]
+        : []),
       { property: "og:image:alt", content: options.imageAlt || fullTitle },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: seo?.ogTitle || fullTitle },

@@ -46,6 +46,16 @@ function isH3SwallowedErrorBody(body: string): boolean {
 
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    // One permanent URL per page: /services/ → 301 /services (the router answers 307).
+    const url = new URL(request.url);
+    if (
+      url.pathname.length > 1 &&
+      url.pathname.endsWith("/") &&
+      (request.method === "GET" || request.method === "HEAD")
+    ) {
+      const path = url.pathname.replace(/\/+$/, "") || "/";
+      return new Response(null, { status: 301, headers: { location: `${path}${url.search}` } });
+    }
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);

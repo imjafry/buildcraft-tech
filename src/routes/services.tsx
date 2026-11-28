@@ -8,7 +8,7 @@ export const Route = createFileRoute("/services")({
   loader: () => siteData(),
   head: ({ loaderData }) =>
     pageHead(
-      "Services — web apps, dashboards, e-commerce & APIs",
+      "Web app, dashboard, e-commerce & API development",
       "Web application, SaaS, admin dashboard, e-commerce and API development with React, Next.js, Node.js and SQL databases, from an independent engineering studio.",
       false,
       {
@@ -22,7 +22,12 @@ export const Route = createFileRoute("/services")({
           serviceType: s.kicker,
           description: s.description || s.summary,
           url: absoluteUrl(`/services#${s.slug}`),
-          provider: { "@id": `${SITE_URL}/#organization` },
+          provider: {
+            "@type": "Organization",
+            "@id": `${SITE_URL}/#organization`,
+            name: "BuildCraft",
+            url: SITE_URL,
+          },
           areaServed: "Worldwide",
         })),
       },
