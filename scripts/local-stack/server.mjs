@@ -323,7 +323,7 @@ async function rest(req, res, url, claims) {
       if (method === "POST") {
         const items = Array.isArray(body) ? body : [body];
         if (!items.length) return { rows: [] };
-        const cols = url.searchParams.get("columns")?.split(",") ?? [
+        const cols = url.searchParams.get("columns")?.split(",").map((c) => c.replace(/^"|"$/g, "")) ?? [
           ...new Set(items.flatMap((i) => Object.keys(i))),
         ];
         const values = items
@@ -415,7 +415,7 @@ async function rpc(req, res, fn, url, claims, single) {
   try {
     const [meta] =
       await sql`select p.proargnames as names, (select array_agg(format_type(x, null)) from unnest(p.proargtypes) x) as types,
-      t.typtype as rettype, p.prorettype = 'void'::regtype as is_void
+      t.typtype as rettype, p.prorettype = 'void'::regtype as is_void, p.proretset as retset
       from pg_proc p join pg_namespace n on n.oid = p.pronamespace join pg_type t on t.oid = p.prorettype
       where n.nspname = 'public' and p.proname = ${fn} limit 1`;
     if (!meta)
@@ -434,6 +434,10 @@ async function rpc(req, res, fn, url, claims, single) {
       .join(", ");
     const call = `public.${ident(fn)}(${named})`;
     const value = await asRole(claims, async (tx) => {
+      if (meta.retset) {
+        const [{ r }] = await tx.unsafe(`select coalesce(jsonb_agg(to_jsonb(x)), '[]') as r from ${call} x`, params);
+        return r;
+      }
       if (meta.rettype === "c") {
         const [{ r }] = await tx.unsafe(`select to_jsonb(x) as r from ${call} x`, params);
         return r;

@@ -19,6 +19,7 @@ import {
   LogOut,
   Menu,
   MessageSquareQuote,
+  Radar,
   Receipt,
   Search,
   Settings,
@@ -49,6 +50,10 @@ const groups: {
       { to: "/admin/pipeline", label: "Pipeline", icon: KanbanSquare },
       { to: "/admin/clients", label: "Clients", icon: Building2 },
     ],
+  },
+  {
+    label: "Lead intelligence",
+    items: [{ to: "/admin/lead-intel", label: "AI Lead Intelligence", icon: Radar }],
   },
   {
     label: "Delivery",

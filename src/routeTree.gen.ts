@@ -18,12 +18,14 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProcessRouteImport } from './routes/process'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as UnsubscribeRouteImport } from './routes/unsubscribe'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminActivityRouteImport } from './routes/admin.activity'
 import { Route as AdminClientsRouteImport } from './routes/admin.clients'
 import { Route as AdminContentRouteImport } from './routes/admin.content'
 import { Route as AdminFaqsRouteImport } from './routes/admin.faqs'
 import { Route as AdminInvoicesRouteImport } from './routes/admin.invoices'
+import { Route as AdminLeadIntelRouteImport } from './routes/admin.lead-intel'
 import { Route as AdminLeadsRouteImport } from './routes/admin.leads'
 import { Route as AdminMediaRouteImport } from './routes/admin.media'
 import { Route as AdminPipelineRouteImport } from './routes/admin.pipeline'
@@ -40,9 +42,22 @@ import { Route as WorkIndexRouteImport } from './routes/work.index'
 import { Route as WorkSlugRouteImport } from './routes/work.$slug'
 import { Route as AdminChallengeIndexRouteImport } from './routes/admin.challenge.index'
 import { Route as AdminChallengeIdRouteImport } from './routes/admin.challenge.$id'
+import { Route as AdminLeadIntelIndexRouteImport } from './routes/admin.lead-intel.index'
+import { Route as AdminLeadIntelAnalyticsRouteImport } from './routes/admin.lead-intel.analytics'
+import { Route as AdminLeadIntelAutomationRouteImport } from './routes/admin.lead-intel.automation'
+import { Route as AdminLeadIntelDiscoveryRouteImport } from './routes/admin.lead-intel.discovery'
+import { Route as AdminLeadIntelMailboxRouteImport } from './routes/admin.lead-intel.mailbox'
+import { Route as AdminLeadIntelProvidersRouteImport } from './routes/admin.lead-intel.providers'
+import { Route as AdminLeadIntelSettingsRouteImport } from './routes/admin.lead-intel.settings'
+import { Route as AdminLeadIntelWhatsappRouteImport } from './routes/admin.lead-intel.whatsapp'
 import { Route as AdminPortfolioIndexRouteImport } from './routes/admin.portfolio.index'
 import { Route as AdminPortfolioIdRouteImport } from './routes/admin.portfolio.$id'
 import { Route as AdminPortfolioCategoriesRouteImport } from './routes/admin.portfolio.categories'
+import { Route as ApiLeadIntelWorkerRouteImport } from './routes/api.lead-intel.worker'
+import { Route as AdminLeadIntelCampaignsIndexRouteImport } from './routes/admin.lead-intel.campaigns.index'
+import { Route as AdminLeadIntelCampaignsIdRouteImport } from './routes/admin.lead-intel.campaigns.$id'
+import { Route as AdminLeadIntelLeadsIndexRouteImport } from './routes/admin.lead-intel.leads.index'
+import { Route as AdminLeadIntelLeadsIdRouteImport } from './routes/admin.lead-intel.leads.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -89,6 +104,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const UnsubscribeRoute = UnsubscribeRouteImport.update({
+  id: '/unsubscribe',
+  path: '/unsubscribe',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -117,6 +137,11 @@ const AdminFaqsRoute = AdminFaqsRouteImport.update({
 const AdminInvoicesRoute = AdminInvoicesRouteImport.update({
   id: '/invoices',
   path: '/invoices',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminLeadIntelRoute = AdminLeadIntelRouteImport.update({
+  id: '/lead-intel',
+  path: '/lead-intel',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminLeadsRoute = AdminLeadsRouteImport.update({
@@ -199,6 +224,47 @@ const AdminChallengeIdRoute = AdminChallengeIdRouteImport.update({
   path: '/challenge/$id',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminLeadIntelIndexRoute = AdminLeadIntelIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminLeadIntelRoute,
+} as any)
+const AdminLeadIntelAnalyticsRoute = AdminLeadIntelAnalyticsRouteImport.update({
+  id: '/analytics',
+  path: '/analytics',
+  getParentRoute: () => AdminLeadIntelRoute,
+} as any)
+const AdminLeadIntelAutomationRoute =
+  AdminLeadIntelAutomationRouteImport.update({
+    id: '/automation',
+    path: '/automation',
+    getParentRoute: () => AdminLeadIntelRoute,
+  } as any)
+const AdminLeadIntelDiscoveryRoute = AdminLeadIntelDiscoveryRouteImport.update({
+  id: '/discovery',
+  path: '/discovery',
+  getParentRoute: () => AdminLeadIntelRoute,
+} as any)
+const AdminLeadIntelMailboxRoute = AdminLeadIntelMailboxRouteImport.update({
+  id: '/mailbox',
+  path: '/mailbox',
+  getParentRoute: () => AdminLeadIntelRoute,
+} as any)
+const AdminLeadIntelProvidersRoute = AdminLeadIntelProvidersRouteImport.update({
+  id: '/providers',
+  path: '/providers',
+  getParentRoute: () => AdminLeadIntelRoute,
+} as any)
+const AdminLeadIntelSettingsRoute = AdminLeadIntelSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AdminLeadIntelRoute,
+} as any)
+const AdminLeadIntelWhatsappRoute = AdminLeadIntelWhatsappRouteImport.update({
+  id: '/whatsapp',
+  path: '/whatsapp',
+  getParentRoute: () => AdminLeadIntelRoute,
+} as any)
 const AdminPortfolioIndexRoute = AdminPortfolioIndexRouteImport.update({
   id: '/portfolio/',
   path: '/portfolio/',
@@ -215,6 +281,34 @@ const AdminPortfolioCategoriesRoute =
     path: '/portfolio/categories',
     getParentRoute: () => AdminRoute,
   } as any)
+const ApiLeadIntelWorkerRoute = ApiLeadIntelWorkerRouteImport.update({
+  id: '/api/lead-intel/worker',
+  path: '/api/lead-intel/worker',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminLeadIntelCampaignsIndexRoute =
+  AdminLeadIntelCampaignsIndexRouteImport.update({
+    id: '/campaigns/',
+    path: '/campaigns/',
+    getParentRoute: () => AdminLeadIntelRoute,
+  } as any)
+const AdminLeadIntelCampaignsIdRoute =
+  AdminLeadIntelCampaignsIdRouteImport.update({
+    id: '/campaigns/$id',
+    path: '/campaigns/$id',
+    getParentRoute: () => AdminLeadIntelRoute,
+  } as any)
+const AdminLeadIntelLeadsIndexRoute =
+  AdminLeadIntelLeadsIndexRouteImport.update({
+    id: '/leads/',
+    path: '/leads/',
+    getParentRoute: () => AdminLeadIntelRoute,
+  } as any)
+const AdminLeadIntelLeadsIdRoute = AdminLeadIntelLeadsIdRouteImport.update({
+  id: '/leads/$id',
+  path: '/leads/$id',
+  getParentRoute: () => AdminLeadIntelRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -226,11 +320,13 @@ export interface FileRoutesByFullPath {
   '/process': typeof ProcessRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/unsubscribe': typeof UnsubscribeRoute
   '/admin/activity': typeof AdminActivityRoute
   '/admin/clients': typeof AdminClientsRoute
   '/admin/content': typeof AdminContentRoute
   '/admin/faqs': typeof AdminFaqsRoute
   '/admin/invoices': typeof AdminInvoicesRoute
+  '/admin/lead-intel': typeof AdminLeadIntelRouteWithChildren
   '/admin/leads': typeof AdminLeadsRoute
   '/admin/media': typeof AdminMediaRoute
   '/admin/pipeline': typeof AdminPipelineRoute
@@ -247,10 +343,23 @@ export interface FileRoutesByFullPath {
   '/admin/': typeof AdminIndexRoute
   '/work/': typeof WorkIndexRoute
   '/admin/challenge/$id': typeof AdminChallengeIdRoute
+  '/admin/lead-intel/analytics': typeof AdminLeadIntelAnalyticsRoute
+  '/admin/lead-intel/automation': typeof AdminLeadIntelAutomationRoute
+  '/admin/lead-intel/discovery': typeof AdminLeadIntelDiscoveryRoute
+  '/admin/lead-intel/mailbox': typeof AdminLeadIntelMailboxRoute
+  '/admin/lead-intel/providers': typeof AdminLeadIntelProvidersRoute
+  '/admin/lead-intel/settings': typeof AdminLeadIntelSettingsRoute
+  '/admin/lead-intel/whatsapp': typeof AdminLeadIntelWhatsappRoute
   '/admin/portfolio/$id': typeof AdminPortfolioIdRoute
   '/admin/portfolio/categories': typeof AdminPortfolioCategoriesRoute
+  '/api/lead-intel/worker': typeof ApiLeadIntelWorkerRoute
   '/admin/challenge/': typeof AdminChallengeIndexRoute
+  '/admin/lead-intel/': typeof AdminLeadIntelIndexRoute
   '/admin/portfolio/': typeof AdminPortfolioIndexRoute
+  '/admin/lead-intel/campaigns/$id': typeof AdminLeadIntelCampaignsIdRoute
+  '/admin/lead-intel/leads/$id': typeof AdminLeadIntelLeadsIdRoute
+  '/admin/lead-intel/campaigns/': typeof AdminLeadIntelCampaignsIndexRoute
+  '/admin/lead-intel/leads/': typeof AdminLeadIntelLeadsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -261,6 +370,7 @@ export interface FileRoutesByTo {
   '/process': typeof ProcessRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/unsubscribe': typeof UnsubscribeRoute
   '/admin/activity': typeof AdminActivityRoute
   '/admin/clients': typeof AdminClientsRoute
   '/admin/content': typeof AdminContentRoute
@@ -282,10 +392,23 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminIndexRoute
   '/work': typeof WorkIndexRoute
   '/admin/challenge/$id': typeof AdminChallengeIdRoute
+  '/admin/lead-intel/analytics': typeof AdminLeadIntelAnalyticsRoute
+  '/admin/lead-intel/automation': typeof AdminLeadIntelAutomationRoute
+  '/admin/lead-intel/discovery': typeof AdminLeadIntelDiscoveryRoute
+  '/admin/lead-intel/mailbox': typeof AdminLeadIntelMailboxRoute
+  '/admin/lead-intel/providers': typeof AdminLeadIntelProvidersRoute
+  '/admin/lead-intel/settings': typeof AdminLeadIntelSettingsRoute
+  '/admin/lead-intel/whatsapp': typeof AdminLeadIntelWhatsappRoute
   '/admin/portfolio/$id': typeof AdminPortfolioIdRoute
   '/admin/portfolio/categories': typeof AdminPortfolioCategoriesRoute
+  '/api/lead-intel/worker': typeof ApiLeadIntelWorkerRoute
   '/admin/challenge': typeof AdminChallengeIndexRoute
+  '/admin/lead-intel': typeof AdminLeadIntelIndexRoute
   '/admin/portfolio': typeof AdminPortfolioIndexRoute
+  '/admin/lead-intel/campaigns/$id': typeof AdminLeadIntelCampaignsIdRoute
+  '/admin/lead-intel/leads/$id': typeof AdminLeadIntelLeadsIdRoute
+  '/admin/lead-intel/campaigns': typeof AdminLeadIntelCampaignsIndexRoute
+  '/admin/lead-intel/leads': typeof AdminLeadIntelLeadsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -298,11 +421,13 @@ export interface FileRoutesById {
   '/process': typeof ProcessRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/unsubscribe': typeof UnsubscribeRoute
   '/admin/activity': typeof AdminActivityRoute
   '/admin/clients': typeof AdminClientsRoute
   '/admin/content': typeof AdminContentRoute
   '/admin/faqs': typeof AdminFaqsRoute
   '/admin/invoices': typeof AdminInvoicesRoute
+  '/admin/lead-intel': typeof AdminLeadIntelRouteWithChildren
   '/admin/leads': typeof AdminLeadsRoute
   '/admin/media': typeof AdminMediaRoute
   '/admin/pipeline': typeof AdminPipelineRoute
@@ -319,10 +444,23 @@ export interface FileRoutesById {
   '/admin/': typeof AdminIndexRoute
   '/work/': typeof WorkIndexRoute
   '/admin/challenge/$id': typeof AdminChallengeIdRoute
+  '/admin/lead-intel/analytics': typeof AdminLeadIntelAnalyticsRoute
+  '/admin/lead-intel/automation': typeof AdminLeadIntelAutomationRoute
+  '/admin/lead-intel/discovery': typeof AdminLeadIntelDiscoveryRoute
+  '/admin/lead-intel/mailbox': typeof AdminLeadIntelMailboxRoute
+  '/admin/lead-intel/providers': typeof AdminLeadIntelProvidersRoute
+  '/admin/lead-intel/settings': typeof AdminLeadIntelSettingsRoute
+  '/admin/lead-intel/whatsapp': typeof AdminLeadIntelWhatsappRoute
   '/admin/portfolio/$id': typeof AdminPortfolioIdRoute
   '/admin/portfolio/categories': typeof AdminPortfolioCategoriesRoute
+  '/api/lead-intel/worker': typeof ApiLeadIntelWorkerRoute
   '/admin/challenge/': typeof AdminChallengeIndexRoute
+  '/admin/lead-intel/': typeof AdminLeadIntelIndexRoute
   '/admin/portfolio/': typeof AdminPortfolioIndexRoute
+  '/admin/lead-intel/campaigns/$id': typeof AdminLeadIntelCampaignsIdRoute
+  '/admin/lead-intel/leads/$id': typeof AdminLeadIntelLeadsIdRoute
+  '/admin/lead-intel/campaigns/': typeof AdminLeadIntelCampaignsIndexRoute
+  '/admin/lead-intel/leads/': typeof AdminLeadIntelLeadsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -336,11 +474,13 @@ export interface FileRouteTypes {
     | '/process'
     | '/services'
     | '/sitemap.xml'
+    | '/unsubscribe'
     | '/admin/activity'
     | '/admin/clients'
     | '/admin/content'
     | '/admin/faqs'
     | '/admin/invoices'
+    | '/admin/lead-intel'
     | '/admin/leads'
     | '/admin/media'
     | '/admin/pipeline'
@@ -357,10 +497,23 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/work/'
     | '/admin/challenge/$id'
+    | '/admin/lead-intel/analytics'
+    | '/admin/lead-intel/automation'
+    | '/admin/lead-intel/discovery'
+    | '/admin/lead-intel/mailbox'
+    | '/admin/lead-intel/providers'
+    | '/admin/lead-intel/settings'
+    | '/admin/lead-intel/whatsapp'
     | '/admin/portfolio/$id'
     | '/admin/portfolio/categories'
+    | '/api/lead-intel/worker'
     | '/admin/challenge/'
+    | '/admin/lead-intel/'
     | '/admin/portfolio/'
+    | '/admin/lead-intel/campaigns/$id'
+    | '/admin/lead-intel/leads/$id'
+    | '/admin/lead-intel/campaigns/'
+    | '/admin/lead-intel/leads/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -371,6 +524,7 @@ export interface FileRouteTypes {
     | '/process'
     | '/services'
     | '/sitemap.xml'
+    | '/unsubscribe'
     | '/admin/activity'
     | '/admin/clients'
     | '/admin/content'
@@ -392,10 +546,23 @@ export interface FileRouteTypes {
     | '/admin'
     | '/work'
     | '/admin/challenge/$id'
+    | '/admin/lead-intel/analytics'
+    | '/admin/lead-intel/automation'
+    | '/admin/lead-intel/discovery'
+    | '/admin/lead-intel/mailbox'
+    | '/admin/lead-intel/providers'
+    | '/admin/lead-intel/settings'
+    | '/admin/lead-intel/whatsapp'
     | '/admin/portfolio/$id'
     | '/admin/portfolio/categories'
+    | '/api/lead-intel/worker'
     | '/admin/challenge'
+    | '/admin/lead-intel'
     | '/admin/portfolio'
+    | '/admin/lead-intel/campaigns/$id'
+    | '/admin/lead-intel/leads/$id'
+    | '/admin/lead-intel/campaigns'
+    | '/admin/lead-intel/leads'
   id:
     | '__root__'
     | '/'
@@ -407,11 +574,13 @@ export interface FileRouteTypes {
     | '/process'
     | '/services'
     | '/sitemap.xml'
+    | '/unsubscribe'
     | '/admin/activity'
     | '/admin/clients'
     | '/admin/content'
     | '/admin/faqs'
     | '/admin/invoices'
+    | '/admin/lead-intel'
     | '/admin/leads'
     | '/admin/media'
     | '/admin/pipeline'
@@ -428,10 +597,23 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/work/'
     | '/admin/challenge/$id'
+    | '/admin/lead-intel/analytics'
+    | '/admin/lead-intel/automation'
+    | '/admin/lead-intel/discovery'
+    | '/admin/lead-intel/mailbox'
+    | '/admin/lead-intel/providers'
+    | '/admin/lead-intel/settings'
+    | '/admin/lead-intel/whatsapp'
     | '/admin/portfolio/$id'
     | '/admin/portfolio/categories'
+    | '/api/lead-intel/worker'
     | '/admin/challenge/'
+    | '/admin/lead-intel/'
     | '/admin/portfolio/'
+    | '/admin/lead-intel/campaigns/$id'
+    | '/admin/lead-intel/leads/$id'
+    | '/admin/lead-intel/campaigns/'
+    | '/admin/lead-intel/leads/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -444,10 +626,12 @@ export interface RootRouteChildren {
   ProcessRoute: typeof ProcessRoute
   ServicesRoute: typeof ServicesRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  UnsubscribeRoute: typeof UnsubscribeRoute
   AdminLoginRoute: typeof AdminLoginRoute
   AdminResetPasswordRoute: typeof AdminResetPasswordRoute
   WorkSlugRoute: typeof WorkSlugRoute
   WorkIndexRoute: typeof WorkIndexRoute
+  ApiLeadIntelWorkerRoute: typeof ApiLeadIntelWorkerRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -515,6 +699,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/unsubscribe': {
+      id: '/unsubscribe'
+      path: '/unsubscribe'
+      fullPath: '/unsubscribe'
+      preLoaderRoute: typeof UnsubscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/': {
       id: '/admin/'
       path: '/'
@@ -555,6 +746,13 @@ declare module '@tanstack/react-router' {
       path: '/invoices'
       fullPath: '/admin/invoices'
       preLoaderRoute: typeof AdminInvoicesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/lead-intel': {
+      id: '/admin/lead-intel'
+      path: '/lead-intel'
+      fullPath: '/admin/lead-intel'
+      preLoaderRoute: typeof AdminLeadIntelRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/leads': {
@@ -669,6 +867,62 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminChallengeIdRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/lead-intel/': {
+      id: '/admin/lead-intel/'
+      path: '/'
+      fullPath: '/admin/lead-intel/'
+      preLoaderRoute: typeof AdminLeadIntelIndexRouteImport
+      parentRoute: typeof AdminLeadIntelRoute
+    }
+    '/admin/lead-intel/analytics': {
+      id: '/admin/lead-intel/analytics'
+      path: '/analytics'
+      fullPath: '/admin/lead-intel/analytics'
+      preLoaderRoute: typeof AdminLeadIntelAnalyticsRouteImport
+      parentRoute: typeof AdminLeadIntelRoute
+    }
+    '/admin/lead-intel/automation': {
+      id: '/admin/lead-intel/automation'
+      path: '/automation'
+      fullPath: '/admin/lead-intel/automation'
+      preLoaderRoute: typeof AdminLeadIntelAutomationRouteImport
+      parentRoute: typeof AdminLeadIntelRoute
+    }
+    '/admin/lead-intel/discovery': {
+      id: '/admin/lead-intel/discovery'
+      path: '/discovery'
+      fullPath: '/admin/lead-intel/discovery'
+      preLoaderRoute: typeof AdminLeadIntelDiscoveryRouteImport
+      parentRoute: typeof AdminLeadIntelRoute
+    }
+    '/admin/lead-intel/mailbox': {
+      id: '/admin/lead-intel/mailbox'
+      path: '/mailbox'
+      fullPath: '/admin/lead-intel/mailbox'
+      preLoaderRoute: typeof AdminLeadIntelMailboxRouteImport
+      parentRoute: typeof AdminLeadIntelRoute
+    }
+    '/admin/lead-intel/providers': {
+      id: '/admin/lead-intel/providers'
+      path: '/providers'
+      fullPath: '/admin/lead-intel/providers'
+      preLoaderRoute: typeof AdminLeadIntelProvidersRouteImport
+      parentRoute: typeof AdminLeadIntelRoute
+    }
+    '/admin/lead-intel/settings': {
+      id: '/admin/lead-intel/settings'
+      path: '/settings'
+      fullPath: '/admin/lead-intel/settings'
+      preLoaderRoute: typeof AdminLeadIntelSettingsRouteImport
+      parentRoute: typeof AdminLeadIntelRoute
+    }
+    '/admin/lead-intel/whatsapp': {
+      id: '/admin/lead-intel/whatsapp'
+      path: '/whatsapp'
+      fullPath: '/admin/lead-intel/whatsapp'
+      preLoaderRoute: typeof AdminLeadIntelWhatsappRouteImport
+      parentRoute: typeof AdminLeadIntelRoute
+    }
     '/admin/portfolio/': {
       id: '/admin/portfolio/'
       path: '/portfolio'
@@ -690,8 +944,77 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminPortfolioCategoriesRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/api/lead-intel/worker': {
+      id: '/api/lead-intel/worker'
+      path: '/api/lead-intel/worker'
+      fullPath: '/api/lead-intel/worker'
+      preLoaderRoute: typeof ApiLeadIntelWorkerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/lead-intel/campaigns/': {
+      id: '/admin/lead-intel/campaigns/'
+      path: '/campaigns'
+      fullPath: '/admin/lead-intel/campaigns/'
+      preLoaderRoute: typeof AdminLeadIntelCampaignsIndexRouteImport
+      parentRoute: typeof AdminLeadIntelRoute
+    }
+    '/admin/lead-intel/campaigns/$id': {
+      id: '/admin/lead-intel/campaigns/$id'
+      path: '/campaigns/$id'
+      fullPath: '/admin/lead-intel/campaigns/$id'
+      preLoaderRoute: typeof AdminLeadIntelCampaignsIdRouteImport
+      parentRoute: typeof AdminLeadIntelRoute
+    }
+    '/admin/lead-intel/leads/': {
+      id: '/admin/lead-intel/leads/'
+      path: '/leads'
+      fullPath: '/admin/lead-intel/leads/'
+      preLoaderRoute: typeof AdminLeadIntelLeadsIndexRouteImport
+      parentRoute: typeof AdminLeadIntelRoute
+    }
+    '/admin/lead-intel/leads/$id': {
+      id: '/admin/lead-intel/leads/$id'
+      path: '/leads/$id'
+      fullPath: '/admin/lead-intel/leads/$id'
+      preLoaderRoute: typeof AdminLeadIntelLeadsIdRouteImport
+      parentRoute: typeof AdminLeadIntelRoute
+    }
   }
 }
+
+interface AdminLeadIntelRouteChildren {
+  AdminLeadIntelAnalyticsRoute: typeof AdminLeadIntelAnalyticsRoute
+  AdminLeadIntelAutomationRoute: typeof AdminLeadIntelAutomationRoute
+  AdminLeadIntelDiscoveryRoute: typeof AdminLeadIntelDiscoveryRoute
+  AdminLeadIntelMailboxRoute: typeof AdminLeadIntelMailboxRoute
+  AdminLeadIntelProvidersRoute: typeof AdminLeadIntelProvidersRoute
+  AdminLeadIntelSettingsRoute: typeof AdminLeadIntelSettingsRoute
+  AdminLeadIntelWhatsappRoute: typeof AdminLeadIntelWhatsappRoute
+  AdminLeadIntelIndexRoute: typeof AdminLeadIntelIndexRoute
+  AdminLeadIntelCampaignsIdRoute: typeof AdminLeadIntelCampaignsIdRoute
+  AdminLeadIntelLeadsIdRoute: typeof AdminLeadIntelLeadsIdRoute
+  AdminLeadIntelCampaignsIndexRoute: typeof AdminLeadIntelCampaignsIndexRoute
+  AdminLeadIntelLeadsIndexRoute: typeof AdminLeadIntelLeadsIndexRoute
+}
+
+const AdminLeadIntelRouteChildren: AdminLeadIntelRouteChildren = {
+  AdminLeadIntelAnalyticsRoute: AdminLeadIntelAnalyticsRoute,
+  AdminLeadIntelAutomationRoute: AdminLeadIntelAutomationRoute,
+  AdminLeadIntelDiscoveryRoute: AdminLeadIntelDiscoveryRoute,
+  AdminLeadIntelMailboxRoute: AdminLeadIntelMailboxRoute,
+  AdminLeadIntelProvidersRoute: AdminLeadIntelProvidersRoute,
+  AdminLeadIntelSettingsRoute: AdminLeadIntelSettingsRoute,
+  AdminLeadIntelWhatsappRoute: AdminLeadIntelWhatsappRoute,
+  AdminLeadIntelIndexRoute: AdminLeadIntelIndexRoute,
+  AdminLeadIntelCampaignsIdRoute: AdminLeadIntelCampaignsIdRoute,
+  AdminLeadIntelLeadsIdRoute: AdminLeadIntelLeadsIdRoute,
+  AdminLeadIntelCampaignsIndexRoute: AdminLeadIntelCampaignsIndexRoute,
+  AdminLeadIntelLeadsIndexRoute: AdminLeadIntelLeadsIndexRoute,
+}
+
+const AdminLeadIntelRouteWithChildren = AdminLeadIntelRoute._addFileChildren(
+  AdminLeadIntelRouteChildren,
+)
 
 interface AdminRouteChildren {
   AdminActivityRoute: typeof AdminActivityRoute
@@ -699,6 +1022,7 @@ interface AdminRouteChildren {
   AdminContentRoute: typeof AdminContentRoute
   AdminFaqsRoute: typeof AdminFaqsRoute
   AdminInvoicesRoute: typeof AdminInvoicesRoute
+  AdminLeadIntelRoute: typeof AdminLeadIntelRouteWithChildren
   AdminLeadsRoute: typeof AdminLeadsRoute
   AdminMediaRoute: typeof AdminMediaRoute
   AdminPipelineRoute: typeof AdminPipelineRoute
@@ -723,6 +1047,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminContentRoute: AdminContentRoute,
   AdminFaqsRoute: AdminFaqsRoute,
   AdminInvoicesRoute: AdminInvoicesRoute,
+  AdminLeadIntelRoute: AdminLeadIntelRouteWithChildren,
   AdminLeadsRoute: AdminLeadsRoute,
   AdminMediaRoute: AdminMediaRoute,
   AdminPipelineRoute: AdminPipelineRoute,
@@ -753,10 +1078,12 @@ const rootRouteChildren: RootRouteChildren = {
   ProcessRoute: ProcessRoute,
   ServicesRoute: ServicesRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  UnsubscribeRoute: UnsubscribeRoute,
   AdminLoginRoute: AdminLoginRoute,
   AdminResetPasswordRoute: AdminResetPasswordRoute,
   WorkSlugRoute: WorkSlugRoute,
   WorkIndexRoute: WorkIndexRoute,
+  ApiLeadIntelWorkerRoute: ApiLeadIntelWorkerRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
