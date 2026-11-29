@@ -15,6 +15,7 @@ import { runnerStore, type ServiceClient } from "./db.server";
 import { discoveryTest, DISCOVERY_PROVIDERS } from "./providers/discovery.server";
 import { LLM_PROVIDERS, llmTest } from "./providers/llm.server";
 import { runPagespeed } from "./providers/pagespeed.server";
+import { zenrowsTest } from "./providers/zenrows.server";
 import { ProviderError, redact } from "./providers/http.server";
 import { enqueue } from "./pipeline.server";
 import { stopFollowups } from "./outreach.server";
@@ -32,6 +33,10 @@ async function runTest(
   if (providerId === "pagespeed") {
     const r = await runPagespeed("https://example.com/", secret, settings);
     return `Connected. Measured example.com: performance ${r.scores["performance"] ?? "n/a"}/100.`;
+  }
+  if (providerId === "zenrows") {
+    if (!secret) throw new ProviderError("auth", "An API key is required.");
+    return zenrowsTest(secret, settings);
   }
   throw new ProviderError("unsupported", "This provider has no supported API to test.");
 }

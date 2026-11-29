@@ -70,7 +70,11 @@ export function buildAudit(
   const url = insp.finalUrl || insp.requestedUrl;
   const metrics: Record<string, unknown> = {
     http_status: insp.status,
-    response_ms: insp.elapsedMs,
+    // Timing through a scraping proxy is not the site's own speed, so it is not reported.
+    response_ms: insp.fetchedVia ? null : insp.elapsedMs,
+    ...(insp.fetchedVia
+      ? { fetched_via: insp.fetchedVia, direct_error: insp.directError ?? "" }
+      : {}),
     html_bytes: insp.bytes,
     https: insp.https,
     https_available: insp.httpsAvailable,
@@ -278,7 +282,7 @@ export function buildAudit(
       impact: "Visitors hit dead ends in the navigation.",
       recommendation: "Fix or remove broken links.",
     });
-  if (insp.elapsedMs > 4000)
+  if (!insp.fetchedVia && insp.elapsedMs > 4000)
     add({
       code: "slow_response",
       severity: "medium",

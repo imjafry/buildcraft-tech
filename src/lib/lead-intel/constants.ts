@@ -252,6 +252,7 @@ export const TASKS = [
   { id: "contact_research", label: "Contact research" },
   { id: "website_analysis", label: "Website analysis" },
   { id: "performance", label: "Performance measurement (Lighthouse)" },
+  { id: "web_scraping", label: "Blocked-site fetching (scraping API)" },
   { id: "qualification", label: "Lead qualification" },
   { id: "personalization", label: "Email personalisation" },
   { id: "email_verification", label: "Email verification" },

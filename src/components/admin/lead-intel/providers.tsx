@@ -68,6 +68,29 @@ const SETTING_FIELDS: Record<
     { key: "strategy", label: "Strategy", type: "select", options: ["mobile", "desktop"] },
   ],
   openstreetmap: [],
+  zenrows: [
+    {
+      key: "js_render",
+      label: "JavaScript rendering",
+      type: "select",
+      options: ["false", "true"],
+      hint: "Headless browser for JS-heavy sites. Costs more credits per request.",
+    },
+    {
+      key: "premium_proxy",
+      label: "Premium (residential) proxies",
+      type: "select",
+      options: ["false", "true"],
+      hint: "Needed for sites with strong bot protection. Costs more credits.",
+    },
+    {
+      key: "proxy_country",
+      label: "Proxy country (optional)",
+      hint: "Two-letter code, e.g. pt or es. Turns on premium proxies.",
+    },
+    { key: "wait_ms", label: "Extra wait after render (ms)", type: "number" },
+    { key: "cost_per_credit", label: "Cost per credit (USD, for estimates)", type: "number" },
+  ],
 };
 
 const SECRET_LABEL: Record<string, string> = {

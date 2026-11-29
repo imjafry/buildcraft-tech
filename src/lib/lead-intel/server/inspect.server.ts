@@ -3,7 +3,14 @@
  * measures what can be measured from HTML and headers. Every finding carries the URL and the
  * excerpt it came from, so nothing is inferred from search snippets.
  */
-import { safeFetch, domainOf, type SafeFetchOptions, type SafeResponse } from "./safe-fetch.server";
+import {
+  safeFetch,
+  domainOf,
+  UnsafeUrlError,
+  type SafeFetchOptions,
+  type SafeResponse,
+} from "./safe-fetch.server";
+import { looksBlocked } from "./providers/zenrows.server";
 
 export interface FreePlatform {
   platform: string;
@@ -385,11 +392,58 @@ export interface Inspection {
   pages: InspectionPage[];
   contacts: FoundContact[];
   brokenLinks: { url: string; status: number | string }[];
+  /** Set when the site blocked our direct fetch and pages were read through a scraping API. */
+  fetchedVia?: string | null;
+  /** Why the direct fetch was not used (blocked status, challenge page or network error). */
+  directError?: string;
+}
+
+/** Fetches a page through a scraping API (e.g. ZenRows) when the site blocks direct requests. */
+export type FallbackFetch = (url: string) => Promise<{ response: SafeResponse; via: string }>;
+
+export type InspectOptions = SafeFetchOptions & {
+  maxPages?: number;
+  checkLinks?: number;
+  fallbackFetch?: FallbackFetch;
+};
+
+/** Direct fetch first; if the site blocks it, retry once through the fallback. */
+async function fetchPage(
+  url: string,
+  opts: InspectOptions,
+  timeoutMs?: number,
+): Promise<{ page: SafeResponse; via: string | null; directError: string }> {
+  const { fallbackFetch } = opts;
+  const direct = stripFallback(opts);
+  let page: SafeResponse | null = null;
+  let directError = "";
+  try {
+    page = await safeFetch(url, timeoutMs ? { ...direct, timeoutMs } : direct);
+    if (!looksBlocked(page.status, page.body, page.headers))
+      return { page, via: null, directError };
+    directError = `Direct request was blocked (HTTP ${page.status}).`;
+  } catch (error) {
+    if (error instanceof UnsafeUrlError || !fallbackFetch) throw error;
+    directError = (error as Error).message;
+  }
+  if (!fallbackFetch) return { page: page!, via: null, directError };
+  try {
+    const r = await fallbackFetch(url);
+    return { page: r.response, via: r.via, directError };
+  } catch (error) {
+    if (page) return { page, via: null, directError };
+    throw new Error(`${directError} Fallback failed: ${(error as Error).message}`.slice(0, 400));
+  }
+}
+
+function stripFallback(opts: InspectOptions): SafeFetchOptions {
+  const { fallbackFetch: _f, maxPages: _m, checkLinks: _c, ...rest } = opts;
+  return rest;
 }
 
 export async function inspectWebsite(
   rawUrl: string,
-  opts: SafeFetchOptions & { maxPages?: number; checkLinks?: number } = {},
+  opts: InspectOptions = {},
 ): Promise<Inspection> {
   const result: Inspection = {
     requestedUrl: rawUrl,
@@ -409,10 +463,14 @@ export async function inspectWebsite(
     pages: [],
     contacts: [],
     brokenLinks: [],
+    fetchedVia: null,
   };
   let home: SafeResponse | null = null;
   try {
-    home = await safeFetch(rawUrl, opts);
+    const r = await fetchPage(rawUrl, opts);
+    home = r.page;
+    result.fetchedVia = r.via;
+    if (r.directError) result.directError = r.directError;
   } catch (error) {
     result.error = (error as Error).message;
   }
@@ -420,7 +478,7 @@ export async function inspectWebsite(
   if (rawUrl.startsWith("http://")) {
     try {
       const https = await safeFetch(rawUrl.replace(/^http:/, "https:"), {
-        ...opts,
+        ...stripFallback(opts),
         method: "HEAD",
         timeoutMs: 8000,
       });
@@ -461,7 +519,9 @@ export async function inspectWebsite(
     .slice(0, opts.maxPages ?? 3);
   for (const link of candidates) {
     try {
-      const page = await safeFetch(link, { ...opts, timeoutMs: 10_000 });
+      const { page } = result.fetchedVia
+        ? await fetchPage(link, opts, 10_000)
+        : { page: await safeFetch(link, { ...stripFallback(opts), timeoutMs: 10_000 }) };
       result.pages.push({
         url: link,
         finalUrl: page.finalUrl,
@@ -482,7 +542,8 @@ export async function inspectWebsite(
     .slice(0, opts.checkLinks ?? 6);
   for (const link of others) {
     try {
-      const r = await safeFetch(link, { ...opts, method: "HEAD", timeoutMs: 6000 });
+      if (result.fetchedVia) break; // the site blocks direct requests; HEAD checks would be noise
+      const r = await safeFetch(link, { ...stripFallback(opts), method: "HEAD", timeoutMs: 6000 });
       if (r.status >= 400 && r.status !== 405)
         result.brokenLinks.push({ url: link, status: r.status });
     } catch {

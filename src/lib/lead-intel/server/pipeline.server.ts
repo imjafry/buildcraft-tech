@@ -20,7 +20,15 @@ import {
 import { discover, type RawPlace } from "./providers/discovery.server";
 import { runPagespeed, type Lighthouse } from "./providers/pagespeed.server";
 import { runWithFallback } from "./providers/runner.server";
-import { inspectWebsite, isSocialUrl, normalizePhone, type Inspection } from "./inspect.server";
+import {
+  inspectWebsite,
+  isSocialUrl,
+  normalizePhone,
+  type FallbackFetch,
+  type Inspection,
+} from "./inspect.server";
+import { zenrowsFetch } from "./providers/zenrows.server";
+import { ProviderError } from "./providers/http.server";
 import { buildAudit } from "./audit.server";
 import {
   detectChain,
@@ -414,6 +422,50 @@ export async function handleSearchFetch(deps: PipelineDeps, job: JobRow) {
 }
 
 // --------------------------------------------------------------- inspection
+/**
+ * Scraping-API fallback for sites that block direct requests, driven by the "web_scraping"
+ * routing (ZenRows by default). Returns undefined when no provider is routed, so inspection
+ * behaves exactly as before.
+ */
+async function scrapingFallback(deps: PipelineDeps): Promise<FallbackFetch | undefined> {
+  const order = await getRouting(deps.db, "web_scraping");
+  if (!order.length) return undefined;
+  return async (url) => {
+    const r = await runWithFallback({
+      task: "web_scraping",
+      order,
+      store: runnerStore(deps.db),
+      maxRetries: 1,
+      call: async ({ provider, secret, settings }) => {
+        if (provider.id !== "zenrows" || !secret)
+          throw new ProviderError("unsupported", `${provider.id} cannot fetch pages.`);
+        const z = await zenrowsFetch(
+          url,
+          secret,
+          settings,
+          deps.fetchImpl ? { fetchImpl: deps.fetchImpl } : {},
+        );
+        const perCredit = Number(settings["cost_per_credit"] ?? 0);
+        return {
+          value: z.response,
+          units: z.credits,
+          cost: Number.isFinite(perCredit) ? perCredit * z.credits : 0,
+        };
+      },
+    });
+    return { response: r.value, via: r.providerId };
+  };
+}
+
+async function inspectionOptions(deps: PipelineDeps) {
+  const fallbackFetch = await scrapingFallback(deps).catch(() => undefined);
+  return {
+    ...(deps.resolve ? { resolve: deps.resolve } : {}),
+    ...(deps.fetchImpl ? { fetchImpl: deps.fetchImpl } : {}),
+    ...(fallbackFetch ? { fallbackFetch } : {}),
+  };
+}
+
 async function loadBusiness(db: ServiceClient, id: string) {
   const { data, error } = await db.from("li_businesses").select("*").eq("id", id).maybeSingle();
   if (error) throw new Error(error.message);
@@ -429,10 +481,7 @@ export async function handleLeadInspect(deps: PipelineDeps, job: JobRow) {
   const contacts: Tables["li_contacts"]["Insert"][] = [];
   const patch: Tables["li_businesses"]["Update"] = {};
   if (b.website_url) {
-    insp = await inspectWebsite(b.website_url, {
-      ...(deps.resolve ? { resolve: deps.resolve } : {}),
-      ...(deps.fetchImpl ? { fetchImpl: deps.fetchImpl } : {}),
-    });
+    insp = await inspectWebsite(b.website_url, await inspectionOptions(deps));
     if (insp.reachable && insp.analysis) {
       evidence.push({
         business_id: b.id,
@@ -701,10 +750,7 @@ export async function handleLeadAudit(deps: PipelineDeps, job: JobRow) {
   if (!b) return { skipped: true };
   let insp = ((job.payload ?? {}) as { inspection?: Inspection | null }).inspection ?? null;
   if (!insp && b.website_url && (job.payload as Record<string, unknown>)["reinspect"]) {
-    insp = await inspectWebsite(b.website_url, {
-      ...(deps.resolve ? { resolve: deps.resolve } : {}),
-      ...(deps.fetchImpl ? { fetchImpl: deps.fetchImpl } : {}),
-    });
+    insp = await inspectWebsite(b.website_url, await inspectionOptions(deps));
   }
   const socialOnly =
     !b.website_url && Boolean(((b.socials ?? {}) as Record<string, string>)["listed_website"]);
