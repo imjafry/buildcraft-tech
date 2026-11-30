@@ -31,6 +31,9 @@ create policy "Users read own profile" on public.profiles for select to authenti
   using (id = auth.uid() or public.is_admin());
 create policy "Users update own profile" on public.profiles for update to authenticated
   using (id = auth.uid() or public.is_admin()) with check (id = auth.uid() or public.is_admin());
+grant select on public.profiles to authenticated;
+grant update (full_name, avatar_url, email, updated_at) on public.profiles to authenticated;
+grant all on public.profiles to service_role;
 create trigger profiles_touch before update on public.profiles
   for each row execute function public.touch_updated_at();
 
@@ -66,6 +69,8 @@ create table if not exists public.audit_logs (
 alter table public.audit_logs enable row level security;
 create policy "Admins read audit log" on public.audit_logs for select to authenticated
   using (public.is_admin());
+grant select on public.audit_logs to authenticated;
+grant all on public.audit_logs to service_role;
 create index if not exists audit_logs_created_idx on public.audit_logs(created_at desc);
 create index if not exists audit_logs_record_idx on public.audit_logs(table_name, record_id);
 

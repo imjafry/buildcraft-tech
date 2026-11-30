@@ -66,12 +66,25 @@
 .ad-page-head p { color: var(--muted-foreground); margin-top: 6px; max-width: 72ch; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .ad-page-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .ad-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
-.ad-search { display: flex; align-items: center; gap: 8px; flex: 1 1 260px; max-width: 420px; padding: 0 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--background); }
+.ad-toolbar > select,
+.ad-toolbar > input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="search"]) {
+  width: auto;
+  flex: 0 1 auto;
+  max-width: 100%;
+}
+.ad-search { display: flex; align-items: center; gap: 8px; flex: 1 1 260px; max-width: 420px; min-width: min(100%, 200px); padding: 0 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--background); }
 .ad-search svg { width: 16px; color: var(--muted-foreground); flex-shrink: 0; }
-.ad-search input { border: 0 !important; box-shadow: none !important; padding-inline: 0 !important; min-height: 40px !important; background: transparent !important; }
+.ad-search input { border: 0 !important; box-shadow: none !important; padding-inline: 0 !important; min-height: 40px !important; background: transparent !important; width: 100% !important; }
 .ad-filter select, .ad select, .ad input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]), .ad textarea { min-height: 40px; padding: 8px 12px; font-size: 0.9rem; border-radius: 8px; }
 .ad select { padding-right: 36px; }
 .ad-filter select { width: auto; }
+@media (max-width: 720px) {
+  .ad-toolbar > select { flex: 1 1 calc(50% - 10px); min-width: 140px; }
+  .ad-toolbar > input.li-num { flex: 0 0 auto; }
+}
+@media (max-width: 480px) {
+  .ad-toolbar > select { flex: 1 1 100%; }
+}
 .ad-segmented { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); }
 .ad-segmented button { min-height: 34px; padding: 0 12px; border: 0; border-radius: 7px; background: transparent; color: var(--muted-foreground); font: inherit; font-size: 0.85rem; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
 .ad-segmented button small { font-size: 0.72rem; color: var(--faint); }

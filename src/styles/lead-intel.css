@@ -1,0 +1,411 @@
+/* ================= Admin → AI Lead Intelligence (extends admin.css; li- prefix only) ================= */
+.li-subnav {
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  margin: -8px 0 22px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--border-soft);
+  scrollbar-width: thin;
+}
+.li-subnav a {
+  flex-shrink: 0;
+  padding: 10px 12px;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  white-space: nowrap;
+}
+.li-subnav a:hover {
+  color: var(--foreground);
+}
+.li-subnav a[data-active] {
+  color: var(--foreground);
+  border-bottom-color: var(--primary);
+}
+.li-mt {
+  margin-top: 12px;
+}
+.li-mb {
+  margin-bottom: 12px;
+}
+.li-two {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 1100px) {
+  .li-two {
+    grid-template-columns: 1fr;
+  }
+}
+.li-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.li-chips button {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--background);
+  color: var(--muted-foreground);
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.li-chips button:hover {
+  border-color: var(--line-strong);
+  color: var(--foreground);
+}
+.li-chips button[aria-pressed="true"] {
+  background: var(--primary-dim);
+  border-color: color-mix(in oklab, var(--primary) 55%, transparent);
+  color: var(--foreground);
+}
+.li-chips button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.li-city-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 8px;
+}
+.li-city {
+  display: grid;
+  gap: 4px;
+  font-size: 0.8rem;
+  color: var(--muted-foreground);
+}
+.li-num {
+  width: 110px !important;
+}
+.li-score {
+  display: inline-grid;
+  place-items: center;
+  min-width: 38px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85rem;
+  border: 1px solid var(--border);
+  color: var(--muted-foreground);
+}
+.li-score[data-tone="lime"] {
+  color: var(--primary-foreground);
+  background: var(--primary);
+  border-color: var(--primary);
+}
+.li-score[data-tone="info"] {
+  color: var(--info);
+  border-color: color-mix(in oklab, var(--info) 50%, transparent);
+  background: color-mix(in oklab, var(--info) 12%, transparent);
+}
+.li-score[data-tone="warn"] {
+  color: var(--warning);
+  border-color: color-mix(in oklab, var(--warning) 45%, transparent);
+}
+.li-progress {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--raised);
+  overflow: hidden;
+  margin: 8px 0 6px;
+}
+.li-progress i {
+  display: block;
+  height: 100%;
+  background: var(--primary);
+  transition: width 0.4s var(--ease-out);
+}
+.li-search-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.li-search-list > li {
+  padding: 12px 0;
+  border-top: 1px solid var(--border-soft);
+  display: grid;
+  gap: 2px;
+}
+.li-search-list > li:first-child {
+  border-top: 0;
+}
+.li-search-list small {
+  color: var(--faint);
+  font-size: 0.78rem;
+}
+.li-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 0.8rem;
+  color: var(--muted-foreground);
+}
+.li-stats b {
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+}
+.li-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.li-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+.li-check > svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--faint);
+}
+.li-check[data-state="ok"] > svg {
+  color: var(--primary);
+}
+.li-check[data-state="warn"] > svg {
+  color: var(--warning);
+}
+.li-check > span {
+  flex: 1;
+}
+.li-check code,
+.li-steps code,
+.ad-callout code,
+.ad-error code {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+.li-audit-top {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.li-meter {
+  display: grid;
+  gap: 2px;
+  padding: 12px;
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  background: var(--background);
+}
+.li-meter span {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  text-transform: capitalize;
+}
+.li-meter strong {
+  font-size: 1.5rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.li-meter small {
+  font-size: 0.7rem;
+  color: var(--faint);
+}
+.li-shot {
+  display: block;
+  max-width: 240px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  margin: 8px 0 4px;
+}
+.li-issues {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.li-issues li {
+  padding: 10px 12px;
+  border: 1px solid var(--border-soft);
+  border-left-width: 3px;
+  border-radius: 8px;
+  display: grid;
+  gap: 4px;
+  background: var(--background);
+}
+.li-issues li[data-sev="high"] {
+  border-left-color: var(--danger);
+}
+.li-issues li[data-sev="medium"] {
+  border-left-color: var(--warning);
+}
+.li-issues p {
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+.li-bullets {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 4px;
+}
+.li-breakdown {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.li-breakdown small {
+  color: var(--muted-foreground);
+  font-size: 0.8rem;
+}
+.li-breakdown .li-progress {
+  margin: 6px 0 4px;
+}
+.li-contacts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.li-contacts li {
+  display: grid;
+  gap: 6px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-soft);
+}
+.li-contacts li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.li-kind {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--faint);
+  min-width: 64px;
+}
+.li-break {
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+.li-ext {
+  color: var(--info);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+.li-ext:hover {
+  color: var(--foreground);
+}
+.li-inline {
+  display: inline-flex;
+  margin: 0 6px 4px 0;
+}
+.li-mono {
+  font-family: var(--font-mono);
+  font-size: 0.82rem !important;
+  line-height: 1.55;
+}
+.li-validation {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 12px;
+  background: var(--background);
+}
+.li-wa-grid,
+.li-wf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 16px;
+}
+.li-provider-list {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.li-star {
+  width: 14px;
+  height: 14px;
+  color: var(--primary);
+  display: inline;
+  vertical-align: -2px;
+}
+.li-routing {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+.li-route {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: 12px;
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  background: var(--background);
+}
+.li-route ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+  font-size: 0.875rem;
+}
+.li-route li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+}
+.li-steps {
+  margin: 0 0 12px;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  color: var(--muted-foreground);
+}
+.li-code-inline {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 6px 8px;
+  border: 1px solid var(--border-soft);
+  border-radius: 6px;
+  background: var(--background);
+  overflow-wrap: anywhere;
+}
+.li-conn {
+  align-items: flex-start !important;
+  flex-wrap: wrap;
+}
+.li-chart {
+  width: 100%;
+}
+.li-dupes {
+  display: grid;
+  gap: 12px;
+}
+@media (max-width: 640px) {
+  .li-wa-grid,
+  .li-wf-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.li-mailtext { white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--font-sans); font-size: 0.9rem; line-height: 1.6; color: var(--foreground); background: var(--background); border: 1px solid var(--border-soft); border-radius: 10px; padding: 14px 16px; margin: 0 0 12px; max-height: 60vh; overflow: auto; }

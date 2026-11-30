@@ -79,13 +79,15 @@ export function MaskedLines({
   lines,
   className = "",
   as: Tag = "h1",
+  id,
 }: {
   lines: ReactNode[];
   className?: string;
   as?: "h1" | "h2" | "p";
+  id?: string;
 }) {
   return (
-    <Tag className={className}>
+    <Tag id={id} className={className}>
       {lines.map((line, i) => (
         <span className="mask-line" key={i}>
           <span className="mask-line-inner" style={{ "--i": i } as CSSProperties}>

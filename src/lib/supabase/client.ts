@@ -19,6 +19,30 @@ export function publicSupabaseConfig(): { url: string; key: string } | null {
   return { url: url.replace(/\/+$/, ""), key };
 }
 
+/**
+ * supabase-js always constructs a Realtime client. On Node < 22 that throws
+ * (“native WebSocket not found”). This app never uses realtime on the server,
+ * so provide a closed stub transport when WebSocket is missing.
+ */
+function realtimeOptions() {
+  if (typeof WebSocket !== "undefined") return {};
+  class ClosedWebSocket {
+    static readonly CONNECTING = 0;
+    static readonly OPEN = 1;
+    static readonly CLOSING = 2;
+    static readonly CLOSED = 3;
+    readyState = ClosedWebSocket.CLOSED;
+    close() {}
+    send() {}
+    addEventListener() {}
+    removeEventListener() {}
+    dispatchEvent() {
+      return false;
+    }
+  }
+  return { transport: ClosedWebSocket as unknown as typeof WebSocket };
+}
+
 let browserClient: TypedClient | null | undefined;
 let serverClient: TypedClient | null | undefined;
 
@@ -40,6 +64,7 @@ export function getSupabase(): TypedClient | null {
           detectSessionInUrl: isBrowser,
           storageKey: ADMIN_AUTH_STORAGE_KEY,
         },
+        realtime: realtimeOptions(),
       })
     : null;
   if (isBrowser) browserClient = client;
@@ -67,5 +92,6 @@ export function supabaseForToken(token: string): TypedClient | null {
   return createClient<Database>(config.url, config.key, {
     global: { headers: { Authorization: `Bearer ${token}` } },
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+    realtime: realtimeOptions(),
   });
 }

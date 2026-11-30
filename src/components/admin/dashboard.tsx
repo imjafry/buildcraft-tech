@@ -68,6 +68,7 @@ function useDashboard() {
         activeSubs,
         timers,
         recentLeads,
+        audit,
       ].find((r) => r.error)?.error;
       if (firstError) throw new Error(friendlyError(firstError));
       return {

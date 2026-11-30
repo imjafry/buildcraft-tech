@@ -152,6 +152,16 @@ offer on /about, low competition), the 24-hour redesign concept (unique), and fo
 
 ## 6. Google ecosystem status (checked 28 Nov 2026, account deepjafry@gmail.com only)
 
+**Update 28 Nov 2026, after deploy:** Search Console property `https://buildcraft.tech/` **verified** (HTML tag);
+`/sitemap.xml` submitted (36 URLs, valid XML, 200 to Googlebot — status showed "Couldn't fetch" in the
+first minutes, which is normal before the first read; re-check in 1–2 days). Indexing requested for `/`,
+`/about` (both already indexed — refresh for new titles) and `/services`, `/work` (were "Discovered –
+currently not indexed"). GA4 `G-2Z8E8DBKD4` is live: no requests before consent; after "Accept all" the
+gtag loads and a page_view is sent (consent state granted); Realtime showed 1 active user.
+Remaining: star `generate_lead` as a key event in GA4 (Admin → Events → Recent events) after the first
+real inquiry arrives — the new GA UI only lists events it has received.
+
+
 | Service | Finding | Next step (needs your approval) |
 | --- | --- | --- |
 | Search Console | URL-prefix property **https://buildcraft.tech/ added 28 Nov 2026** (was missing). HTML-tag code saved as `VITE_GOOGLE_SITE_VERIFICATION` in `.env`. **Not verified yet** — the tag must be live first. | Set the same variable in the hosting build env, deploy, then press **Verify** (Search Console → property → Settings → Ownership verification → HTML tag). Then submit `/sitemap.xml`. |

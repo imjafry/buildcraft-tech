@@ -12,7 +12,10 @@ export const Route = createFileRoute("/admin")({
     const { checkAdmin } = await import("@/components/admin/session");
     const result = await checkAdmin();
     if (result.status === "signed-out")
-      throw redirect({ to: "/admin/login", search: { redirect: location.href } });
+      throw redirect({
+        to: "/admin/login",
+        search: { redirect: `${location.pathname}${location.search}` },
+      });
     if (result.status === "forbidden")
       throw redirect({ to: "/admin/login", search: { reason: "forbidden" } });
     return { admin: result };

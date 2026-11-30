@@ -8,7 +8,6 @@ import { HeroDrawing } from "./hero-drawing";
 import { ServiceVisual } from "./service-visual";
 import { ProjectIndex } from "./project-index";
 import { ReviewsCarousel } from "./reviews";
-import { BrandCube } from "./brand";
 
 function Hero() {
   const { home, site, services } = useSite();
@@ -304,39 +303,96 @@ function Reviews() {
   );
 }
 
-function Studio() {
-  const { home, about, site } = useSite();
+/** Neon BuildCraft cube loop — plays while in view; still frame when reduced motion. */
+function StudioCube() {
+  const wrap = useRef<HTMLDivElement>(null);
+  const video = useRef<HTMLVideoElement>(null);
+  const reduce = useReducedMotion();
+
+  useEffect(() => {
+    const node = wrap.current;
+    const clip = video.current;
+    if (!node || !clip) return;
+    if (reduce) {
+      clip.pause();
+      clip.currentTime = 0;
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry) return;
+        if (entry.isIntersecting) void clip.play().catch(() => {});
+        else clip.pause();
+      },
+      { threshold: 0.35 },
+    );
+    io.observe(node);
+    return () => io.disconnect();
+  }, [reduce]);
+
   return (
-    <section className="section studio" aria-labelledby="studio-title">
+    <div className="studio-cube" ref={wrap}>
+      <div className="studio-cube-glow" aria-hidden="true" />
+      <video
+        ref={video}
+        className="studio-cube-video"
+        src="/buildcraft-cube-animated.mp4"
+        poster="/brand/buildcraft-icon.png"
+        muted
+        playsInline
+        loop
+        autoPlay={!reduce}
+        preload="metadata"
+        aria-hidden="true"
+      />
+    </div>
+  );
+}
+
+function Studio() {
+  const { home, site } = useSite();
+  const section = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: section,
+    offset: ["start 80%", "end 40%"],
+  });
+  const rule = useSpring(scrollYProgress, { stiffness: 90, damping: 26 });
+
+  return (
+    <section className="section studio" aria-labelledby="studio-title" ref={section}>
       <div className="wrap studio-grid">
-        <Reveal className="studio-portrait">
-          {about.portraitUrl ? (
-            <img
-              src={about.portraitUrl}
-              alt={about.portraitAlt}
-              loading="lazy"
-              width={900}
-              height={1100}
-            />
-          ) : (
-            <div className="studio-mark" aria-hidden="true">
-              <BrandCube size={96} />
-            </div>
-          )}
-        </Reveal>
         <div className="studio-copy">
-          <h2 id="studio-title" className="h-block">
-            {home.studioTitle}
-          </h2>
-          <p className="body-copy">{home.studioBody}</p>
-          <p className="studio-sign">
-            <strong>{site.founder}</strong>
-            <span>{site.founderRole}</span>
-          </p>
-          <Link to="/about" className="text-link">
-            More about the studio
-          </Link>
+          <Reveal>
+            <p className="kicker">{site.founderRole}</p>
+          </Reveal>
+          <MaskedLines
+            as="h2"
+            id="studio-title"
+            lines={[home.studioTitle]}
+            className="display studio-title"
+          />
+          <Reveal className="studio-body" delay={0.12}>
+            <p className="lede">{home.studioBody}</p>
+          </Reveal>
+          <Reveal className="studio-foot" delay={0.2}>
+            <motion.span
+              className="studio-rule"
+              style={{ scaleX: reduce ? 1 : rule }}
+              aria-hidden="true"
+            />
+            <p className="studio-sign">
+              <strong>{site.founder}</strong>
+              <span>{site.location}</span>
+            </p>
+            <Link to="/about" className="text-link">
+              More about the studio <ArrowRight aria-hidden="true" />
+            </Link>
+          </Reveal>
         </div>
+        <Reveal className="studio-visual" delay={0.08}>
+          <StudioCube />
+        </Reveal>
       </div>
     </section>
   );

@@ -54,7 +54,57 @@ export function LoginPage({
   );
   const [mode, setMode] = useState<"login" | "reset">("login");
   const [sent, setSent] = useState(false);
+  const [booting, setBooting] = useState(true);
+  useEffect(() => {
+    let cancelled = false;
+    // Never leave the page stuck on the boot screen if auth is slow or offline.
+    const timeout = window.setTimeout(() => {
+      if (!cancelled) setBooting(false);
+    }, 2500);
+    const run = async () => {
+      if (!isSupabaseConfigured()) {
+        if (!cancelled) setBooting(false);
+        return;
+      }
+      // Already signed in as admin → skip the form and continue into the studio.
+      try {
+        const supabase = getSupabase();
+        if (!supabase) {
+          if (!cancelled) setBooting(false);
+          return;
+        }
+        const { data } = await supabase.auth.getSession();
+        if (data.session) {
+          const { data: isAdmin } = await supabase.rpc("is_admin");
+          if (!cancelled && isAdmin === true) {
+            const target =
+              redirect && redirect.startsWith("/admin") && !redirect.startsWith("/admin/login")
+                ? redirect
+                : "/admin";
+            await navigate({ to: target });
+            return;
+          }
+          if (isAdmin !== true) await supabase.auth.signOut();
+        }
+      } catch {
+        // Fall through to the form if session check fails.
+      }
+      if (!cancelled) setBooting(false);
+    };
+    void run();
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timeout);
+    };
+  }, [navigate, redirect]);
   if (!isSupabaseConfigured()) return <NotConfigured />;
+  if (booting) {
+    return (
+      <div className="ad-boot" role="status">
+        Loading sign in…
+      </div>
+    );
+  }
   const supabase = getSupabase()!;
   const submit = async () => {
     setError("");
