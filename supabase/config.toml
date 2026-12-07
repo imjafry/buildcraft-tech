@@ -1,1 +1,6 @@
 project_id = "ynmxbeabmyenccwlewhb"
+
+# The platform checks the service-role JWT signature. The function then requires
+# role=service_role, so the anon key and signed-in user tokens are rejected.
+[functions.send-email]
+verify_jwt = true

@@ -279,6 +279,9 @@
 .field-hint { color: var(--muted-foreground); font-size: var(--t-sm); margin-top: -4px; }
 .field-error, .form-error { color: var(--danger); font-size: var(--t-sm); }
 .form-error { padding: 12px 14px; border: 1px solid color-mix(in oklab, var(--danger) 50%, transparent); border-radius: var(--radius); background: color-mix(in oklab, var(--danger) 8%, transparent); margin-bottom: 16px; }
+.form-alert { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; margin-bottom: 20px; border: 1px solid color-mix(in oklab, var(--primary) 55%, transparent); border-radius: var(--radius); background: color-mix(in oklab, var(--primary) 14%, transparent); color: var(--foreground); }
+.form-alert svg { width: 18px; height: 18px; flex: none; margin-top: 3px; color: var(--primary); }
+.form-alert p { margin: 0; }
 .form-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 12px; margin-top: 12px; }
 .form-note { color: var(--muted-foreground); font-size: var(--t-sm); margin-top: 18px; }
 .form-actions .form-note { margin: 0 auto 0 0; max-width: 46ch; }
