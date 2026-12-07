@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Code2, Compass, Rocket, Ruler } from "lucide-react";
 import { useSite } from "./site-context";
 import { MaskedLines, Reveal } from "./motion";
 import { HeroDrawing } from "./hero-drawing";
@@ -194,22 +194,37 @@ function SelectedWork() {
 
 function Approach() {
   const { home } = useSite();
+  const list = useRef<HTMLUListElement>(null);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: list, offset: ["start 75%", "end 45%"] });
+  const progress = useSpring(scrollYProgress, { stiffness: 100, damping: 28 });
   return (
     <section className="section approach" aria-labelledby="approach-title">
       <div className="wrap approach-grid">
         <div className="approach-head">
+          <p className="mono approach-label">01 / DELIVERY PRINCIPLES</p>
           <h2 id="approach-title" className="h-section">
             {home.approachTitle}
           </h2>
+          <p className="approach-note">Clear decisions. Visible progress. Work built to keep moving.</p>
         </div>
-        <ul className="approach-list">
-          {home.approachPoints.map((p, i) => (
-            <Reveal as="li" key={p.title} delay={i * 0.05}>
-              <h3>{p.title}</h3>
-              <p>{p.body}</p>
-            </Reveal>
-          ))}
-        </ul>
+        <div className="approach-list-shell">
+          <div className="approach-rail" aria-hidden="true">
+            <motion.span style={{ scaleY: reduced ? 1 : progress }} />
+          </div>
+          <ul className="approach-list" ref={list}>
+            {home.approachPoints.map((p, i) => (
+              <Reveal as="li" className="approach-item" key={p.title} delay={i * 0.07}>
+                <span className="approach-number mono">{String(i + 1).padStart(2, "0")}</span>
+                <div className="approach-copy">
+                  <h3>{p.title}</h3>
+                  <p>{p.body}</p>
+                </div>
+                <ArrowUpRight className="approach-arrow" aria-hidden="true" />
+              </Reveal>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
@@ -221,10 +236,11 @@ function ProcessTrack() {
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 85%", "end 55%"] });
   const fill = useSpring(scrollYProgress, { stiffness: 100, damping: 28 });
+  const marks = [Compass, Ruler, Code2, Rocket] as const;
   return (
     <section className="section process-track" aria-labelledby="process-title">
       <div className="wrap">
-        <Reveal className="section-head">
+        <Reveal className="section-head process-track-head">
           <h2 id="process-title" className="h-section">
             From first idea to launch.
           </h2>
@@ -235,18 +251,32 @@ function ProcessTrack() {
             </Link>
           </p>
         </Reveal>
-        <ol className="track" ref={ref}>
+        <ol className="track" ref={ref} aria-label="Four stages from discovery to launch">
           <motion.span
             className="track-fill"
             style={{ scaleX: reduced ? 1 : fill }}
             aria-hidden="true"
           />
           {process.map((stage, i) => (
-            <li key={stage.id}>
-              <span className="track-step mono">{String(i + 1).padStart(2, "0")}</span>
+            <motion.li
+              key={stage.id}
+              className="track-item"
+              initial={reduced ? false : { opacity: 0, y: 22 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: reduced ? 0 : 0.65, delay: reduced ? 0 : i * 0.1, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <span className="track-node" aria-hidden="true" />
+              <div className="track-topline">
+                <span className="track-step mono">{String(i + 1).padStart(2, "0")}</span>
+                {(() => {
+                  const Mark = marks[i] ?? Compass;
+                  return <Mark className="track-icon" aria-hidden="true" />;
+                })()}
+              </div>
               <h3>{stage.title}</h3>
               <p>{stage.summary}</p>
-            </li>
+            </motion.li>
           ))}
         </ol>
       </div>
@@ -303,52 +333,6 @@ function Reviews() {
   );
 }
 
-/** Neon BuildCraft cube loop — plays while in view; still frame when reduced motion. */
-function StudioCube() {
-  const wrap = useRef<HTMLDivElement>(null);
-  const video = useRef<HTMLVideoElement>(null);
-  const reduce = useReducedMotion();
-
-  useEffect(() => {
-    const node = wrap.current;
-    const clip = video.current;
-    if (!node || !clip) return;
-    if (reduce) {
-      clip.pause();
-      clip.currentTime = 0;
-      return;
-    }
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry) return;
-        if (entry.isIntersecting) void clip.play().catch(() => {});
-        else clip.pause();
-      },
-      { threshold: 0.35 },
-    );
-    io.observe(node);
-    return () => io.disconnect();
-  }, [reduce]);
-
-  return (
-    <div className="studio-cube" ref={wrap}>
-      <div className="studio-cube-glow" aria-hidden="true" />
-      <video
-        ref={video}
-        className="studio-cube-video"
-        src="/buildcraft-cube-animated.mp4"
-        poster="/brand/buildcraft-icon.png"
-        muted
-        playsInline
-        loop
-        autoPlay={!reduce}
-        preload="metadata"
-        aria-hidden="true"
-      />
-    </div>
-  );
-}
-
 function Studio() {
   const { home, site } = useSite();
   const section = useRef<HTMLElement>(null);
@@ -358,6 +342,12 @@ function Studio() {
     offset: ["start 80%", "end 40%"],
   });
   const rule = useSpring(scrollYProgress, { stiffness: 90, damping: 26 });
+  const initials = site.founder
+    .trim()
+    .split(/\s+/)
+    .map((part) => part.charAt(0))
+    .join("")
+    .slice(0, 3);
 
   return (
     <section className="section studio" aria-labelledby="studio-title" ref={section}>
@@ -391,7 +381,38 @@ function Studio() {
           </Reveal>
         </div>
         <Reveal className="studio-visual" delay={0.08}>
-          <StudioCube />
+          <div className="studio-signal">
+            <div className="studio-signal-head">
+              <span className="mono">BUILDCRAFT / STUDIO MODEL</span>
+              <span className="studio-signal-status"><i aria-hidden="true" /> FOUNDER-LED</span>
+            </div>
+            <div className="studio-signal-canvas">
+              <svg className="studio-signal-route" viewBox="0 0 560 320" aria-hidden="true">
+                <path className="studio-route-guide" d="M24 254H132V190H252V126H372V64H532" />
+                <motion.path
+                  className="studio-route-active"
+                  d="M24 254H132V190H252V126H372V64H532"
+                  style={{ pathLength: reduce ? 1 : rule }}
+                />
+                <rect className="studio-route-node" x="18" y="248" width="12" height="12" />
+                <rect className="studio-route-node" x="246" y="120" width="12" height="12" />
+                <rect className="studio-route-node" x="526" y="58" width="12" height="12" />
+              </svg>
+              <p className="studio-signal-monogram" aria-hidden="true">{initials || "J"}</p>
+              <p className="studio-signal-caption mono">ONE ENGINEER / FULL PRODUCT OWNERSHIP</p>
+            </div>
+            <div className="studio-signal-foot">
+              <div>
+                <span className="mono">FOUNDER</span>
+                <strong>{site.founder}</strong>
+              </div>
+              <div>
+                <span className="mono">BASED IN</span>
+                <strong>{site.location}</strong>
+              </div>
+              <span className="studio-signal-world mono">WORKING WORLDWIDE</span>
+            </div>
+          </div>
         </Reveal>
       </div>
     </section>

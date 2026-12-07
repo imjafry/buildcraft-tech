@@ -924,7 +924,7 @@ export async function handleLeadScore(deps: PipelineDeps, job: JobRow) {
   });
   const search = b.search_id ? await loadSearch(db, b.search_id) : null;
   const filters = (search?.filters ?? {}) as SearchFilters;
-  const issues = ((audit?.issues ?? []) as unknown as { code: string; severity: string }[]) ?? [];
+  const issues = (audit?.issues ?? []) as unknown as { code: string; severity: string }[];
   const primary = (contacts ?? []).find(
     (c) => c.kind === "email" && c.is_primary && c.verification_status === "verified",
   );

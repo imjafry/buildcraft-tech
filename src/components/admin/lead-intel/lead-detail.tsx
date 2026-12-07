@@ -160,7 +160,7 @@ export function LeadDetailPage({ id }: { id: string }) {
     );
   const b = data.b;
   const audit = data.audits[auditIdx] ?? null;
-  const issues = ((audit?.issues ?? []) as unknown as Issue[]) ?? [];
+  const issues = (audit?.issues ?? []) as unknown as Issue[];
   const lh = audit?.lighthouse as {
     scores?: Record<string, number | null>;
     lab?: Record<string, { display: string }>;
