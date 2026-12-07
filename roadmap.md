@@ -22,3 +22,4 @@
 - [x] Supabase migrations in supabase/migrations
 - [x] Cookie consent popup with Consent Mode + privacy page
 - [x] SEO: canonical, JSON-LD, sitemap.xml, robots, SEO/ads README
+- [x] Refine the home process, founder-led studio and engineering-principles sections with responsive motion; remove the studio image and verify reduced motion.
