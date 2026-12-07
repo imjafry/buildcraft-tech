@@ -1,7 +1,8 @@
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Loader2 } from "lucide-react";
+import { toast } from "sonner";
 import { emptyInquiry, inquirySchema, type Inquiry } from "@/lib/inquiry";
 import { inquiryFingerprint, web3FormsSubmitter } from "@/lib/inquiry-submission";
 import { submitInquiry } from "@/lib/forms.functions";
@@ -45,6 +46,22 @@ export function Field({
   );
 }
 
+export function FormNotice({ message }: { message: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!message) return;
+    ref.current?.focus();
+    ref.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [message]);
+  if (!message) return null;
+  return (
+    <div className="form-alert" role="alert" tabIndex={-1} ref={ref}>
+      <Check aria-hidden="true" />
+      <p>{message}</p>
+    </div>
+  );
+}
+
 const steps = [
   { label: "You", fields: ["name", "email", "company"] },
   { label: "Your project", fields: ["projectType", "budget", "timeline"] },
@@ -61,7 +78,7 @@ export function ContactPage({ service }: { service?: string | undefined }) {
   const [step, setStep] = useState(0);
   const [errors, setErrors] = useState<Partial<Record<keyof Inquiry, string>>>({});
   const [sending, setSending] = useState(false);
-  const [done, setDone] = useState(false);
+  const [notice, setNotice] = useState("");
   const [submitError, setSubmitError] = useState("");
   const startedAt = useRef(Date.now());
   const sent = useRef(new Set<string>());
@@ -99,6 +116,7 @@ export function ContactPage({ service }: { service?: string | undefined }) {
     }
     setSending(true);
     setSubmitError("");
+    setNotice("");
     try {
       const outcome = await submitInquiry({
         data: { ...result.data, website: form.website, startedAt: startedAt.current },
@@ -110,7 +128,14 @@ export function ContactPage({ service }: { service?: string | undefined }) {
         if (!mail.ok && !outcome.stored) throw new Error(mail.error);
       }
       sent.current.add(fingerprint);
-      setDone(true);
+      const first = result.data.name.split(" ")[0];
+      setForm({ ...emptyInquiry, projectType: matched ?? "" });
+      setStep(0);
+      setErrors({});
+      setNotice(
+        `Inquiry sent. Thanks, ${first}. We’ll reply by email at ${result.data.email}.`,
+      );
+      toast.success("Inquiry sent. We’ll reply by email.");
       // Counted only after the inquiry was accepted by the server or delivered by email.
       trackEvent("generate_lead", { form_name: "project_inquiry" });
     } catch (error) {
@@ -172,27 +197,6 @@ export function ContactPage({ service }: { service?: string | undefined }) {
           </p>
         </div>
         <div className="contact-form-wrap">
-          {done ? (
-            <motion.div
-              className="form-success"
-              role="status"
-              initial={reduced ? false : { opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: easeOut }}
-            >
-              <span className="success-mark" aria-hidden="true">
-                <Check />
-              </span>
-              <h2 className="h-block">Inquiry sent.</h2>
-              <p className="body-copy">
-                Thanks, {form.name.split(" ")[0]}. Your project details have been received and you
-                will get a reply by email at {form.email}.
-              </p>
-              <Link to="/work" className="btn btn-ghost">
-                Meanwhile, see the work
-              </Link>
-            </motion.div>
-          ) : (
             <form
               ref={formRef}
               noValidate
@@ -202,6 +206,7 @@ export function ContactPage({ service }: { service?: string | undefined }) {
               }}
               aria-label="Project inquiry"
             >
+              <FormNotice message={notice} />
               <ol className="form-steps" aria-label="Form progress">
                 {steps.map((s, i) => (
                   <li
@@ -370,7 +375,6 @@ export function ContactPage({ service }: { service?: string | undefined }) {
                 .
               </p>
             </form>
-          )}
         </div>
       </section>
     </>

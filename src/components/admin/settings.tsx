@@ -189,7 +189,7 @@ export function SettingsPage() {
                 <p className="ad-muted">
                   Automatic emails (new-request alerts, challenge updates) are off. Set{" "}
                   <code>RESEND_API_KEY</code>, <code>EMAIL_FROM</code> and{" "}
-                  <code>ADMIN_NOTIFICATION_EMAIL</code> on the server. Until then, contact-form
+                  <code>ADMIN_NOTIFICATION_EMAIL</code> as Supabase secrets. Until then, contact-form
                   notifications still arrive through Web3Forms and you can copy challenge emails
                   from each request.
                 </p>

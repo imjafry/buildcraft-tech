@@ -17,7 +17,7 @@ Optional:
 
 | Variable | Purpose |
 | --- | --- |
-| `RESEND_API_KEY`, `EMAIL_FROM`, `ADMIN_NOTIFICATION_EMAIL` | Transactional email via Resend (new-request alerts, challenge emails, visitor acknowledgements). Without them email is skipped and shown as “not configured” in the admin. |
+| Supabase secrets `RESEND_API_KEY`, `EMAIL_FROM`, `ADMIN_NOTIFICATION_EMAIL` | Transactional email via Resend, used only by the `send-email` Edge Function. Do not put the Resend key in the app env. Without `RESEND_API_KEY`, email is skipped and shown as “not configured” in the admin. |
 | `VITE_WEB3FORMS_ACCESS_KEY` | Contact-form email fallback (a public key is already built in). |
 | `VITE_GA_MEASUREMENT_ID`, `VITE_GOOGLE_SITE_VERIFICATION` | Analytics after consent; Search Console verification. |
 

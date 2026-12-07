@@ -20,9 +20,9 @@ export const getEmailStatus = createServerFn({ method: "GET" }).handler(
   > => {
     const g = await guard();
     if ("error" in g) return { ok: false, error: g.error ?? "" };
-    const { emailConfig } = await import("./server/email.server");
+    const { getEmailConfig } = await import("./server/email.server");
     const { siteUrl } = await import("./server/request.server");
-    const c = emailConfig();
+    const c = await getEmailConfig();
     return {
       ok: true,
       configured: c.configured,
@@ -120,8 +120,8 @@ export const sendChallengeEmail = createServerFn({ method: "POST" })
       .eq("id", data.id)
       .single();
     if (error || !sub) return { ok: false, error: "Challenge not found." };
-    const { sendEmail, emailConfig } = await import("./server/email.server");
-    const adminTo = emailConfig().adminTo;
+    const { sendEmail, getEmailConfig } = await import("./server/email.server");
+    const adminTo = (await getEmailConfig()).adminTo;
     const status = await sendEmail({
       to: sub.email,
       subject: data.subject,
@@ -142,7 +142,7 @@ export const sendChallengeEmail = createServerFn({ method: "POST" })
       return {
         ok: false,
         error:
-          "Email delivery is not configured yet. Add RESEND_API_KEY and EMAIL_FROM, or copy the message and send it yourself.",
+          "Email delivery is not configured yet. Set RESEND_API_KEY in Supabase secrets, or copy the message and send it yourself.",
       };
     }
     if (status === "failed")

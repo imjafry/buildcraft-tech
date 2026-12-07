@@ -7,7 +7,7 @@ import {
   type KeyboardEvent,
 } from "react";
 import { Link } from "@tanstack/react-router";
-import { motion, useReducedMotion } from "framer-motion";
+import { toast } from "sonner";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -19,8 +19,8 @@ import {
   X,
 } from "lucide-react";
 import { useSite } from "./site-context";
-import { MaskedLines, Reveal, easeOut } from "./motion";
-import { Field } from "./contact";
+import { MaskedLines, Reveal } from "./motion";
+import { Field, FormNotice } from "./contact";
 import {
   attachmentRules,
   challengeSchema,
@@ -185,21 +185,17 @@ function Comparison() {
 }
 
 /* ---------- Submission form ---------- */
-type Phase = "idle" | "sending" | "uploading" | "done";
+type Phase = "idle" | "sending" | "uploading";
 
 function ChallengeForm() {
   const { challenge } = useSite();
-  const reduced = useReducedMotion();
   const [form, setForm] = useState<ChallengeInput>(emptyChallenge);
   const [errors, setErrors] = useState<Partial<Record<keyof ChallengeInput, string>>>({});
   const [files, setFiles] = useState<File[]>([]);
   const [fileError, setFileError] = useState("");
   const [phase, setPhase] = useState<Phase>("idle");
   const [submitError, setSubmitError] = useState("");
-  const [result, setResult] = useState<{
-    reference?: string | undefined;
-    uploadNote?: string | undefined;
-  }>({});
+  const [notice, setNotice] = useState("");
   const [dragOver, setDragOver] = useState(false);
   const startedAt = useRef(Date.now());
   const formRef = useRef<HTMLFormElement>(null);
@@ -249,6 +245,7 @@ function ChallengeForm() {
     }
     setErrors({});
     setSubmitError("");
+    setNotice("");
     setPhase("sending");
     try {
       const outcome = await submitChallenge({
@@ -299,8 +296,20 @@ function ChallengeForm() {
         });
         if (!mail.ok) throw new Error(mail.error);
       }
-      setResult({ reference: outcome.reference, uploadNote });
-      setPhase("done");
+      const reference =
+        outcome.reference && outcome.reference !== "BC-RECEIVED"
+          ? ` Reference ${outcome.reference}.`
+          : "";
+      const email = parsed.data.email;
+      setForm(emptyChallenge);
+      setFiles([]);
+      setErrors({});
+      setFileError("");
+      setPhase("idle");
+      setNotice(
+        `Request received.${reference} We’ll review your website and email ${email} to confirm whether we can take it on.${uploadNote ? ` ${uploadNote}` : ""}`,
+      );
+      toast.success("Request received. We’ll confirm by email.");
       trackEvent("generate_lead", { form_name: "24_hour_challenge" });
     } catch (error) {
       setPhase("idle");
@@ -309,34 +318,6 @@ function ChallengeForm() {
       );
     }
   };
-
-  if (phase === "done") {
-    return (
-      <motion.div
-        className="form-success"
-        role="status"
-        initial={reduced ? false : { opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: easeOut }}
-      >
-        <span className="success-mark" aria-hidden="true">
-          <Check />
-        </span>
-        <h3 className="h-block">Request received.</h3>
-        {result.reference && result.reference !== "BC-RECEIVED" && (
-          <p className="mono success-ref">Reference {result.reference}</p>
-        )}
-        <p className="body-copy">
-          We’ll review your website and brief, then email {form.email} to confirm whether we can
-          take it on. The 24 hours start only once your request is accepted and complete.
-        </p>
-        {result.uploadNote && <p className="form-error">{result.uploadNote}</p>}
-        <Link to="/work" className="btn btn-ghost">
-          See our work while you wait
-        </Link>
-      </motion.div>
-    );
-  }
 
   const busy = phase !== "idle";
   return (
@@ -350,6 +331,7 @@ function ChallengeForm() {
       }}
       aria-label="24-hour challenge request"
     >
+      <FormNotice message={notice} />
       <div className="hp" aria-hidden="true">
         <label>
           Leave this field empty

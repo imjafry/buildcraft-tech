@@ -47,8 +47,8 @@ export const submitInquiry = createServerFn({ method: "POST" })
         ),
       };
     }
-    const { emailConfig, sendEmail } = await import("./server/email.server");
-    const config = emailConfig();
+    const { getEmailConfig, sendEmail } = await import("./server/email.server");
+    const config = await getEmailConfig();
     let emailed = false;
     if (config.configured && config.adminTo) {
       const status = await sendEmail({
@@ -97,8 +97,8 @@ export const submitChallenge = createServerFn({ method: "POST" })
       };
     }
     const record = created as { id: string; reference: string; upload_token: string };
-    const { emailConfig, sendEmail } = await import("./server/email.server");
-    const config = emailConfig();
+    const { getEmailConfig, sendEmail } = await import("./server/email.server");
+    const config = await getEmailConfig();
     let emailed = false;
     if (config.configured) {
       const [adminStatus] = await Promise.all([

@@ -14,7 +14,7 @@ export const Route = createFileRoute("/admin")({
     if (result.status === "signed-out")
       throw redirect({
         to: "/admin/login",
-        search: { redirect: `${location.pathname}${location.search}` },
+        search: { redirect: `${location.pathname}${location.searchStr}` },
       });
     if (result.status === "forbidden")
       throw redirect({ to: "/admin/login", search: { reason: "forbidden" } });
