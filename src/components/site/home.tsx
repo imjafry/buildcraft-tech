@@ -258,14 +258,7 @@ function ProcessTrack() {
             aria-hidden="true"
           />
           {process.map((stage, i) => (
-            <motion.li
-              key={stage.id}
-              className="track-item"
-              initial={reduced ? false : { opacity: 0, y: 22 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: reduced ? 0 : 0.65, delay: reduced ? 0 : i * 0.1, ease: [0.22, 1, 0.36, 1] }}
-            >
+            <Reveal as="li" key={stage.id} className="track-item" delay={i * 0.1}>
               <span className="track-node" aria-hidden="true" />
               <div className="track-topline">
                 <span className="track-step mono">{String(i + 1).padStart(2, "0")}</span>
@@ -276,7 +269,7 @@ function ProcessTrack() {
               </div>
               <h3>{stage.title}</h3>
               <p>{stage.summary}</p>
-            </motion.li>
+            </Reveal>
           ))}
         </ol>
       </div>
