@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import type { ProjectSummary } from "@/lib/content/types";
 import { Reveal } from "./motion";
+import { ScrollPreview } from "./scroll-preview";
 
 /** Static cover frame. Shows a drawn frame (not a stock image) when no cover is uploaded. */
 export function ProjectCover({
@@ -41,8 +42,9 @@ export function ProjectCover({
 }
 
 /**
- * Editorial project list. Each entry carries its own always-visible cover; nothing
- * appears or follows the cursor on hover.
+ * Editorial project grid. Each entry is a browser frame holding the project's full-page
+ * capture, which scrolls top to bottom while the card is hovered (or in view on touch
+ * screens). The whole card links to the case study.
  */
 export function ProjectIndex({
   projects,
@@ -55,25 +57,25 @@ export function ProjectIndex({
   return (
     <ol className="project-index">
       {projects.map((project, i) => (
-        <Reveal
-          as="li"
-          key={project.id}
-          className={`project-entry ${i === 0 && project.featured ? "is-lead" : ""}`}
-        >
+        <Reveal as="li" key={project.id} className="project-entry" delay={(i % 2) * 0.08}>
           <Link to="/work/$slug" params={{ slug: project.slug }} className="project-entry-link">
             <div className="project-entry-media">
-              <ProjectCover
+              <ScrollPreview
                 project={project}
                 priority={i === 0}
-                sizes="(max-width: 860px) 100vw, 55vw"
+                sizes="(max-width: 860px) 100vw, 58vw"
               />
             </div>
             <div className="project-entry-copy">
               <p className="project-entry-meta">
                 <span>{project.category}</span>
+                {project.clientName && <span>{project.clientName}</span>}
                 {project.year && <span>{project.year}</span>}
               </p>
               <Heading className="project-entry-title">{project.title}</Heading>
+              <span className="project-entry-cta" aria-hidden="true">
+                <ArrowUpRight />
+              </span>
               {project.summary && <p className="project-entry-summary">{project.summary}</p>}
               {project.results.length > 0 && (
                 <dl className="project-entry-results">
@@ -85,9 +87,6 @@ export function ProjectIndex({
                   ))}
                 </dl>
               )}
-              <span className="project-entry-cta">
-                Read the case study <ArrowUpRight aria-hidden="true" />
-              </span>
             </div>
           </Link>
         </Reveal>

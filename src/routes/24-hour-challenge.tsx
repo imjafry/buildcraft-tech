@@ -8,9 +8,12 @@ export const Route = createFileRoute("/24-hour-challenge")({
   loader: () => siteData(),
   head: ({ loaderData }) => {
     const faqs = (loaderData?.faqs ?? []).filter((f) => f.scope === "challenge");
+    const showcased = [...(loaderData?.projects ?? [])].sort(
+      (a, b) => Number(b.featured) - Number(a.featured),
+    );
     return pageHead(
       "24-hour website redesign challenge",
-      "Submit your website. Once your request is accepted and the brief is complete, BuildCraft designs a redesign concept within 24 hours and sends a private preview.",
+      "Get a redesigned homepage concept for your business website within 24 hours of accepting your brief — desktop and mobile, shared as a private preview.",
       false,
       {
         path: "/24-hour-challenge",
@@ -21,12 +24,28 @@ export const Route = createFileRoute("/24-hour-challenge")({
             "@context": "https://schema.org",
             "@type": "Service",
             name: "24-hour website redesign challenge",
-            serviceType: "Website redesign concept",
+            serviceType: "Website redesign",
+            alternateName: "24-hour website redesign",
             description: loaderData?.challenge.intro,
             url: absoluteUrl("/24-hour-challenge"),
             provider: { "@id": `${SITE_URL}/#organization` },
             areaServed: "Worldwide",
           },
+          ...(showcased.length
+            ? [
+                {
+                  "@context": "https://schema.org",
+                  "@type": "ItemList",
+                  name: "Websites designed and built by BuildCraft",
+                  itemListElement: showcased.map((p, i) => ({
+                    "@type": "ListItem",
+                    position: i + 1,
+                    url: absoluteUrl(`/work/${p.slug}`),
+                    name: p.title,
+                  })),
+                },
+              ]
+            : []),
           ...(faqs.length
             ? [
                 {
