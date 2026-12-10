@@ -3,7 +3,7 @@ import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "framer-m
 import { ArrowUpRight } from "lucide-react";
 import { useSite } from "./site-context";
 import { MaskedLines, easeOut } from "./motion";
-import { ProjectCover } from "./project-index";
+import { ScrollPreview } from "./scroll-preview";
 
 export function WorkPage({ category }: { category?: string | undefined }) {
   const { projects, categories, site, home } = useSite();
@@ -76,7 +76,7 @@ export function WorkPage({ category }: { category?: string | undefined }) {
                     transition={{ duration: 0.55, ease: easeOut }}
                   >
                     <Link to="/work/$slug" params={{ slug: p.slug }} className="work-card-link">
-                      <ProjectCover
+                      <ScrollPreview
                         project={p}
                         priority={i < 2}
                         sizes="(max-width: 860px) 100vw, 50vw"

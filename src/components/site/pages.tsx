@@ -5,7 +5,7 @@ import { ArrowUpRight, Check } from "lucide-react";
 import { useSite } from "./site-context";
 import { MaskedLines, Reveal } from "./motion";
 import { ServiceVisual } from "./service-visual";
-import { ProjectCover } from "./project-index";
+import { ScrollPreview } from "./scroll-preview";
 import { BrandCube } from "./brand";
 
 /* ================= Services ================= */
@@ -103,7 +103,7 @@ export function ServicesPage() {
                   {related.map((p) => (
                     <li key={p.id}>
                       <Link to="/work/$slug" params={{ slug: p.slug }}>
-                        <ProjectCover project={p} sizes="(max-width: 760px) 100vw, 33vw" />
+                        <ScrollPreview project={p} sizes="(max-width: 760px) 100vw, 33vw" />
                         <span>{p.title}</span>
                       </Link>
                     </li>
