@@ -1,7 +1,19 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Code2, Compass, Rocket, Ruler } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Code2,
+  Compass,
+  CreditCard,
+  Database,
+  PanelsTopLeft,
+  Rocket,
+  Ruler,
+  Smartphone,
+  Sparkles,
+} from "lucide-react";
 import { useSite } from "./site-context";
 import { MaskedLines, Reveal } from "./motion";
 import { HeroDrawing } from "./hero-drawing";
@@ -279,29 +291,46 @@ function ProcessTrack() {
 
 function Stack() {
   const { home } = useSite();
+  const marks = [PanelsTopLeft, Smartphone, Database, CreditCard, Sparkles] as const;
   return (
     <section className="section stack" aria-labelledby="stack-title">
       <div className="wrap">
-        <Reveal className="section-head">
+        <Reveal className="section-head stack-head">
+          <p className="mono stack-kicker">03 / ENGINEERING TOOLKIT</p>
           <h2 id="stack-title" className="h-section">
             {home.stackTitle}
           </h2>
-          <p>Chosen per project, from the interface to the database.</p>
+          <p>From product interfaces and connected systems to practical AI integrations.</p>
         </Reveal>
-        <dl className="stack-layers">
+        <ol className="stack-layers" aria-label="Technology categories">
           {home.stack.map((layer, i) => (
-            <Reveal key={layer.layer} className="stack-layer" delay={i * 0.06}>
-              <dt>{layer.layer}</dt>
-              <dd>
-                <ul>
+            <Reveal
+              as="li"
+              key={layer.layer}
+              className={`stack-layer${i === home.stack.length - 1 ? " stack-layer-ai" : ""}`}
+              delay={i * 0.07}
+            >
+              <div className="stack-layer-head">
+                <span className="mono stack-index">{String(i + 1).padStart(2, "0")}</span>
+                <span className="stack-icon" aria-hidden="true">
+                  {(() => {
+                    const Mark = marks[i] ?? PanelsTopLeft;
+                    return <Mark />;
+                  })()}
+                </span>
+                <h3>{layer.layer}</h3>
+              </div>
+              <ul className="stack-tech-list" aria-label={`${layer.layer} technologies`}>
                   {layer.items.map((item) => (
-                    <li key={item}>{item}</li>
+                    <li key={item} className="stack-tech">
+                      <span className="stack-tech-marker" aria-hidden="true" />
+                      {item}
+                    </li>
                   ))}
-                </ul>
-              </dd>
+              </ul>
             </Reveal>
           ))}
-        </dl>
+        </ol>
       </div>
     </section>
   );

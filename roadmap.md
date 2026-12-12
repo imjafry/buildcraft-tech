@@ -23,4 +23,4 @@
 - [x] Cookie consent popup with Consent Mode + privacy page
 - [x] SEO: canonical, JSON-LD, sitemap.xml, robots, SEO/ads README
 - [x] Refine the home process, founder-led studio and engineering-principles sections with responsive motion; remove the studio image and verify reduced motion.
-- [ ] Upgrade the home technology showcase with a premium icon-led layout and a verified list of engineering and LLM technologies.
+- [x] Upgrade the home technology showcase with a premium icon-led layout and the engineering and LLM technologies already represented in the studio content.

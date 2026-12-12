@@ -611,11 +611,11 @@ function HeroStage() {
   const mobile = phoneProject ? fullPreviews[phoneProject.slug]?.mobile : undefined;
   return (
     <div className="ch-stage" ref={stage}>
-      <motion.div className="ch-stage-browser" style={parallax ? { y: yBrowser } : undefined}>
+      <motion.div className="ch-stage-browser" style={parallax ? { y: yBrowser } : {}}>
         <RedesignInProgress />
       </motion.div>
       {phoneProject && mobile && (
-        <motion.figure className="ch-stage-phone" style={parallax ? { y: yPhone } : undefined}>
+        <motion.figure className="ch-stage-phone" style={parallax ? { y: yPhone } : {}}>
           <div className="ch-phone">
             <span className="ch-phone-notch" aria-hidden="true" />
             <div className="ch-phone-screen">
@@ -634,7 +634,7 @@ function HeroStage() {
       )}
       <motion.div
         className="ch-stage-clock"
-        style={parallax ? { y: yClock } : undefined}
+        style={parallax ? { y: yClock } : {}}
         aria-hidden="true"
       >
         <svg viewBox="0 0 48 48">

@@ -229,13 +229,38 @@
 }
 
 /* ================= Stack ================= */
-.stack-layers { margin: 0; }
-.stack-layer { display: grid; grid-template-columns: minmax(0, 0.6fr) minmax(0, 2fr); gap: 24px; align-items: baseline; padding-block: 26px; border-top: 1px solid var(--border-soft); }
-.stack-layer:last-child { border-bottom: 1px solid var(--border-soft); }
-.stack-layer dt { color: var(--muted-foreground); }
-.stack-layer dd { margin: 0; }
-.stack-layer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 28px; font-family: var(--font-heading); font-size: clamp(1.25rem, 0.9rem + 1.3vw, 2.1rem); font-weight: 300; letter-spacing: -0.03em; }
-@media (max-width: 640px) { .stack-layer { grid-template-columns: 1fr; gap: 10px; } }
+.stack-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 0.7fr); gap: 16px 48px; align-items: end; margin-bottom: clamp(32px, 5vw, 60px); }
+.stack-kicker { grid-column: 1 / -1; color: var(--primary); }
+.stack-head .h-section { max-width: 12ch; }
+.stack-head > p:last-child { color: var(--muted-foreground); max-width: 38ch; justify-self: end; padding-bottom: 5px; }
+.stack-layers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.stack-layer { min-width: 0; display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); gap: 20px; align-items: center; padding: clamp(20px, 2.5vw, 32px); border: 1px solid var(--border-soft); background: color-mix(in oklab, var(--card) 48%, transparent); transition: border-color 0.35s, background 0.35s, transform 0.5s var(--ease-out); }
+.stack-layer:hover { border-color: var(--line-strong); background: color-mix(in oklab, var(--card) 82%, transparent); transform: translateY(-2px); }
+.stack-layer-head { min-width: 0; display: grid; grid-template-columns: 30px 28px minmax(0, 1fr); align-items: center; gap: 10px; }
+.stack-index { color: var(--primary); }
+.stack-icon { display: grid; place-items: center; width: 28px; height: 28px; color: var(--muted-foreground); transition: color 0.35s, transform 0.5s var(--ease-out); }
+.stack-icon svg { width: 18px; height: 18px; stroke-width: 1.5; }
+.stack-layer:hover .stack-icon { color: var(--primary); transform: translateY(-2px); }
+.stack-layer h3 { font-family: var(--font-sans); font-size: var(--t-base); font-weight: 600; line-height: 1.35; letter-spacing: 0; }
+.stack-tech-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px; }
+.stack-tech { display: inline-flex; min-height: 34px; align-items: center; gap: 8px; padding: 5px 10px; border: 1px solid var(--border); border-radius: 999px; color: var(--muted-foreground); font-size: var(--t-xs); line-height: 1.35; transition: border-color 0.3s, color 0.3s, background 0.3s; }
+.stack-tech-marker { width: 5px; height: 5px; flex: 0 0 5px; border-radius: 50%; background: var(--faint); transition: background 0.3s, box-shadow 0.3s; }
+.stack-tech:hover { border-color: var(--primary); color: var(--foreground); background: var(--primary-dim); }
+.stack-tech:hover .stack-tech-marker { background: var(--primary); box-shadow: 0 0 0 3px var(--primary-dim); }
+.stack-layer-ai { grid-column: 1 / -1; grid-template-columns: minmax(220px, 0.6fr) minmax(0, 1.4fr); border-color: color-mix(in oklab, var(--primary) 36%, var(--border-soft)); background: color-mix(in oklab, var(--primary) 4%, var(--card)); }
+.stack-layer-ai .stack-icon { color: var(--primary); }
+.stack-layer-ai .stack-tech { border-color: color-mix(in oklab, var(--primary) 22%, var(--border)); }
+@media (max-width: 900px) {
+  .stack-layer { grid-template-columns: 1fr; gap: 18px; }
+  .stack-layer-head { grid-template-columns: 30px 28px minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .stack-head { grid-template-columns: 1fr; gap: 12px; }
+  .stack-head > p:last-child { justify-self: start; }
+  .stack-layers { grid-template-columns: 1fr; gap: 10px; }
+  .stack-layer, .stack-layer-ai { grid-column: auto; padding: 20px; }
+  .stack-tech-list { gap: 7px; }
+}
 
 /* ================= Reviews ================= */
 .reviews-track { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: min(640px, 86%); gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }

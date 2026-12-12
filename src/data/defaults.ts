@@ -77,10 +77,26 @@ export const defaultHome: HomeContent = {
   ],
   stackTitle: "Technology we build with",
   stack: [
-    { layer: "Interface", items: ["React", "Next.js", "Vue", "TypeScript", "Tailwind"] },
-    { layer: "Services", items: ["Node.js", "Express", "Spring Boot", "PHP"] },
-    { layer: "Data", items: ["PostgreSQL", "MySQL"] },
-    { layer: "Commerce", items: ["OpenCart"] },
+    {
+      layer: "Web & interface",
+      items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Vue"],
+    },
+    {
+      layer: "Mobile products",
+      items: ["React Native", "Expo", "Capacitor", "iOS", "Android"],
+    },
+    {
+      layer: "Backend & data",
+      items: ["Node.js", "Supabase", "Firebase", "PostgreSQL", "REST APIs"],
+    },
+    {
+      layer: "Payments & identity",
+      items: ["Stripe", "Apple sign-in", "Google sign-in"],
+    },
+    {
+      layer: "AI & LLM integrations",
+      items: ["Claude API", "OpenAI API", "Gemini API", "RAG", "Agents", "Workflows"],
+    },
   ],
   reviewsTitle: "What clients say",
   stats: [],
