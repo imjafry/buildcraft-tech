@@ -95,4 +95,15 @@ describe("content defaults", () => {
     expect(site.reviews).toHaveLength(0);
     expect(site.home.stats).toHaveLength(0);
   });
+  it("includes the studio's AI and LLM tools in the homepage technology stack", () => {
+    const aiStack = defaultHome.stack.find((layer) => layer.layer === "AI & LLM integrations");
+    expect(aiStack?.items).toEqual([
+      "Claude API",
+      "OpenAI API",
+      "Gemini API",
+      "RAG",
+      "Agents",
+      "Workflows",
+    ]);
+  });
 });
