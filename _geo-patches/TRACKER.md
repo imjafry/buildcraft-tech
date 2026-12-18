@@ -2,7 +2,7 @@
 
 > **For a new Claude session:** this file is the single source of truth for where the project stands. Read it fully, then `MASTER-PROMPT.md` (the owner's original brief and rules), then `README.md` (patch apply/rollback). Don't ask the owner for anything already answered here. Update this file at the end of every session (status, dates, decisions, next step).
 
-Last updated: **2026-12-18 17:25 (Asia/Dhaka)** · Owner: Jafry Mondol Deep · Project folder: `/Users/jafrydeep/Projects/Personal/buildcraft-tech`
+Last updated: **2026-12-18 17:35 (Asia/Dhaka)** · Owner: Jafry Mondol Deep · Project folder: `/Users/jafrydeep/Projects/Personal/buildcraft-tech`
 
 ---
 
@@ -14,7 +14,7 @@ Last updated: **2026-12-18 17:25 (Asia/Dhaka)** · Owner: Jafry Mondol Deep · P
 | Phase 1 — query universe + 15 money prompts | ✅ Done (`PHASE1-query-universe.md`, `phase1-prompts.csv`) |
 | Code patches 02, 03, 04, 04b, 05, 06b, 09 | ✅ Applied 2026-12-18, committed (b6f9188), pushed on `geo/llm-visibility` |
 | Code patches 10, 11, 12 | ✅ Applied + committed 2026-12-18 as **a57c778** (code only), **pushed** to `origin/geo/llm-visibility` |
-| **Deploy** | ⏳ **Blocked on integrating `main`.** `origin/geo/llm-visibility` = **a57c778** (pushed ✔). Local `main` also at a57c778. **`git push origin main` rejected** (not fast-forward): after `git fetch`, `origin/main` = **6fb486b** (LLM tech on Hero + defaults) on top of **c83dde0** (merge PR #6 `redesign/premium-studio`). Local `main` has **b6f9188 + a57c778** (GEO) on **8cc47bd** ("work on ui changes"). Common ancestor **8cc47bd**. Owner merges or opens PR — no force-push on `main` |
+| **Deploy** | ✅ **Live 2026-12-18 ~17:28.** Owner merged `geo/llm-visibility` → `main` on GitHub (PR), on top of origin/main 6fb486b (LLM tech on Hero + defaults) / c83dde0 (PR #6). Includes 8cc47bd "work on ui changes". Post-deploy checks passed; IndexNow submitted (see §10, 20:10). Local `main`/`origin/main` refs not re-fetched since |
 | Admin (CMS) edits | ✅ Done and live on 2026-12-14 |
 | Owner's off-site actions (LinkedIn, Upwork, Cloudflare, quote permissions) | ⏳ Pending (§5) |
 | Phase 2 — entity graph engineering | ✅ 2026-12-18: `10-PHASE2-entity-graph.md`; Patches 10 + 11 applied and committed (a57c778) |
@@ -27,12 +27,12 @@ Last updated: **2026-12-18 17:25 (Asia/Dhaka)** · Owner: Jafry Mondol Deep · P
 | **All 8 phases done.** Now: execution per `17-PHASE8` week by week; ask the open decisions one at a time | |
 
 **Next action:**
-1. Owner integrates branches (pick one): **(A)** GitHub PR `geo/llm-visibility` → `main` (cleanest), or **(B)** `git checkout main && git pull origin main` then merge `geo/llm-visibility` (resolve conflicts if any), push `main`. Vercel deploys from merged `main`.
-2. Once deployed: post-deploy checks from the cloud shell (live site is reachable from there): `/llms.txt`, `/llms-full.txt`, `/robots.txt`, `/3dfa8189883f5673b3872c847217d9bb.txt`, `/sitemap.xml` (37 URLs, lastmod), JSON-LD on `/`, `/about`, `/jafry-mondol-deep` (run `check_ld.py`-style validation). Then owner runs `node scripts/indexnow/submit.mjs`, GSC + Bing setup.
+1. ✅ Deployed (PR geo → main) and checked live 2026-12-18; ✅ IndexNow submitted by Claude (HTTP 202, 37 URLs).
+2. Owner: Google Search Console (domain property + sitemap) and Bing Webmaster (import from GSC).
 3. Then follow `17-PHASE8-roadmap.md` (Week 1 starts Mon 2026-12-21). Ask open decisions one at a time (list in `17-PHASE8` "Open decisions", items 3–8; 1 and 2 are done).
-4. Pending owner OK: Patch 13 (speed), 14 (lead attribution), 15 (Guide page type), 16 (repo README), 17 (netlify redirect + sameAs).
+4. ✅ Patch 13 (speed) built + applied 2026-12-18 (uncommitted, see §4/§10). Pending owner OK: 14 (lead attribution), 15 (Guide page type), 16 (repo README), 17 (netlify redirect + sameAs).
 5. Noted, not yet raised in detail: GitHub Dependabot reports **13 vulnerabilities on the default branch (3 critical, 4 high, 4 moderate, 2 low)**. Offer a review after the deploy.
-6. Uncommitted locally: `.gitignore` adds `_geo-patches/**` (keeps GEO docs off git if committed); `_geo-patches/` phase docs + this TRACKER — owner decides whether to commit ignore rule only.
+6. Uncommitted locally: `_geo-patches/` phase docs (10–17) + this TRACKER, on purpose (repo public). As of 17:35 there is **no** `.gitignore` change in the working tree (an earlier note mentioned one). Owner rule: don't edit `.gitignore` without OK.
 
 ---
 
@@ -94,6 +94,7 @@ Last updated: **2026-12-18 17:25 (Asia/Dhaka)** · Owner: Jafry Mondol Deep · P
 | `09-defaults-upwork-url.patch` | fallback Upwork URL in `src/data/defaults.ts` | Applied 2026-12-18, committed b6f9188, pushed (geo branch) |
 | `10-entity-graph.patch` | `@id` entity graph in `src/lib/seo.ts`; `hasOfferCatalog` / C24 offer; `knowsAbout`; case-study `CreativeWork`; profile `mainEntity` | Applied 2026-12-18, committed a57c778, pushed (geo branch) |
 | `11-top-rated-plus-and-name.patch` | Top Rated Plus + "Jafry Mondol Deep" in defaults/llms/challenge/about/hero copy paths | Applied 2026-12-18, committed a57c778, pushed (geo branch) |
+| `13-speed-cache-fonts-logo.patch` | `src/start.ts` cacheMiddleware: public GET HTML 200 (not /admin, /api, /unsubscribe; no set-cookie/authorization) gets `Cache-Control: public, max-age=0, s-maxage=60, stale-while-revalidate=86400` → Vercel edge cache. Self-hosted fonts in `public/fonts` (Instrument Sans, Unbounded, JetBrains Mono; latin + latin-ext variable WOFF2; OFL.txt) with @font-face at top of `styles/base.css`, Google Fonts links removed from `__root.tsx`, 2 font preloads. Wordmark → `public/brand/buildcraft-wordmark.webp` 377×78 (3x, 11.6 KB vs 40 KB PNG), fetchPriority high | Applied 2026-12-18 to working tree on geo/llm-visibility, **uncommitted**. Verified: tsc 3 / lint 246 / tests 131 unchanged; headers correct per route; screenshots identical to live except logo AA; dev server OK |
 | `12-sitemap-indexnow-about-h1.patch` | static `lastmod` + image URLs in sitemap; IndexNow key file + `scripts/indexnow/submit.mjs`; About H1 full name | Applied 2026-12-18, committed a57c778, pushed (geo branch) |
 
 Verification baseline (unmodified code): build ✔ · `tsc` **3 errors that were already there** (`challenge.tsx`) · lint **246 problems that were already there** · tests 131 passed / 9 skipped. All patches keep these numbers unchanged.
@@ -121,7 +122,7 @@ Verification baseline (unmodified code): build ✔ · `tsc` **3 errors that were
 - [x] Visual check on owner's dev server localhost:8080 (2026-12-18); committed a57c778; pushed geo branch
 - [ ] **Deploy:** owner integrates remote `main` (diverged from local — §1) and pushes or merges via PR (rejected push 2026-12-18 ~17:18–17:21); then post-deploy checks
 - [ ] ~~Cloudflare~~ → site is on **Vercel**: check Vercel → Firewall has no bot/AI-bot blocking rule
-- [ ] After deploy: Google Search Console domain property + sitemap; Bing Webmaster import from GSC; run `node scripts/indexnow/submit.mjs`
+- [ ] After deploy: Google Search Console domain property + sitemap; Bing Webmaster import from GSC (IndexNow ✅ done by Claude 2026-12-18, HTTP 202)
 - [ ] **Upwork:** location Gazipur → **Dhaka** (Perplexity currently quotes "Gazipur"); add the studio **by name only** (14-PHASE5 §3.3; ⚠️ NO buildcraft.tech link/domain or C24 off-platform offer in Upwork text: Upwork contact-info policy, decided 2026-12-18); remove skills Blockchain, Game, ERP Software, CRM Software
 - [x] **LinkedIn company page:** tagline + About text (`06` §B1); size 2–10 (owner's decision)
 - [x] **LinkedIn personal:** optionally add Forward Deployed Engineer (freelance) to Experience
@@ -196,6 +197,8 @@ Verification baseline (unmodified code): build ✔ · `tsc` **3 errors that were
 
 | Date | What happened |
 |---|---|
+| 2026-12-18 18:40 | Patch 13 built + applied (uncommitted). Local Lighthouse (uncompressed node server, not representative): Google Fonts render-block (~0.8 s) gone, FCP −0.4 s, −20 KB, CLS 0; main win (edge cache TTFB) only measurable on Vercel: after deploy expect `x-vercel-cache: HIT` on 2nd request. **Mac disk 188 MB free** (urgent). Vercel function region change (fra1) NOT done (needs vercel.json/project setting, owner decision) |
+| 2026-12-18 20:10 | **Live.** Checks on https://buildcraft.tech: all key URLs 200; /llms.txt + /llms-full.txt text/plain (Top Rated Plus); robots.txt has GPTBot allow, Bytespider block, sitemap; IndexNow key file live; /sitemap.xml 37 URLs/37 lastmod/28 images; About H1 sr-only "Jafry Mondol Deep"; 0 plain "Top Rated" on /about; fact sheet dateModified 2026-12-18; Org sameAs = LinkedIn company only, email present; schema.org vocab + @id check 0 errors on 11 live pages; GPTBot UA gets llms.txt 200. IndexNow submitted (202, 37 URLs). HTML still x-vercel-cache MISS on every request (Patch 13) |
 | 2026-12-18 17:25 | Cursor: refreshed TRACKER after push attempt. `geo/llm-visibility` on GitHub at a57c778. `main` push failed — documented divergence vs origin/main (6fb486b). Local unstaged: TRACKER, `.gitignore` (`_geo-patches/**`) |
 | 2026-12-14 | Phase 0 + 1 done; patches 02/03/04/04b/05/06b/09 built + verified; Admin edits done and live; tracker created; AGENTS.md pointer added (approved) |
 | 2026-12-18 | Owner asked Claude to apply the patches: created branch `geo/llm-visibility` from `redesign/premium-studio`, applied all 7 in README order (all clean), nothing committed. Removed a stale empty `.git/index.lock` (from 2026-12-13). Owner granted delete permission for this. Mac disk 99% full (4.4 GB free) |
