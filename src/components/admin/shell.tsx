@@ -5,6 +5,7 @@ import * as Popover from "@radix-ui/react-popover";
 import {
   Activity,
   Bell,
+  BookOpen,
   BriefcaseBusiness,
   Building2,
   CheckSquare,
@@ -71,6 +72,7 @@ const groups: {
       { to: "/admin/services", label: "Services", icon: Wrench },
       { to: "/admin/process", label: "Process", icon: ListOrdered },
       { to: "/admin/faqs", label: "FAQs", icon: HelpCircle },
+      { to: "/admin/guides", label: "Guides", icon: BookOpen },
       { to: "/admin/reviews", label: "Testimonials", icon: MessageSquareQuote },
       { to: "/admin/media", label: "Media", icon: Image },
       { to: "/admin/seo", label: "SEO", icon: Search },

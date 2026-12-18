@@ -6,6 +6,8 @@ import type {
   Category,
   ContentKey,
   Faq,
+  Guide,
+  GuideSummary,
   ProcessStage,
   ProjectDetail,
   ProjectSummary,
@@ -284,4 +286,73 @@ export async function loadRedirect(path: string): Promise<{ to: string; status: 
     .eq("from_path", path)
     .maybeSingle();
   return data ? { to: data.to_path, status: data.status_code } : null;
+}
+
+// ---------------------------------------------------------------- guides (Patch 15)
+export function mapGuide(r: Row<"guides">): Guide {
+  return {
+    id: r.id,
+    slug: r.slug,
+    title: r.title,
+    seoTitle: r.seo_title,
+    metaDescription: r.meta_description,
+    summary: r.summary,
+    body: r.body,
+    faqs: arr(r.faqs, isObj)
+      .map((o) => ({ question: str(o["question"]).trim(), answer: str(o["answer"]).trim() }))
+      .filter((f) => f.question && f.answer),
+    sources: arr(r.sources, isObj)
+      .map((o) => ({
+        label: str(o["label"]).trim(),
+        url: str(o["url"]).trim(),
+        note: str(o["note"]).trim(),
+      }))
+      .filter((s) => s.label && (!s.url || /^https?:\/\//i.test(s.url))),
+    lastChecked: r.last_checked ?? "",
+    status: r.status === "published" ? "published" : "draft",
+    publishedAt: r.published_at ?? "",
+    updatedAt: r.updated_at,
+  };
+}
+
+/** A single guide. Returns drafts only for signed-in admins (RLS decides). */
+export async function loadGuide(slug: string): Promise<Guide | null> {
+  const supabase = getSupabase();
+  if (!supabase) return null;
+  try {
+    const { data, error } = await supabase
+      .from("guides")
+      .select("*")
+      .eq("slug", slug)
+      .maybeSingle();
+    return error || !data ? null : mapGuide(data);
+  } catch (error) {
+    console.error("[content] guide load failed:", error);
+    return null;
+  }
+}
+
+/** Published guides, in Admin order. */
+export async function loadGuides(): Promise<GuideSummary[]> {
+  const supabase = getSupabase();
+  if (!supabase) return [];
+  try {
+    const { data, error } = await supabase
+      .from("guides")
+      .select("slug,title,summary,last_checked,updated_at")
+      .eq("status", "published")
+      .order("position")
+      .order("title");
+    if (error) return [];
+    return (data ?? []).map((r) => ({
+      slug: r.slug,
+      title: r.title,
+      summary: r.summary,
+      lastChecked: r.last_checked ?? "",
+      updatedAt: r.updated_at,
+    }));
+  } catch (error) {
+    console.error("[content] guides load failed:", error);
+    return [];
+  }
 }

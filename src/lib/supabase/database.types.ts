@@ -95,6 +95,7 @@ export type Database = {
       challenge_submissions: {
         Row: {
           id: string;
+          attribution: Json;
           reference: string;
           upload_token: string;
           full_name: string;
@@ -130,6 +131,7 @@ export type Database = {
         };
         Insert: {
           id?: string;
+          attribution?: Json;
           reference?: string;
           upload_token?: string;
           full_name: string;
@@ -165,6 +167,7 @@ export type Database = {
         };
         Update: {
           id?: string;
+          attribution?: Json;
           reference?: string;
           upload_token?: string;
           full_name?: string;
@@ -287,9 +290,64 @@ export type Database = {
         Update: { kind?: string; ip_hash?: string; email_hash?: string; created_at?: string };
         Relationships: [];
       };
+      guides: {
+        Row: {
+          id: string;
+          slug: string;
+          title: string;
+          seo_title: string;
+          meta_description: string;
+          summary: string;
+          body: string;
+          faqs: Json;
+          sources: Json;
+          last_checked: string | null;
+          status: string;
+          position: number;
+          published_at: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          slug: string;
+          title: string;
+          seo_title?: string;
+          meta_description?: string;
+          summary?: string;
+          body?: string;
+          faqs?: Json;
+          sources?: Json;
+          last_checked?: string | null;
+          status?: string;
+          position?: number;
+          published_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          slug?: string;
+          title?: string;
+          seo_title?: string;
+          meta_description?: string;
+          summary?: string;
+          body?: string;
+          faqs?: Json;
+          sources?: Json;
+          last_checked?: string | null;
+          status?: string;
+          position?: number;
+          published_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       inquiries: {
         Row: {
           id: string;
+          attribution: Json;
           name: string;
           email: string;
           company: string | null;
@@ -304,6 +362,7 @@ export type Database = {
         };
         Insert: {
           id?: string;
+          attribution?: Json;
           name: string;
           email: string;
           company?: string | null;
@@ -318,6 +377,7 @@ export type Database = {
         };
         Update: {
           id?: string;
+          attribution?: Json;
           name?: string;
           email?: string;
           company?: string | null;
@@ -407,6 +467,7 @@ export type Database = {
       leads: {
         Row: {
           id: string;
+          referrer: string;
           name: string;
           email: string;
           company: string;
@@ -430,6 +491,7 @@ export type Database = {
         };
         Insert: {
           id?: string;
+          referrer?: string;
           name: string;
           email: string;
           company?: string;
@@ -453,6 +515,7 @@ export type Database = {
         };
         Update: {
           id?: string;
+          referrer?: string;
           name?: string;
           email?: string;
           company?: string;
@@ -2402,6 +2465,8 @@ export type Database = {
         };
         Returns: undefined;
       };
+      attribution_label: { Args: { _a: Json }; Returns: string };
+      clean_attribution: { Args: { _a: Json }; Returns: Json };
       server_time: { Args: Record<PropertyKey, never>; Returns: string };
       submit_challenge: {
         Args: {
@@ -2417,6 +2482,7 @@ export type Database = {
           _consent: boolean;
           _ip_hash?: string;
           _user_agent?: string;
+          _attribution?: Json;
         };
         Returns: Json;
       };
@@ -2431,6 +2497,7 @@ export type Database = {
           _message: string;
           _ip_hash?: string;
           _user_agent?: string;
+          _attribution?: Json;
         };
         Returns: string;
       };

@@ -115,6 +115,5 @@ Trades and local services: Espaces Services, Taxi Alizé, Futura Marbre, Mozaïk
 - LinkedIn (personal): https://www.linkedin.com/in/jafrydeep/
 - LinkedIn (company): https://www.linkedin.com/company/buildcraft-studio
 - GitHub: https://github.com/jafrydeep2
-- Portfolio: https://jafry.netlify.app/
 - Website: https://buildcraft.tech
 - Fact sheet: https://buildcraft.tech/jafry-mondol-deep

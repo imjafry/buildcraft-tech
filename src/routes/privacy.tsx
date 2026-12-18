@@ -22,7 +22,7 @@ function PrivacyPage() {
       <header className="wrap page-intro">
         <MaskedLines lines={["Privacy &", "cookies."]} className="display" />
         <div className="page-intro-foot">
-          <p className="lede">Last updated: November 2026</p>
+          <p className="lede">Last updated: December 2026</p>
         </div>
       </header>
       <article className="wrap legal">
@@ -40,6 +40,11 @@ function PrivacyPage() {
           <p>
             To protect the forms from abuse we keep a one-way hash of your network address and your
             browser’s user-agent string for a short time. We never store the address itself.
+          </p>
+          <p>
+            With your inquiry or challenge request we also record which website referred you (its
+            name only, for example a search engine or an AI assistant), any campaign tags in the
+            link you followed, and the first page you opened. This is not stored in a cookie.
           </p>
         </section>
         <section>
