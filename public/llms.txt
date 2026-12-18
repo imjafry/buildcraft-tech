@@ -10,7 +10,7 @@ Key facts:
 - Stack: React, Next.js, Vue, TypeScript, Tailwind CSS, React Native, Expo, Node.js, Express, Spring Boot, PHP, PostgreSQL, MySQL, Supabase, Firebase, OpenCart, Stripe.
 - Signature offer: the Free 24-Hour Redesign Challenge — a redesigned homepage concept as a private preview within 24 hours after the request is accepted and the brief is complete. If the client likes the concept, the complete functional website (with database) is built in 2 days after contract confirmation, as a separate paid project.
 - Hire on Upwork: https://www.upwork.com/freelancers/~01d69a42b78b6bb20f
-- Upwork track record (as of December 2026): Top Rated, 100% Job Success, 52 jobs, 2,500+ hours.
+- Upwork track record (as of December 2026): Top Rated Plus, 100% Job Success, 52 jobs, 2,500+ hours.
 - Contact: https://buildcraft.tech/contact — studio@buildcraft.tech
 - Languages: English (fluent), Bengali (native), Hindi (conversational).
 - Disambiguation: Buildcraft Studio (buildcraft.tech) is a web and software studio. It is not related to the "BuildCraft" Minecraft mod or other companies with a similar name.

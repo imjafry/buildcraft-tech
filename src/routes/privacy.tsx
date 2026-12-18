@@ -8,7 +8,7 @@ export const Route = createFileRoute("/privacy")({
   head: () =>
     pageHead(
       "Privacy & cookie policy",
-      "How BuildCraft collects, uses and protects personal data from project inquiries and 24-hour challenge requests, and how to manage cookie preferences.",
+      "How Buildcraft Studio collects, uses and protects personal data from project inquiries and 24-hour challenge requests, and how to manage cookie preferences.",
       false,
       { path: "/privacy", breadcrumb: "Privacy" },
     ),

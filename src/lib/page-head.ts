@@ -1,4 +1,10 @@
-import { absoluteUrl, breadcrumbJsonLd, DEFAULT_OG_IMAGE } from "./seo";
+import {
+  absoluteUrl,
+  breadcrumbJsonLd,
+  DEFAULT_OG_IMAGE,
+  webPageJsonLd,
+  type WebPageType,
+} from "./seo";
 import type { SeoEntry } from "./content/types";
 
 interface PageHeadOptions {
@@ -10,6 +16,15 @@ interface PageHeadOptions {
   seo?: SeoEntry | undefined;
   image?: string | undefined;
   imageAlt?: string | undefined;
+  /** WebPage node for the entity graph. Pass false when the route emits its own page node. */
+  webPage?:
+    | false
+    | {
+        type?: WebPageType | undefined;
+        about?: string | undefined;
+        mainEntity?: string | undefined;
+      }
+    | undefined;
 }
 
 const clip = (value: string, max: number) =>
@@ -31,6 +46,16 @@ export function pageHead(
   const image = absoluteUrl(seo?.ogImageUrl || options.image || DEFAULT_OG_IMAGE);
   const noindex = privatePage || seo?.noindex;
   const jsonLd = [
+    ...(options.path && options.webPage !== false
+      ? [
+          webPageJsonLd({
+            path: options.path,
+            name: baseTitle,
+            description: desc,
+            ...(options.webPage ?? {}),
+          }),
+        ]
+      : []),
     ...(options.jsonLd ?? []),
     ...(options.path && options.breadcrumb
       ? [breadcrumbJsonLd([{ name: options.breadcrumb, path: options.path }])]

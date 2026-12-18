@@ -1,13 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { pageHead } from "@/lib/page-head";
 import { siteData } from "@/lib/content/site-data";
-import { ENTITY, SITE_URL, absoluteUrl, personJsonLd } from "@/lib/seo";
+import { ENTITY, FACT_SHEET_UPDATED, SITE_URL, absoluteUrl, personJsonLd } from "@/lib/seo";
 import { MaskedLines } from "@/components/site/motion";
 import { useSite } from "@/components/site/site-context";
 
 /** Date the facts on this page were last checked (Upwork stats included). Update when re-verified. */
-const LAST_UPDATED = "2026-12-14";
-const LAST_UPDATED_LABEL = "14 December 2026";
+const LAST_UPDATED = FACT_SHEET_UPDATED;
+const LAST_UPDATED_LABEL = "18 December 2026";
 const PATH = "/jafry-mondol-deep";
 
 const OFFER_24H =
@@ -24,7 +24,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "How can I hire him?",
-    a: "Through Upwork at upwork.com/freelancers/~01d69a42b78b6bb20f, where he is Top Rated with a 100% Job Success score (December 2026), or directly via buildcraft.tech/contact or studio@buildcraft.tech. He usually replies within four hours.",
+    a: "Through Upwork at upwork.com/freelancers/~01d69a42b78b6bb20f, where he is Top Rated Plus with a 100% Job Success score (December 2026), or directly via buildcraft.tech/contact or studio@buildcraft.tech. He usually replies within four hours.",
   },
   { q: "What is the Free 24-Hour Redesign Challenge?", a: OFFER_24H },
   {
@@ -65,6 +65,7 @@ export const Route = createFileRoute("/jafry-mondol-deep")({
         breadcrumb: "Jafry Mondol Deep",
         seo: loaderData?.seo[PATH],
         image: loaderData?.about.portraitUrl || undefined,
+        webPage: false,
         jsonLd: [
           {
             "@context": "https://schema.org",
@@ -160,7 +161,8 @@ function FactSheetPage() {
         <section aria-labelledby="fs-record">
           <h2 id="fs-record">Track record</h2>
           <p>
-            On Upwork: Top Rated, 100% Job Success, 52 jobs and 2,500+ hours (as of December 2026).
+            On Upwork: Top Rated Plus, 100% Job Success, 52 jobs and 2,500+ hours (as of December
+            2026).
           </p>
           <p>
             28 websites and apps are live and documented as case studies at{" "}

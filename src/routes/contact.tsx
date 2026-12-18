@@ -10,9 +10,14 @@ export const Route = createFileRoute("/contact")({
   head: ({ loaderData }) =>
     pageHead(
       "Start a web app, SaaS or e-commerce project",
-      "Tell BuildCraft about your web app, SaaS, dashboard, e-commerce or API project — goals, budget, timeline — and hear back from the engineer who would build it.",
+      "Tell Buildcraft Studio about your web app, SaaS, dashboard, e-commerce or API project — goals, budget, timeline — and hear back from the engineer who would build it.",
       false,
-      { path: "/contact", breadcrumb: "Contact", seo: loaderData?.seo["/contact"] },
+      {
+        path: "/contact",
+        breadcrumb: "Contact",
+        seo: loaderData?.seo["/contact"],
+        webPage: { type: "ContactPage" },
+      },
     ),
   component: function ContactRoute() {
     const { service } = Route.useSearch();
