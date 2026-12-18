@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useSite } from "./site-context";
 import { Reveal } from "./motion";
 import type { ProjectSummary } from "@/lib/content/types";
+import { ENTITY } from "@/lib/seo";
 
 const FALLBACK_PORTRAIT = "/founder/founder.png";
 
@@ -16,7 +17,9 @@ function LetterName({ name }: { name: string }) {
   const lines = rest.length ? [first ?? "", rest.join(" ")] : [first ?? ""];
   let n = 0;
   return (
-    <h1 className="ab-name" aria-label={name}>
+    <h1 className="ab-name">
+      {/* The animated letters show the display name; crawlers and screen readers get the full name. */}
+      <span className="sr-only">{ENTITY.founderName}</span>
       {lines.map((line, li) => (
         <span className="ab-name-line" key={li} aria-hidden="true">
           {[...line].map((ch, ci) => {
@@ -475,6 +478,12 @@ export function AboutPage() {
                 </a>
               </li>
             ))}
+            <li>
+              <Link to="/jafry-mondol-deep">
+                <span>Quick facts: Jafry Mondol Deep</span>
+                <ArrowRight aria-hidden="true" />
+              </Link>
+            </li>
           </ul>
         </div>
       </section>

@@ -14,6 +14,7 @@ import { Route as R24HourChallengeRouteImport } from './routes/24-hour-challenge
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as JafryMondolDeepRouteImport } from './routes/jafry-mondol-deep'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProcessRouteImport } from './routes/process'
 import { Route as ServicesRouteImport } from './routes/services'
@@ -82,6 +83,11 @@ const AdminRoute = AdminRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JafryMondolDeepRoute = JafryMondolDeepRouteImport.update({
+  id: '/jafry-mondol-deep',
+  path: '/jafry-mondol-deep',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -316,6 +322,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/admin': typeof AdminRouteWithChildren
   '/contact': typeof ContactRoute
+  '/jafry-mondol-deep': typeof JafryMondolDeepRoute
   '/privacy': typeof PrivacyRoute
   '/process': typeof ProcessRoute
   '/services': typeof ServicesRoute
@@ -366,6 +373,7 @@ export interface FileRoutesByTo {
   '/24-hour-challenge': typeof R24HourChallengeRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/jafry-mondol-deep': typeof JafryMondolDeepRoute
   '/privacy': typeof PrivacyRoute
   '/process': typeof ProcessRoute
   '/services': typeof ServicesRoute
@@ -417,6 +425,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/admin': typeof AdminRouteWithChildren
   '/contact': typeof ContactRoute
+  '/jafry-mondol-deep': typeof JafryMondolDeepRoute
   '/privacy': typeof PrivacyRoute
   '/process': typeof ProcessRoute
   '/services': typeof ServicesRoute
@@ -470,6 +479,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/admin'
     | '/contact'
+    | '/jafry-mondol-deep'
     | '/privacy'
     | '/process'
     | '/services'
@@ -520,6 +530,7 @@ export interface FileRouteTypes {
     | '/24-hour-challenge'
     | '/about'
     | '/contact'
+    | '/jafry-mondol-deep'
     | '/privacy'
     | '/process'
     | '/services'
@@ -570,6 +581,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/admin'
     | '/contact'
+    | '/jafry-mondol-deep'
     | '/privacy'
     | '/process'
     | '/services'
@@ -622,6 +634,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AdminRoute: typeof AdminRouteWithChildren
   ContactRoute: typeof ContactRoute
+  JafryMondolDeepRoute: typeof JafryMondolDeepRoute
   PrivacyRoute: typeof PrivacyRoute
   ProcessRoute: typeof ProcessRoute
   ServicesRoute: typeof ServicesRoute
@@ -669,6 +682,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jafry-mondol-deep': {
+      id: '/jafry-mondol-deep'
+      path: '/jafry-mondol-deep'
+      fullPath: '/jafry-mondol-deep'
+      preLoaderRoute: typeof JafryMondolDeepRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -1074,6 +1094,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AdminRoute: AdminRouteWithChildren,
   ContactRoute: ContactRoute,
+  JafryMondolDeepRoute: JafryMondolDeepRoute,
   PrivacyRoute: PrivacyRoute,
   ProcessRoute: ProcessRoute,
   ServicesRoute: ServicesRoute,

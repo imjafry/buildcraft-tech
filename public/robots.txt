@@ -1,3 +1,26 @@
+# AI search, assistant and training crawlers: allowed.
+# A crawler that finds its own group ignores the "*" group, so /admin is repeated here.
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: meta-externalagent
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+
+# Low-value training crawler: blocked.
+User-agent: Bytespider
+Disallow: /
+
 User-agent: *
 Allow: /
 Disallow: /admin

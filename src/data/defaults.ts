@@ -29,7 +29,7 @@ export const defaultSite: SiteSettings = {
     "Full-stack engineering for startups and brands. React, Next.js, Node and clean architecture, shipped fast.",
   socials: [
     { label: "Portfolio", href: "https://jafry.netlify.app/" },
-    { label: "Upwork", href: "https://www.upwork.com/freelancers/jafrydeep" },
+    { label: "Upwork", href: "https://www.upwork.com/freelancers/~01d69a42b78b6bb20f" },
     { label: "GitHub", href: "https://github.com/jafrydeep2" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/jafrydeep/" },
   ],
@@ -157,7 +157,7 @@ export const defaultAbout: AboutContent = {
     { value: "7+", label: "years as a professional software engineer" },
     { value: "52", label: "contracts completed and in progress on Upwork" },
     { value: "2,500+", label: "hours logged with Upwork clients" },
-    { value: "100%", label: "Job Success score, Top Rated" },
+    { value: "100%", label: "Job Success score, Top Rated Plus" },
   ],
   statsNote: "Upwork figures as of November 2026.",
   offers: [
@@ -187,7 +187,7 @@ export const defaultAbout: AboutContent = {
       period: "Now",
       title: "Founder & engineer",
       org: "BuildCraft",
-      body: "Websites, web apps and mobile products for clients in Switzerland, the UK and beyond, alongside Top Rated freelance work on Upwork.",
+      body: "Websites, web apps and mobile products for clients in Switzerland, the UK and beyond, alongside Top Rated Plus freelance work on Upwork.",
     },
     {
       period: "2025 – now",

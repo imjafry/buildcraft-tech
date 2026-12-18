@@ -8,7 +8,7 @@ export const Route = createFileRoute("/process")({
   head: ({ loaderData }) =>
     pageHead(
       "Process — from first idea to launch",
-      "How BuildCraft discovers, designs, builds and launches digital products: the stages, milestones and deliverables of working together.",
+      "How Buildcraft Studio discovers, designs, builds and launches digital products: the stages, milestones and deliverables of working together.",
       false,
       { path: "/process", breadcrumb: "Process", seo: loaderData?.seo["/process"] },
     ),

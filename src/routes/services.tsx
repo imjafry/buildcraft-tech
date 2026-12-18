@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ServicesPage } from "@/components/site/pages";
 import { pageHead } from "@/lib/page-head";
 import { siteData } from "@/lib/content/site-data";
-import { SITE_URL, absoluteUrl } from "@/lib/seo";
+import { IDS, absoluteUrl, ref } from "@/lib/seo";
 
 export const Route = createFileRoute("/services")({
   loader: () => siteData(),
@@ -18,16 +18,12 @@ export const Route = createFileRoute("/services")({
         jsonLd: (loaderData?.services ?? []).map((s) => ({
           "@context": "https://schema.org",
           "@type": "Service",
+          "@id": `${absoluteUrl("/services")}#${s.slug}`,
           name: s.title,
           serviceType: s.kicker,
           description: s.description || s.summary,
           url: absoluteUrl(`/services#${s.slug}`),
-          provider: {
-            "@type": "Organization",
-            "@id": `${SITE_URL}/#organization`,
-            name: "BuildCraft",
-            url: SITE_URL,
-          },
+          provider: ref(IDS.organization),
           areaServed: "Worldwide",
         })),
       },

@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ChallengePage } from "@/components/site/challenge";
 import { pageHead } from "@/lib/page-head";
 import { siteData } from "@/lib/content/site-data";
-import { SITE_URL, absoluteUrl } from "@/lib/seo";
+import { IDS, absoluteUrl, ref } from "@/lib/seo";
 
 export const Route = createFileRoute("/24-hour-challenge")({
   loader: () => siteData(),
@@ -23,20 +23,32 @@ export const Route = createFileRoute("/24-hour-challenge")({
           {
             "@context": "https://schema.org",
             "@type": "Service",
+            "@id": `${absoluteUrl("/24-hour-challenge")}#service`,
             name: "24-hour website redesign challenge",
             serviceType: "Website redesign",
             alternateName: "24-hour website redesign",
             description: loaderData?.challenge.intro,
             url: absoluteUrl("/24-hour-challenge"),
-            provider: { "@id": `${SITE_URL}/#organization` },
+            provider: ref(IDS.organization),
             areaServed: "Worldwide",
+            offers: {
+              "@type": "Offer",
+              name: "Redesigned homepage concept (private preview)",
+              description:
+                "A redesigned homepage concept, shared as a private preview within 24 hours after the request is accepted and the brief is complete. The complete functional website is a separate paid project.",
+              price: "0",
+              priceCurrency: "USD",
+              availability: "https://schema.org/InStock",
+              url: absoluteUrl("/24-hour-challenge"),
+              seller: ref(IDS.organization),
+            },
           },
           ...(showcased.length
             ? [
                 {
                   "@context": "https://schema.org",
                   "@type": "ItemList",
-                  name: "Websites designed and built by BuildCraft",
+                  name: "Websites designed and built by Buildcraft Studio",
                   itemListElement: showcased.map((p, i) => ({
                     "@type": "ListItem",
                     position: i + 1,

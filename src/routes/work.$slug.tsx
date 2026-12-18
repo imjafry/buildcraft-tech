@@ -4,7 +4,7 @@ import { CaseStudy } from "@/components/site/case-study";
 import { getProjectFn } from "@/lib/content/site-data";
 import type { ProjectDetail } from "@/lib/content/types";
 import { pageHead } from "@/lib/page-head";
-import { absoluteUrl, breadcrumbJsonLd, SITE_URL } from "@/lib/seo";
+import { IDS, absoluteUrl, breadcrumbJsonLd, ref } from "@/lib/seo";
 import { richTextToPlain } from "@/lib/rich-text";
 
 export const Route = createFileRoute("/work/$slug")({
@@ -30,8 +30,8 @@ export const Route = createFileRoute("/work/$slug")({
       !customDescription && baseDescription.length < 110
         ? `${baseDescription.replace(/\.?$/, ".")} ${
             project.technologies.length
-              ? `Built by BuildCraft with ${project.technologies.slice(0, 3).join(", ")}.`
-              : "A BuildCraft website case study."
+              ? `Built by Buildcraft Studio with ${project.technologies.slice(0, 3).join(", ")}.`
+              : "A Buildcraft Studio website case study."
           }`
         : baseDescription;
     // A custom SEO title wins unless it only repeats the project name.
@@ -45,10 +45,14 @@ export const Route = createFileRoute("/work/$slug")({
       type: "article",
       image: project.ogImageUrl || project.coverUrl || undefined,
       imageAlt: project.coverAlt,
+      webPage: { mainEntity: `${absoluteUrl(`/work/${params.slug}`)}#work` },
       jsonLd: [
         {
           "@context": "https://schema.org",
           "@type": "CreativeWork",
+          "@id": `${absoluteUrl(`/work/${params.slug}`)}#work`,
+          mainEntityOfPage: ref(`${absoluteUrl(`/work/${params.slug}`)}#page`),
+          isPartOf: ref(IDS.website),
           name: project.title,
           headline: project.title,
           about: project.category,
@@ -59,12 +63,8 @@ export const Route = createFileRoute("/work/$slug")({
           ...(project.publishedAt ? { datePublished: project.publishedAt } : {}),
           ...(project.updatedAt ? { dateModified: project.updatedAt } : {}),
           keywords: project.technologies.join(", "),
-          creator: {
-            "@type": "Organization",
-            "@id": `${SITE_URL}/#organization`,
-            name: "BuildCraft",
-            url: SITE_URL,
-          },
+          creator: ref(IDS.organization),
+          author: ref(IDS.founder),
         },
         breadcrumbJsonLd([
           { name: "Work", path: "/work" },

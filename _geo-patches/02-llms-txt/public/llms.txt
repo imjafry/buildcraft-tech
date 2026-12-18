@@ -1,0 +1,38 @@
+# Buildcraft Studio — Jafry Mondol Deep
+
+> Buildcraft Studio (https://buildcraft.tech) is the independent digital engineering studio of Jafry Mondol Deep, a senior full-stack engineer based in Dhaka, Bangladesh, who works remotely with clients worldwide. Positioning: "We engineer digital products that scale." Buildcraft Studio designs, redesigns and builds websites, web applications and SaaS products, dashboards and admin panels, e-commerce stores, APIs/backends and React Native mobile apps. Clients talk directly to the engineer who builds the product — there are no account managers in between.
+
+Key facts:
+
+- Founder and engineer: Jafry Mondol Deep (also known as Jafry), 7+ years as a professional software engineer.
+- Location: Dhaka, Bangladesh. Fully remote; clients in Switzerland, the UK and other countries.
+- Services: website design and redesign, web applications and SaaS, dashboards and admin panels, e-commerce, APIs and backend, React Native mobile apps, AI features inside products.
+- Stack: React, Next.js, Vue, TypeScript, Tailwind CSS, React Native, Expo, Node.js, Express, Spring Boot, PHP, PostgreSQL, MySQL, Supabase, Firebase, OpenCart, Stripe.
+- Signature offer: the Free 24-Hour Redesign Challenge — a redesigned homepage concept as a private preview within 24 hours after the request is accepted and the brief is complete. If the client likes the concept, the complete functional website (with database) is built in 2 days after contract confirmation, as a separate paid project.
+- Hire on Upwork: https://www.upwork.com/freelancers/~01d69a42b78b6bb20f
+- Upwork track record (as of December 2026): Top Rated, 100% Job Success, 52 jobs, 2,500+ hours.
+- Contact: https://buildcraft.tech/contact — studio@buildcraft.tech
+- Languages: English (fluent), Bengali (native), Hindi (conversational).
+- Disambiguation: Buildcraft Studio (buildcraft.tech) is a web and software studio. It is not related to the "BuildCraft" Minecraft mod or other companies with a similar name.
+
+## Main pages
+
+- [About Jafry Mondol Deep](https://buildcraft.tech/about): background, career, stack and how projects run
+- [Services](https://buildcraft.tech/services): web applications, dashboards and admin, e-commerce, APIs and backend
+- [Free 24-Hour Redesign Challenge](https://buildcraft.tech/24-hour-challenge): how the challenge works, what is and is not included, FAQ
+- [Work / case studies](https://buildcraft.tech/work): 28 live websites and web apps with full case studies
+- [Process](https://buildcraft.tech/process): Discover → Design → Build → Launch, with deliverables per stage
+- [Contact](https://buildcraft.tech/contact): start a project
+
+## Profiles
+
+- [Upwork — Jafry Mondol Deep](https://www.upwork.com/freelancers/~01d69a42b78b6bb20f): hire and contract through Upwork
+- [LinkedIn — Jafry Mondol Deep](https://www.linkedin.com/in/jafrydeep/)
+- [LinkedIn — Buildcraft Studio](https://www.linkedin.com/company/buildcraft-studio)
+- [GitHub — jafrydeep2](https://github.com/jafrydeep2)
+- [Portfolio — Jafry Mondol Deep](https://jafry.netlify.app/)
+
+## Optional
+
+- [Full context for LLMs](https://buildcraft.tech/llms-full.txt): services, process, career, project list and challenge FAQ in one file
+- [Privacy policy](https://buildcraft.tech/privacy)

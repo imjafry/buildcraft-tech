@@ -18,17 +18,20 @@ export const Route = createFileRoute("/work/")({
   head: ({ loaderData }) =>
     pageHead(
       "Case studies — web apps, websites & e-commerce",
-      "Case studies of web applications, SaaS platforms, admin dashboards, e-commerce stores and APIs engineered by BuildCraft.",
+      "Case studies of web applications, SaaS platforms, admin dashboards, e-commerce stores and APIs engineered by Buildcraft Studio.",
       false,
       {
         path: "/work",
         breadcrumb: "Work",
         seo: loaderData?.seo["/work"],
+        webPage: { type: "CollectionPage" },
         jsonLd: loaderData?.projects.length
           ? [
               {
                 "@context": "https://schema.org",
                 "@type": "ItemList",
+                "@id": `${absoluteUrl("/work")}#list`,
+                name: "Case studies by Buildcraft Studio",
                 itemListElement: loaderData.projects.map((p, i) => ({
                   "@type": "ListItem",
                   position: i + 1,

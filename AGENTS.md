@@ -10,3 +10,6 @@
 - SEO: routes call `pageHead()` with a path; overrides come from `seo_metadata`. Add new public paths to `publicPaths` in `src/lib/seo.ts`. Admin pages stay noindex.
 - Analytics/ads scripts load only through `src/lib/consent.ts` after consent (Google Consent Mode v2 defaults to denied in `__root`).
 - Do not commit secrets; keep `.env` local and out of git.
+
+## GEO / LLM-visibility work
+- Status, decisions and next steps live in `_geo-patches/TRACKER.md` (untracked folder). Read it first before any GEO, SEO, structured-data or LLM-visibility work, then follow its "Working rules". Patches in `_geo-patches/` are applied by the owner only.
