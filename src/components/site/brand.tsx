@@ -4,7 +4,13 @@ import { Link } from "@tanstack/react-router";
 export function Wordmark({ className = "" }: { className?: string }) {
   return (
     <Link to="/" className={`wordmark ${className}`} aria-label="BuildCraft — home">
-      <img src="/brand/buildcraft-wordmark.png" alt="" width={600} height={124} decoding="async" />
+      <img
+        src="/brand/buildcraft-wordmark.webp"
+        alt=""
+        width={377}
+        height={78}
+        fetchPriority="high"
+      />
     </Link>
   );
 }
