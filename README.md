@@ -1,6 +1,6 @@
-# BuildCraft — buildcraft.tech
+# Buildcraft Studio — buildcraft.tech
 
-Website, CMS and CRM for BuildCraft, the independent digital engineering studio of Jafry Mondol Deep.
+Website, CMS and CRM for Buildcraft Studio (https://buildcraft.tech), the independent digital engineering studio founded by Jafry Mondol Deep, a senior full-stack engineer in Dhaka, Bangladesh.
 
 - **Public site:** home, work (case studies with live preview), services, process, about, contact, the 24-hour redesign challenge, privacy.
 - **Admin (`/admin`):** authenticated CMS + CRM on Supabase — content, portfolio, services, process, FAQs, testimonials, media, SEO and redirects; leads, pipeline, clients, client projects, tasks, invoices and payments; the 24-hour challenge workflow with a server-timed countdown; activity log.

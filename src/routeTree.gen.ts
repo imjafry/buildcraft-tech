@@ -25,6 +25,7 @@ import { Route as AdminActivityRouteImport } from './routes/admin.activity'
 import { Route as AdminClientsRouteImport } from './routes/admin.clients'
 import { Route as AdminContentRouteImport } from './routes/admin.content'
 import { Route as AdminFaqsRouteImport } from './routes/admin.faqs'
+import { Route as AdminGuidesRouteImport } from './routes/admin.guides'
 import { Route as AdminInvoicesRouteImport } from './routes/admin.invoices'
 import { Route as AdminLeadIntelRouteImport } from './routes/admin.lead-intel'
 import { Route as AdminLeadsRouteImport } from './routes/admin.leads'
@@ -39,6 +40,8 @@ import { Route as AdminSettingsRouteImport } from './routes/admin.settings'
 import { Route as AdminTasksRouteImport } from './routes/admin.tasks'
 import { Route as AdminLoginRouteImport } from './routes/admin_.login'
 import { Route as AdminResetPasswordRouteImport } from './routes/admin_.reset-password'
+import { Route as GuidesIndexRouteImport } from './routes/guides.index'
+import { Route as GuidesSlugRouteImport } from './routes/guides.$slug'
 import { Route as WorkIndexRouteImport } from './routes/work.index'
 import { Route as WorkSlugRouteImport } from './routes/work.$slug'
 import { Route as AdminChallengeIndexRouteImport } from './routes/admin.challenge.index'
@@ -140,6 +143,11 @@ const AdminFaqsRoute = AdminFaqsRouteImport.update({
   path: '/faqs',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminGuidesRoute = AdminGuidesRouteImport.update({
+  id: '/guides',
+  path: '/guides',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminInvoicesRoute = AdminInvoicesRouteImport.update({
   id: '/invoices',
   path: '/invoices',
@@ -208,6 +216,16 @@ const AdminLoginRoute = AdminLoginRouteImport.update({
 const AdminResetPasswordRoute = AdminResetPasswordRouteImport.update({
   id: '/admin_/reset-password',
   path: '/admin/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuidesIndexRoute = GuidesIndexRouteImport.update({
+  id: '/guides/',
+  path: '/guides/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuidesSlugRoute = GuidesSlugRouteImport.update({
+  id: '/guides/$slug',
+  path: '/guides/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WorkIndexRoute = WorkIndexRouteImport.update({
@@ -332,6 +350,7 @@ export interface FileRoutesByFullPath {
   '/admin/clients': typeof AdminClientsRoute
   '/admin/content': typeof AdminContentRoute
   '/admin/faqs': typeof AdminFaqsRoute
+  '/admin/guides': typeof AdminGuidesRoute
   '/admin/invoices': typeof AdminInvoicesRoute
   '/admin/lead-intel': typeof AdminLeadIntelRouteWithChildren
   '/admin/leads': typeof AdminLeadsRoute
@@ -346,8 +365,10 @@ export interface FileRoutesByFullPath {
   '/admin/tasks': typeof AdminTasksRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/reset-password': typeof AdminResetPasswordRoute
+  '/guides/$slug': typeof GuidesSlugRoute
   '/work/$slug': typeof WorkSlugRoute
   '/admin/': typeof AdminIndexRoute
+  '/guides/': typeof GuidesIndexRoute
   '/work/': typeof WorkIndexRoute
   '/admin/challenge/$id': typeof AdminChallengeIdRoute
   '/admin/lead-intel/analytics': typeof AdminLeadIntelAnalyticsRoute
@@ -383,6 +404,7 @@ export interface FileRoutesByTo {
   '/admin/clients': typeof AdminClientsRoute
   '/admin/content': typeof AdminContentRoute
   '/admin/faqs': typeof AdminFaqsRoute
+  '/admin/guides': typeof AdminGuidesRoute
   '/admin/invoices': typeof AdminInvoicesRoute
   '/admin/leads': typeof AdminLeadsRoute
   '/admin/media': typeof AdminMediaRoute
@@ -396,8 +418,10 @@ export interface FileRoutesByTo {
   '/admin/tasks': typeof AdminTasksRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/reset-password': typeof AdminResetPasswordRoute
+  '/guides/$slug': typeof GuidesSlugRoute
   '/work/$slug': typeof WorkSlugRoute
   '/admin': typeof AdminIndexRoute
+  '/guides': typeof GuidesIndexRoute
   '/work': typeof WorkIndexRoute
   '/admin/challenge/$id': typeof AdminChallengeIdRoute
   '/admin/lead-intel/analytics': typeof AdminLeadIntelAnalyticsRoute
@@ -435,6 +459,7 @@ export interface FileRoutesById {
   '/admin/clients': typeof AdminClientsRoute
   '/admin/content': typeof AdminContentRoute
   '/admin/faqs': typeof AdminFaqsRoute
+  '/admin/guides': typeof AdminGuidesRoute
   '/admin/invoices': typeof AdminInvoicesRoute
   '/admin/lead-intel': typeof AdminLeadIntelRouteWithChildren
   '/admin/leads': typeof AdminLeadsRoute
@@ -449,8 +474,10 @@ export interface FileRoutesById {
   '/admin/tasks': typeof AdminTasksRoute
   '/admin_/login': typeof AdminLoginRoute
   '/admin_/reset-password': typeof AdminResetPasswordRoute
+  '/guides/$slug': typeof GuidesSlugRoute
   '/work/$slug': typeof WorkSlugRoute
   '/admin/': typeof AdminIndexRoute
+  '/guides/': typeof GuidesIndexRoute
   '/work/': typeof WorkIndexRoute
   '/admin/challenge/$id': typeof AdminChallengeIdRoute
   '/admin/lead-intel/analytics': typeof AdminLeadIntelAnalyticsRoute
@@ -489,6 +516,7 @@ export interface FileRouteTypes {
     | '/admin/clients'
     | '/admin/content'
     | '/admin/faqs'
+    | '/admin/guides'
     | '/admin/invoices'
     | '/admin/lead-intel'
     | '/admin/leads'
@@ -503,8 +531,10 @@ export interface FileRouteTypes {
     | '/admin/tasks'
     | '/admin/login'
     | '/admin/reset-password'
+    | '/guides/$slug'
     | '/work/$slug'
     | '/admin/'
+    | '/guides/'
     | '/work/'
     | '/admin/challenge/$id'
     | '/admin/lead-intel/analytics'
@@ -540,6 +570,7 @@ export interface FileRouteTypes {
     | '/admin/clients'
     | '/admin/content'
     | '/admin/faqs'
+    | '/admin/guides'
     | '/admin/invoices'
     | '/admin/leads'
     | '/admin/media'
@@ -553,8 +584,10 @@ export interface FileRouteTypes {
     | '/admin/tasks'
     | '/admin/login'
     | '/admin/reset-password'
+    | '/guides/$slug'
     | '/work/$slug'
     | '/admin'
+    | '/guides'
     | '/work'
     | '/admin/challenge/$id'
     | '/admin/lead-intel/analytics'
@@ -591,6 +624,7 @@ export interface FileRouteTypes {
     | '/admin/clients'
     | '/admin/content'
     | '/admin/faqs'
+    | '/admin/guides'
     | '/admin/invoices'
     | '/admin/lead-intel'
     | '/admin/leads'
@@ -605,8 +639,10 @@ export interface FileRouteTypes {
     | '/admin/tasks'
     | '/admin_/login'
     | '/admin_/reset-password'
+    | '/guides/$slug'
     | '/work/$slug'
     | '/admin/'
+    | '/guides/'
     | '/work/'
     | '/admin/challenge/$id'
     | '/admin/lead-intel/analytics'
@@ -642,7 +678,9 @@ export interface RootRouteChildren {
   UnsubscribeRoute: typeof UnsubscribeRoute
   AdminLoginRoute: typeof AdminLoginRoute
   AdminResetPasswordRoute: typeof AdminResetPasswordRoute
+  GuidesSlugRoute: typeof GuidesSlugRoute
   WorkSlugRoute: typeof WorkSlugRoute
+  GuidesIndexRoute: typeof GuidesIndexRoute
   WorkIndexRoute: typeof WorkIndexRoute
   ApiLeadIntelWorkerRoute: typeof ApiLeadIntelWorkerRoute
 }
@@ -761,6 +799,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminFaqsRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/guides': {
+      id: '/admin/guides'
+      path: '/guides'
+      fullPath: '/admin/guides'
+      preLoaderRoute: typeof AdminGuidesRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/invoices': {
       id: '/admin/invoices'
       path: '/invoices'
@@ -857,6 +902,20 @@ declare module '@tanstack/react-router' {
       path: '/admin/reset-password'
       fullPath: '/admin/reset-password'
       preLoaderRoute: typeof AdminResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/': {
+      id: '/guides/'
+      path: '/guides'
+      fullPath: '/guides/'
+      preLoaderRoute: typeof GuidesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/$slug': {
+      id: '/guides/$slug'
+      path: '/guides/$slug'
+      fullPath: '/guides/$slug'
+      preLoaderRoute: typeof GuidesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/work/': {
@@ -1041,6 +1100,7 @@ interface AdminRouteChildren {
   AdminClientsRoute: typeof AdminClientsRoute
   AdminContentRoute: typeof AdminContentRoute
   AdminFaqsRoute: typeof AdminFaqsRoute
+  AdminGuidesRoute: typeof AdminGuidesRoute
   AdminInvoicesRoute: typeof AdminInvoicesRoute
   AdminLeadIntelRoute: typeof AdminLeadIntelRouteWithChildren
   AdminLeadsRoute: typeof AdminLeadsRoute
@@ -1066,6 +1126,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminClientsRoute: AdminClientsRoute,
   AdminContentRoute: AdminContentRoute,
   AdminFaqsRoute: AdminFaqsRoute,
+  AdminGuidesRoute: AdminGuidesRoute,
   AdminInvoicesRoute: AdminInvoicesRoute,
   AdminLeadIntelRoute: AdminLeadIntelRouteWithChildren,
   AdminLeadsRoute: AdminLeadsRoute,
@@ -1102,7 +1163,9 @@ const rootRouteChildren: RootRouteChildren = {
   UnsubscribeRoute: UnsubscribeRoute,
   AdminLoginRoute: AdminLoginRoute,
   AdminResetPasswordRoute: AdminResetPasswordRoute,
+  GuidesSlugRoute: GuidesSlugRoute,
   WorkSlugRoute: WorkSlugRoute,
+  GuidesIndexRoute: GuidesIndexRoute,
   WorkIndexRoute: WorkIndexRoute,
   ApiLeadIntelWorkerRoute: ApiLeadIntelWorkerRoute,
 }

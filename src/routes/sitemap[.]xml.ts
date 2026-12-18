@@ -10,6 +10,7 @@ export const Route = createFileRoute("/sitemap.xml")({
       GET: async () => {
         const supabase = getSupabase();
         let projects: { slug: string; updated_at: string; cover_url: string; title: string }[] = [];
+        let guides: { slug: string; updated_at: string; last_checked: string | null }[] = [];
         let hidden = new Set<string>();
         // Latest edit per content source, used as <lastmod> for the static pages built from it.
         const changed: Record<string, string> = {};
@@ -20,7 +21,7 @@ export const Route = createFileRoute("/sitemap.xml")({
               .select("updated_at")
               .order("updated_at", { ascending: false })
               .limit(1);
-          const [p, seo, content, services, faqs, stages, reviews] = await Promise.all([
+          const [p, seo, content, services, faqs, stages, reviews, g] = await Promise.all([
             supabase
               .from("portfolio_projects")
               .select("slug,updated_at,cover_url,title")
@@ -32,8 +33,14 @@ export const Route = createFileRoute("/sitemap.xml")({
             latest("faqs"),
             latest("process_stages"),
             latest("reviews"),
+            supabase
+              .from("guides")
+              .select("slug,updated_at,last_checked")
+              .eq("status", "published")
+              .order("position"),
           ]);
           projects = p.data ?? [];
+          guides = g.data ?? [];
           hidden = new Set((seo.data ?? []).map((s) => s.path));
           for (const row of content.data ?? []) changed[row.key] = row.updated_at;
           changed["services"] = services.data?.[0]?.updated_at ?? "";
@@ -78,6 +85,31 @@ export const Route = createFileRoute("/sitemap.xml")({
             image: p.cover_url ? absoluteUrl(p.cover_url) : "",
             title: p.title,
           })),
+          ...(guides.length && !hidden.has("/guides")
+            ? [
+                {
+                  loc: absoluteUrl("/guides"),
+                  priority: "0.6",
+                  lastmod: guides
+                    .reduce((m, x) => (x.updated_at > m ? x.updated_at : m), "")
+                    .slice(0, 10),
+                  image: "",
+                  title: "",
+                },
+              ]
+            : []),
+          ...guides
+            .filter((x) => !hidden.has(`/guides/${x.slug}`))
+            .map((x) => ({
+              loc: absoluteUrl(`/guides/${x.slug}`),
+              priority: "0.8",
+              lastmod: (x.last_checked && x.last_checked > x.updated_at.slice(0, 10)
+                ? x.last_checked
+                : x.updated_at
+              ).slice(0, 10),
+              image: "",
+              title: "",
+            })),
         ];
         const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">

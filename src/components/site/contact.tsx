@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { emptyInquiry, inquirySchema, type Inquiry } from "@/lib/inquiry";
 import { inquiryFingerprint, web3FormsSubmitter } from "@/lib/inquiry-submission";
 import { submitInquiry } from "@/lib/forms.functions";
+import { getAttribution } from "@/lib/attribution";
 import { trackEvent } from "@/lib/consent";
 import {
   inquiryBudgetOptions,
@@ -119,7 +120,12 @@ export function ContactPage({ service }: { service?: string | undefined }) {
     setNotice("");
     try {
       const outcome = await submitInquiry({
-        data: { ...result.data, website: form.website, startedAt: startedAt.current },
+        data: {
+          ...result.data,
+          website: form.website,
+          startedAt: startedAt.current,
+          attribution: getAttribution(),
+        },
       });
       if (!outcome.ok) throw new Error(outcome.error);
       // Email the studio through Web3Forms when the server didn't send a notification itself.

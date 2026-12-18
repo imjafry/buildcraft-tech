@@ -16,6 +16,24 @@ export const leadSources = [
   "Referral",
   "Other",
 ] as const;
+/** Readable referrers recorded on website enquiries (Patch 14, see attribution_label in SQL). */
+export const leadReferrers = [
+  "ChatGPT",
+  "Perplexity",
+  "Claude",
+  "Gemini",
+  "Copilot",
+  "Google",
+  "Bing",
+  "DuckDuckGo",
+  "LinkedIn",
+  "Upwork",
+  "Clutch",
+  "Contra",
+  "GitHub",
+  "Facebook/Instagram",
+  "X",
+] as const;
 const stageTone = (s: string) =>
   (s === "Won" ? "lime" : s === "Lost" ? "muted" : s === "New" ? "info" : "neutral") as
     "lime" | "muted" | "info" | "neutral";
@@ -32,6 +50,7 @@ export const leadsConfig: ResourceConfig = {
   filters: [
     { key: "stage", label: "Stages", options: opts(leadStages) },
     { key: "source", label: "Sources", options: opts(leadSources) },
+    { key: "referrer", label: "Came from", options: opts(leadReferrers) },
   ],
   exportable: true,
   defaults: {
@@ -62,6 +81,12 @@ export const leadsConfig: ResourceConfig = {
       render: (r) => <Badge tone={stageTone(String(r["stage"]))}>{String(r["stage"])}</Badge>,
     },
     { key: "source", label: "Source", sortable: true },
+    {
+      key: "referrer",
+      label: "Came from",
+      sortable: true,
+      render: (r) => String(r["referrer"] ?? "") || "—",
+    },
     { key: "service", label: "Service" },
     { key: "budget", label: "Budget" },
     {
@@ -99,6 +124,12 @@ export const leadsConfig: ResourceConfig = {
     { key: "phone", label: "Phone", type: "text" },
     { key: "stage", label: "Stage", type: "select", options: leadStages, required: true },
     { key: "source", label: "Source", type: "select", options: leadSources, required: true },
+    {
+      key: "referrer",
+      label: "Came from",
+      type: "text",
+      hint: "Site or AI assistant the visitor arrived from, recorded automatically for website enquiries.",
+    },
     { key: "service", label: "Service", type: "text" },
     { key: "budget", label: "Budget", type: "text", hint: "As the client described it." },
     { key: "timeline", label: "Timeline", type: "text" },
@@ -559,6 +590,145 @@ export const faqsConfig: ResourceConfig = {
       required: true,
     },
     { key: "published", label: "Visible on the site", type: "boolean" },
+  ],
+};
+
+export const guidesConfig: ResourceConfig = {
+  table: "guides",
+  title: "Guides",
+  singular: "Guide",
+  description:
+    "Answer-first articles at /guides/slug: cost guides, comparisons, service explainers. Body uses Markdown (## headings, lists, | tables |, [links](https://…)).",
+  orderable: "position",
+  publicContent: true,
+  searchFields: ["title", "slug", "summary"],
+  filters: [
+    {
+      key: "status",
+      label: "Status",
+      options: [
+        { value: "draft", label: "Draft" },
+        { value: "published", label: "Published" },
+      ],
+    },
+  ],
+  defaults: { status: "draft", faqs: [], sources: [] },
+  columns: [
+    {
+      key: "title",
+      label: "Guide",
+      render: (r) => (
+        <span>
+          <strong>{String(r["title"])}</strong>
+          <br />
+          <a
+            href={`/guides/${String(r["slug"])}`}
+            target="_blank"
+            rel="noreferrer"
+            className="ad-muted"
+          >
+            /guides/{String(r["slug"])} <ExternalLink size={12} aria-hidden="true" />
+          </a>
+        </span>
+      ),
+    },
+    {
+      key: "status",
+      label: "Status",
+      render: (r) =>
+        r["status"] === "published" ? (
+          <Badge tone="lime">Published</Badge>
+        ) : (
+          <Badge tone="muted">Draft</Badge>
+        ),
+    },
+    {
+      key: "last_checked",
+      label: "Last checked",
+      sortable: true,
+      render: (r) => (r["last_checked"] ? fmtDate(String(r["last_checked"])) : "—"),
+    },
+  ],
+  fields: [
+    { key: "title", label: "Title (H1)", type: "text", required: true, max: 160, span: "full" },
+    {
+      key: "slug",
+      label: "URL slug",
+      type: "slug",
+      required: true,
+      slugFrom: "title",
+      hint: "The page lives at /guides/slug. Lowercase letters, numbers and dashes.",
+    },
+    {
+      key: "status",
+      label: "Status",
+      type: "select",
+      options: [
+        { value: "draft", label: "Draft (admins only)" },
+        { value: "published", label: "Published" },
+      ],
+      required: true,
+    },
+    {
+      key: "seo_title",
+      label: "SEO title",
+      type: "text",
+      max: 160,
+      hint: "Defaults to the title.",
+    },
+    {
+      key: "last_checked",
+      label: "Facts last checked",
+      type: "date",
+      hint: "Shown on the page and used as dateModified. Update it whenever you re-check prices or facts.",
+    },
+    {
+      key: "meta_description",
+      label: "Meta description",
+      type: "textarea",
+      max: 320,
+      hint: "Defaults to the short answer.",
+    },
+    {
+      key: "summary",
+      label: "Short answer",
+      type: "textarea",
+      max: 1200,
+      hint: "2–4 sentences that answer the question on their own. Shown first on the page.",
+    },
+    {
+      key: "body",
+      label: "Body (Markdown)",
+      type: "textarea",
+      max: 60000,
+      span: "full",
+      hint: "## Section, ### Sub-section, - list, 1. list, > quote, | table |, **bold**, [link](https://…). Don't add a # title: the page shows it.",
+    },
+    {
+      key: "faqs",
+      label: "FAQs",
+      type: "repeater",
+      itemLabel: "Question",
+      subfields: [
+        { key: "question", label: "Question", required: true },
+        { key: "answer", label: "Answer", type: "textarea", required: true },
+      ],
+    },
+    {
+      key: "sources",
+      label: "Sources",
+      type: "repeater",
+      itemLabel: "Source",
+      subfields: [
+        {
+          key: "label",
+          label: "Name, e.g. “Clutch, Web Design Pricing Guide 2026”",
+          required: true,
+        },
+        { key: "url", label: "URL (https://…)" },
+        { key: "note", label: "Note, e.g. “read December 2026”" },
+      ],
+    },
   ],
 };
 

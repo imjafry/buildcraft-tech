@@ -37,6 +37,7 @@ import {
   type ChallengeInput,
 } from "@/lib/challenge";
 import { submitChallenge } from "@/lib/forms.functions";
+import { getAttribution } from "@/lib/attribution";
 import { sendWeb3Forms } from "@/lib/inquiry-submission";
 import { trackEvent } from "@/lib/consent";
 
@@ -256,7 +257,12 @@ function ChallengeForm() {
     setPhase("sending");
     try {
       const outcome = await submitChallenge({
-        data: { ...parsed.data, website: form.website, startedAt: startedAt.current },
+        data: {
+          ...parsed.data,
+          website: form.website,
+          startedAt: startedAt.current,
+          attribution: getAttribution(),
+        },
       });
       if (!outcome.ok) throw new Error(outcome.error);
       let uploadNote: string | undefined;

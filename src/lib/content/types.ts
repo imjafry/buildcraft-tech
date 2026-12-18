@@ -247,3 +247,23 @@ export interface SiteData {
 }
 
 export type ContentKey = "site" | "navigation" | "home" | "about" | "challenge" | "footer";
+
+/** A Guide page (Patch 15): answer-first article served at /guides/<slug>. */
+export interface GuideSummary {
+  slug: string;
+  title: string;
+  summary: string;
+  lastChecked: string;
+  updatedAt: string;
+}
+
+export interface Guide extends GuideSummary {
+  id: string;
+  seoTitle: string;
+  metaDescription: string;
+  body: string;
+  faqs: { question: string; answer: string }[];
+  sources: { label: string; url: string; note: string }[];
+  status: "draft" | "published";
+  publishedAt: string;
+}

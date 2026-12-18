@@ -15,6 +15,8 @@ export const ENTITY = {
   upworkUrl: "https://www.upwork.com/freelancers/~01d69a42b78b6bb20f",
   linkedinCompanyUrl: "https://www.linkedin.com/company/buildcraft-studio",
   slogan: "We engineer digital products that scale.",
+  /** Old profiles that now redirect to the entity home; never listed in sameAs (Patch 17). */
+  retiredProfileHosts: ["jafry.netlify.app"],
   /** Entity home: the page that describes the founder (Patch 05). */
   founderHomePath: "/jafry-mondol-deep",
 } as const;
@@ -30,11 +32,22 @@ export const IDS = {
 } as const;
 export const ref = (id: string) => ({ "@id": id });
 
-/** sameAs links: swaps any non-canonical Upwork URL for the canonical one and removes duplicates. */
+/** True for links to old profiles that now redirect to the entity home. */
+export const isRetiredProfile = (href: string) => {
+  try {
+    return (ENTITY.retiredProfileHosts as readonly string[]).includes(new URL(href).hostname);
+  } catch {
+    return false;
+  }
+};
+
+/** sameAs links: swaps any non-canonical Upwork URL for the canonical one, drops retired profiles and removes duplicates. */
 function profileLinks(site: SiteSettings, extra: string[] = []) {
-  const links = site.socials.map((l) =>
-    /upwork\.com\/freelancers\/(?!~)/i.test(l.href) ? ENTITY.upworkUrl : l.href.trim(),
-  );
+  const links = site.socials
+    .filter((l) => !isRetiredProfile(l.href))
+    .map((l) =>
+      /upwork\.com\/freelancers\/(?!~)/i.test(l.href) ? ENTITY.upworkUrl : l.href.trim(),
+    );
   return [...new Set([...links, ENTITY.upworkUrl, ...extra])];
 }
 

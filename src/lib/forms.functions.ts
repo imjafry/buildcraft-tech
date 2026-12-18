@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { inquirySchema } from "./inquiry";
 import { challengeSchema } from "./challenge";
+import { attributionSchema } from "./attribution";
 
 const MIN_FILL_MS = 2500;
 
@@ -16,7 +17,13 @@ function publicError(message: string | undefined, fallback: string) {
 }
 
 export const submitInquiry = createServerFn({ method: "POST" })
-  .validator(inquirySchema.extend({ website: z.string().max(200), startedAt: z.number() }))
+  .validator(
+    inquirySchema.extend({
+      website: z.string().max(200),
+      startedAt: z.number(),
+      attribution: attributionSchema,
+    }),
+  )
   .handler(async ({ data }): Promise<FormResult> => {
     // Bots fill the hidden field or submit instantly; answer as if it worked.
     if (data.website || Date.now() - data.startedAt < MIN_FILL_MS)
@@ -36,6 +43,7 @@ export const submitInquiry = createServerFn({ method: "POST" })
       _message: data.message,
       _ip_hash: ipHash,
       _user_agent: userAgent,
+      _attribution: data.attribution,
     });
     if (error) {
       console.error("[inquiry]", error.message);
@@ -63,7 +71,13 @@ export const submitInquiry = createServerFn({ method: "POST" })
   });
 
 export const submitChallenge = createServerFn({ method: "POST" })
-  .validator(challengeSchema.extend({ website: z.string().max(200), startedAt: z.number() }))
+  .validator(
+    challengeSchema.extend({
+      website: z.string().max(200),
+      startedAt: z.number(),
+      attribution: attributionSchema,
+    }),
+  )
   .handler(async ({ data }): Promise<FormResult> => {
     if (data.website || Date.now() - data.startedAt < MIN_FILL_MS)
       return { ok: true, stored: false, emailed: true, reference: "BC-RECEIVED" };
@@ -85,6 +99,7 @@ export const submitChallenge = createServerFn({ method: "POST" })
       _consent: data.consent,
       _ip_hash: ipHash,
       _user_agent: userAgent,
+      _attribution: data.attribution,
     });
     if (error || !created || typeof created !== "object" || Array.isArray(created)) {
       console.error("[challenge]", error?.message);

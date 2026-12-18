@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import type { ProjectDetail, SiteData } from "./types";
+import type { Guide, GuideSummary, ProjectDetail, SiteData } from "./types";
 
 /*
  * Public content is fetched on the server (Supabase stays out of the public JS bundle).
@@ -20,6 +20,24 @@ export const getProjectFn = createServerFn({ method: "GET" })
     if (project && project.status !== "archived") return { project, redirect: null };
     return { project: null, redirect: await loadRedirect(`/work/${data.slug}`) };
   });
+
+type GuideResult = { guide: Guide | null; redirect: { to: string; status: number } | null };
+
+export const getGuideFn = createServerFn({ method: "GET" })
+  .validator(z.object({ slug: z.string().min(1).max(80) }))
+  .handler(async ({ data }): Promise<GuideResult> => {
+    const { loadGuide, loadRedirect } = await import("./load");
+    const guide = await loadGuide(data.slug);
+    if (guide) return { guide, redirect: null };
+    return { guide: null, redirect: await loadRedirect(`/guides/${data.slug}`) };
+  });
+
+export const getGuidesFn = createServerFn({ method: "GET" }).handler(
+  async (): Promise<GuideSummary[]> => {
+    const { loadGuides } = await import("./load");
+    return loadGuides();
+  },
+);
 
 let cache: { at: number; promise: Promise<SiteData> } | null = null;
 

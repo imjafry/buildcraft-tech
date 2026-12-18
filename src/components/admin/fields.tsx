@@ -394,7 +394,7 @@ export function FieldInput({
       return (
         <textarea
           {...common}
-          rows={4}
+          rows={field.max && field.max > 5000 ? 18 : 4}
           value={str}
           maxLength={field.max}
           onChange={(e) => onChange(e.target.value)}

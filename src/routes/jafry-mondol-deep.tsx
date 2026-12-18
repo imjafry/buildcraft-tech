@@ -50,7 +50,6 @@ const PROFILES: { label: string; href: string }[] = [
   { label: "LinkedIn — Jafry Mondol Deep", href: "https://www.linkedin.com/in/jafrydeep/" },
   { label: "LinkedIn — Buildcraft Studio", href: ENTITY.linkedinCompanyUrl },
   { label: "GitHub — jafrydeep2", href: "https://github.com/jafrydeep2" },
-  { label: "Portfolio — jafry.netlify.app", href: "https://jafry.netlify.app/" },
 ];
 
 export const Route = createFileRoute("/jafry-mondol-deep")({

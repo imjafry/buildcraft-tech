@@ -9,7 +9,7 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { siteData } from "@/lib/content/site-data";
@@ -18,6 +18,7 @@ import { PublicLayout } from "@/components/site/shell";
 import { ConsentBanner } from "@/components/site/consent-banner";
 import { revealScript } from "@/components/site/motion";
 import { Toaster } from "@/components/ui/sonner";
+import { captureAttribution } from "@/lib/attribution";
 
 /** Strip host-injected “Edit with Lovable” badge if the edge proxy inserts it. */
 const stripHostBadgeScript = `(()=>{const r=()=>{document.getElementById("lovable-badge")?.remove()};r();new MutationObserver(r).observe(document.documentElement,{childList:true,subtree:true})})();`;
@@ -149,6 +150,10 @@ function RootComponent() {
   const site = Route.useLoaderData();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const admin = pathname === "/admin" || pathname.startsWith("/admin/");
+  // Remember the referrer and utm_* of the landing page before client navigation changes the URL.
+  useEffect(() => {
+    captureAttribution();
+  }, []);
   return (
     <QueryClientProvider client={queryClient}>
       <SiteProvider value={site}>
