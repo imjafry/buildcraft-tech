@@ -84,7 +84,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "author", content: "Jafry Mondol Deep" },
       { name: "theme-color", content: "#131315" },
       { name: "color-scheme", content: "dark" },
-      { property: "og:site_name", content: "BuildCraft" },
+      { property: "og:site_name", content: "Buildcraft Studio" },
       { property: "og:locale", content: "en_US" },
       ...(import.meta.env["VITE_GOOGLE_SITE_VERIFICATION"]
         ? [

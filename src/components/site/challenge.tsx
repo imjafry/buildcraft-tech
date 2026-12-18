@@ -945,9 +945,9 @@ export function ChallengePage() {
               What’s included
             </h2>
             <p className="ch-scope-note">
-              A redesign concept is a direction you can see and click through. It is not a complete
-              production migration — that becomes a separate, scoped project if you want to go
-              ahead.
+              The free concept is a redesigned homepage you can see and click through. If you like
+              it, the complete functional website (with database) is built in 2 days after contract
+              confirmation, as a separate paid project — the items below are part of that build.
             </p>
           </Reveal>
           <div className="ch-scope-cols">

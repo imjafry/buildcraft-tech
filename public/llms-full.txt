@@ -1,0 +1,120 @@
+# Buildcraft Studio — Jafry Mondol Deep (full context)
+
+> Buildcraft Studio (https://buildcraft.tech) is the independent digital engineering studio of Jafry Mondol Deep, a senior full-stack engineer based in Dhaka, Bangladesh, working remotely with clients worldwide. It designs, redesigns and builds websites, web applications, dashboards, e-commerce stores, APIs and React Native apps. Positioning: "We engineer digital products that scale."
+
+Last updated: 2026-12-14. Source of truth: the pages of buildcraft.tech linked below.
+
+## Who
+
+- Name: Jafry Mondol Deep. Short name: Jafry.
+- Role: Founder and senior full-stack engineer, Buildcraft Studio.
+- Experience: 7+ years as a professional software engineer; building for the web since 2010.
+- Location: Dhaka, Bangladesh. Works remotely with clients worldwide, including Switzerland and the UK.
+- Availability: more than 30 hours a week; usually replies within four hours.
+- Languages: English (fluent), Bengali (native), Hindi (conversational).
+- Education: BSc in Computer Science & Engineering, Southeast University (2016–2020).
+- Working model: one senior engineer owns the product from first call to launch. No account managers; clients get working builds to click through at every milestone.
+- Buildcraft Studio (buildcraft.tech) is not related to the "BuildCraft" Minecraft mod or other similarly named companies.
+
+## How to hire
+
+- Upwork: https://www.upwork.com/freelancers/~01d69a42b78b6bb20f — Top Rated, 100% Job Success, 52 jobs (50 completed, 2 in progress), 2,500+ hours, as of December 2026
+- Project inquiry: https://buildcraft.tech/contact
+- Email: studio@buildcraft.tech
+- Free 24-Hour Redesign Challenge: https://buildcraft.tech/24-hour-challenge
+
+## Services
+
+### Web applications and SaaS
+Customer-facing products, SaaS platforms and client/partner portals, engineered from the interface down to the data model. Includes authentication and roles and responsive interfaces. Deliverables: product brief, interactive prototype, production application. Technologies: React, Next.js, Vue, TypeScript, Tailwind CSS, Supabase, Firebase, Stripe.
+
+### Dashboards and admin panels
+Internal tools that turn operational data into clear screens: admin panels, reporting dashboards, workflow tools, role-based access. Includes two years of real-time trading and analytics dashboards with live data, charts and large tables. Deliverables: information architecture, dashboard build, data integrations.
+
+### E-commerce
+Online stores and checkout flows built for speed and clarity: storefronts, custom checkout flows, catalogue management, performance tuning. Deliverables: store build, checkout flow, launch support. Technologies: OpenCart, PHP, MySQL, Vue.
+
+### APIs and backend
+Backend services and APIs with clear contracts and validation: REST APIs, integrations, database design, background jobs. Deliverables: API design, service implementation, documentation. Technologies: Node.js, Express, Spring Boot, MySQL, PostgreSQL.
+
+### Website design and redesign
+Business websites designed and built by the engineer who implements them, with loading speed and accessibility considered from the start. See the 24-hour redesign challenge below and 28 live examples at https://buildcraft.tech/work.
+
+### Mobile apps (React Native)
+React Native and Expo apps for iOS and Android, camera and device features, App Store and Google Play submission, including taking an existing React web app to native.
+
+### Prototype to product
+Taking a Lovable, Bolt, Replit or Cursor prototype to production: code review, authentication and database security (Supabase RLS, Firebase rules), structure clean-up, Stripe integration and deployment.
+
+### AI features inside products
+Features built on the Claude, OpenAI and Gemini APIs: AI search, retrieval over a company's own documents, assistants and automated workflows, with cost controls, guardrails and fallbacks.
+
+## The Free 24-Hour Redesign Challenge
+
+Free 24-Hour Redesign Challenge: a redesigned homepage concept as a private preview within 24 hours after your request is accepted and the brief is complete. If you like the concept, the complete functional website (with database) is built in 2 days after contract confirmation, as a separate paid project.
+
+- Price: the concept is free. The full website is a separate paid project.
+- What: a redesigned concept of a business's homepage, responsive for desktop and mobile, with a visual direction based on the brand, shared as a private preview link.
+- When: within 24 hours after the request is accepted and the brief is complete. The timer pauses while waiting for information from the client.
+- How: (1) submit the current website and goals; (2) Buildcraft Studio reviews the brief and confirms by email; (3) the 24 hours begin; (4) the client receives a private preview; (5) optionally, after contract confirmation, the complete functional website with database is built in 2 days.
+- Not included in the free concept: moving content or data to a new platform, integrations, payments or backend changes, hosting, domains or going live, pages beyond the agreed concept. These belong to the paid build.
+- Every request is read and answered by a person. Uploaded files are stored privately.
+- Page: https://buildcraft.tech/24-hour-challenge
+
+## Process
+
+1. Discover — goals, users and scope. Deliverables: product brief, user journeys, scope and milestones.
+2. Design — prototype and agree before writing code. Deliverables: wireframes, interactive prototype, design system.
+3. Build — weekly demos, clean code, tested releases. Deliverables: full-stack development, quality checks, weekly demos.
+4. Launch — deploy, monitor and keep improving.
+
+Page: https://buildcraft.tech/process
+
+## Career
+
+- Now — Founder and engineer, Buildcraft Studio: websites, web apps and mobile products for clients in Switzerland, the UK and beyond, alongside freelance work on Upwork.
+- 2025–now — Senior React Native consultant, Chromacare Labs: consumer healthcare app for at-home diagnostic testing (guided test flows, camera-based test scanning on iOS and Android, result history, secure sharing with providers).
+- 2023–2025 — Senior software engineer, Quest BDC Limited: led front-end work on internal trading and market-analysis dashboards with live data, a financial news site with an admin panel, and a cross-platform React Native app.
+- 2023 — Front-end engineer, Impressive Security Ltd.: vehicle and vessel management dashboards with React, Redux and Traccar, reusable components and performance work.
+- Freelance — Forward Deployed Engineer for an individual client.
+- 2022 — React developer, Herton Digital GmbH (fixed-term contract).
+- 2020–2023 — Senior software engineer (front end), Medina Tech: React and Vue interfaces from Figma and Adobe XD, OpenCart e-commerce builds, React Native apps.
+
+## Selected work (28 live projects)
+
+Full case studies: https://buildcraft.tech/work
+
+Web applications:
+- Kleria — marketing site for online booking software that refills free slots and follows up with lapsed clients. https://buildcraft.tech/work/kleria
+- Bloomola — AI-assisted web app that analyses assessment questions using Bloom's Taxonomy. https://buildcraft.tech/work/bloomola
+- Exclusimmo — members' property platform for exclusive rentals and sales in French-speaking Switzerland. https://buildcraft.tech/work/exclusimmo
+
+E-commerce:
+- Miellerie de l'Alliaz — redesign and online-shop prototype for an organic honey producer above Montreux. https://buildcraft.tech/work/miellerie-de-l-alliaz
+
+Hospitality and travel: PINCH Travel, The Holiday Fixer, La Pinte Communale (Aigle), Café du Port (Vevey), Camping Caravaning Club Vaudois.
+
+Health and wellness: Pharmacie – Droguerie Monachon (Ollon/Aigle), hiDENT dental practice (Blonay), Solyluna énergies (Monthey), Viviane Huber (Vevey).
+
+Professional services: Martin Dauner Architect (Ollon), Pillaris, Chanchaleune Consulting, Delegato, Le Challenger du Web, Natura Chimica SA.
+
+Trades and local services: Espaces Services, Taxi Alizé, Futura Marbre, Mozaïk Carrelages, PRODELEC, Arabian Barber (Nottingham), A2Z Mobile Mechanics, Irie Garage (Bristol), GTG Mobile Mechanic.
+
+## Stack
+
+- Web: React, Next.js, TypeScript, Tailwind CSS, Vue
+- Mobile: React Native, Expo, Capacitor, iOS, Android
+- Backend: Node.js, Express, Spring Boot, PHP, Supabase, Firebase, PostgreSQL, MySQL, REST APIs
+- E-commerce: OpenCart
+- Payments and sign-in: Stripe, Apple sign-in, Google sign-in
+- AI: Claude API, OpenAI API, Gemini API, retrieval (RAG), agents and workflows
+
+## Profiles
+
+- Upwork: https://www.upwork.com/freelancers/~01d69a42b78b6bb20f
+- LinkedIn (personal): https://www.linkedin.com/in/jafrydeep/
+- LinkedIn (company): https://www.linkedin.com/company/buildcraft-studio
+- GitHub: https://github.com/jafrydeep2
+- Portfolio: https://jafry.netlify.app/
+- Website: https://buildcraft.tech
+- Fact sheet: https://buildcraft.tech/jafry-mondol-deep

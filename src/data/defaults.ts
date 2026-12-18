@@ -29,7 +29,7 @@ export const defaultSite: SiteSettings = {
     "Full-stack engineering for startups and brands. React, Next.js, Node and clean architecture, shipped fast.",
   socials: [
     { label: "Portfolio", href: "https://jafry.netlify.app/" },
-    { label: "Upwork", href: "https://www.upwork.com/freelancers/jafrydeep" },
+    { label: "Upwork", href: "https://www.upwork.com/freelancers/~01d69a42b78b6bb20f" },
     { label: "GitHub", href: "https://github.com/jafrydeep2" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/jafrydeep/" },
   ],

@@ -62,7 +62,7 @@ export const Route = createFileRoute("/work/$slug")({
           creator: {
             "@type": "Organization",
             "@id": `${SITE_URL}/#organization`,
-            name: "BuildCraft",
+            name: "Buildcraft Studio",
             url: SITE_URL,
           },
         },

@@ -1,0 +1,39 @@
+diff --git a/src/routes/__root.tsx b/src/routes/__root.tsx
+index f78e5c2..24e696e 100644
+--- a/src/routes/__root.tsx
++++ b/src/routes/__root.tsx
+@@ -84,7 +84,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
+       { name: "author", content: "Jafry Mondol Deep" },
+       { name: "theme-color", content: "#131315" },
+       { name: "color-scheme", content: "dark" },
+-      { property: "og:site_name", content: "BuildCraft" },
++      { property: "og:site_name", content: "Buildcraft Studio" },
+       { property: "og:locale", content: "en_US" },
+       ...(import.meta.env["VITE_GOOGLE_SITE_VERIFICATION"]
+         ? [
+diff --git a/src/routes/services.tsx b/src/routes/services.tsx
+index 837ef27..81333fe 100644
+--- a/src/routes/services.tsx
++++ b/src/routes/services.tsx
+@@ -25,7 +25,7 @@ export const Route = createFileRoute("/services")({
+           provider: {
+             "@type": "Organization",
+             "@id": `${SITE_URL}/#organization`,
+-            name: "BuildCraft",
++            name: "Buildcraft Studio",
+             url: SITE_URL,
+           },
+           areaServed: "Worldwide",
+diff --git a/src/routes/work.$slug.tsx b/src/routes/work.$slug.tsx
+index 9f95a70..074d344 100644
+--- a/src/routes/work.$slug.tsx
++++ b/src/routes/work.$slug.tsx
+@@ -62,7 +62,7 @@ export const Route = createFileRoute("/work/$slug")({
+           creator: {
+             "@type": "Organization",
+             "@id": `${SITE_URL}/#organization`,
+-            name: "BuildCraft",
++            name: "Buildcraft Studio",
+             url: SITE_URL,
+           },
+         },
